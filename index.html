@@ -176,7 +176,8 @@ form{display:grid;gap:0;margin-top:36px;border-top:.5px solid var(--r)}
 .send:disabled{opacity:.5;cursor:wait}
 label{display:grid;grid-template-columns:8.5em 1fr;align-items:baseline;border-bottom:.5px solid var(--r);padding:6px 0}
 label span{color:var(--g)}
-input[type=text],input[type=tel]{background:none;border:0;color:#fff;font:16px 'AUTHENTIC Sans',Arial,sans-serif;padding:8px 0;width:100%}
+input[type=text],input[type=tel],input[type=email]{background:none;border:0;border-radius:0;color:#fff;font:16px 'AUTHENTIC Sans',Arial,sans-serif;padding:8px 0;width:100%}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40px #000 inset;caret-color:#fff}
 .chk{grid-template-columns:8.5em auto 1fr;gap:8px}
 input[type=checkbox]{accent-color:#fff;width:18px;height:18px}
 .send{margin-top:24px;justify-self:start;padding:12px 0;border-bottom:.5px solid #fff}
@@ -217,17 +218,17 @@ body.dim #scene{filter:brightness(.55) saturate(.85)}
 </style>
 <aside id="panel" aria-hidden="true"><div class="ph"><span id="pk" class="m"></span><button id="close">chiudi ×</button></div><div id="pc"></div></aside>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/VignetteShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FilmShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/FilmPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" integrity="sha384-nhO9toQuMo5osCuA0l+YFpSqscZWxDu251Bnho2gD3kSPv1neEwHg0LyEmrA+mPj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js" integrity="sha384-mY+ii969jnDCI2HjRHftH2NZVkIO5ZGUkcnGCg3oVJ3kVstWQXwerYWBg+nbUG4R" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js" integrity="sha384-GkidzTYmQg24v13sa3xhBBbvOLbVLO1QxfyKLdOWweQqNqS/iWwUst2T1fER2Xrg" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js" integrity="sha384-2EpLreWSFuZsk4hcSplXLhlHd/wzvDNF907bTGIXSXM0SlhJNzy4YK0DhBFvkFEs" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js" integrity="sha384-I3lsvPeDJYFrEAzn/TA0yhc/SCYKwpyfyq8lKzHYKohu43H9f7xc/Q9ZWgSVUDl3" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js" integrity="sha384-aVQ2QnWkoxhOefDB0YZB64OPVzujvccydpcC7UqMDJUK0ChwA382zOHmrWHGDRRa" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/VignetteShader.js" integrity="sha384-Z2lbMJRU2s4Vnf/aGB2N65rdFyQWD3LlzBEjhRuo5gDcSLxFT/PoWCaoeZN+Tz+L" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FilmShader.js" integrity="sha384-clj6UKWm98lFIvzrfjya0wdyifmCBg0omNWZUWDvKN7QVuJ6yhhNKdtqByRxTrt7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/FilmPass.js" integrity="sha384-jgXtZr42SqcynGLqGPTeW7EqQse/vQxvI3j5FsD2xw8wtw5VCGt1UTLL0KG2qx4U" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js" integrity="sha384-/2vAvGG5mTproqC9m0U2VMsMbXnRGfA2Cbfb7n81+56Kn9Sri96dR3PsM/o/8zSh" crossorigin="anonymous"></script>
 <script>
 {
 /* ---------- contenuti ---------- */
@@ -768,7 +769,8 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]-hemi.intensity)*kk;moon.intensity+=(E[3]-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
  const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
- draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
+ /* su telefono il pannello copre tutto lo schermo: si smette di disegnare la scena per non scaldare e scaricare la batteria */
+ if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly))draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
 loop();
 
 

@@ -35,7 +35,8 @@ module.exports = async (req, res) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...dati, segreto }),
       redirect: 'follow',
-      signal: AbortSignal.timeout(15000),
+      // il foglio mette in fila le iscrizioni simultanee (fino a 20 s): aspettiamo un po' di più per non dare un falso errore
+      signal: AbortSignal.timeout(25000),
     });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j || !j.ok) throw new Error(`risposta del foglio: ${r.status}`);
