@@ -167,6 +167,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .kv dt{color:var(--g)}.kv dd{margin:0}
 .pay{border-bottom:.5px solid currentColor;overflow-wrap:anywhere}.pay:hover{opacity:.7}
 .note{margin-top:28px;color:var(--g)}.note+.note{margin-top:10px}
+#icd{margin:-36px 0 48px}
 .rv{animation:fadeUp .7s var(--d,0s) both}
 .kv>.rv,.grid .rv td{animation:fadeUp .6s var(--d,0s) both,ruleIn .9s var(--d,0s) cubic-bezier(.6,0,.2,1) both}
 @keyframes ruleIn{from{background-size:0% .5px}to{background-size:100% .5px}}
@@ -248,12 +249,12 @@ const C={
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
- iscrizione:{k:'Iscrizione',t:'Iscriviti',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
+ iscrizione:{k:'Iscrizione',t:'Iscriviti',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div class="cdn" id="icd">—</div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
 var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'];
 function open(id){if(PL_IDS.includes(id)&&here!==id){goPlace(id);return}const c=C[id];if(!c)return;pk.textContent=c.k;pc.innerHTML=`<h2 class="t pt">${c.t}</h2>${c.l?`<p class="lead">${c.l}</p>`:''}${c.b}`;panel.classList.add('on');document.body.classList.add('dim');panel.setAttribute('aria-hidden','false');panel.scrollTop=0;
- let di=0;pc.querySelectorAll('.pt,.lead,.kv>*,.grid tr,.note,.fh,form>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--d',(.15+di++*.05)+'s')});
+ let di=0;pc.querySelectorAll('.pt,.lead,#icd,.kv>*,.grid tr,.note,.fh,form>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--d',(.15+di++*.05)+'s')});
  pc.querySelectorAll('.tr1,.tr3').forEach((el,i)=>el.style.setProperty('--d',(.3+i*.12)+'s'));
 
  const f=document.getElementById('f');if(f)f.onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('fmsg'),btn=f.querySelector('.send');if(btn.disabled)return;btn.disabled=true;msg.textContent='Invio in corso…';
@@ -261,8 +262,12 @@ function open(id){if(PL_IDS.includes(id)&&here!==id){goPlace(id);return}const c=
    if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Riceverai una mail con tutti i dettagli.'}
    else msg.textContent=j.error==='dati_mancanti'?'Controlla nome, email e chi ti ha invitato.':'Non siamo riusciti a salvare la richiesta. Riprova tra poco.'}
   catch(_){msg.textContent='Connessione assente. Riprova tra poco.'}
-  btn.disabled=false};}
+  btn.disabled=false};icd()}
 function close(){panel.classList.remove('on');document.body.classList.remove('dim');panel.setAttribute('aria-hidden','true')}
+/* conto alla rovescia: 26 dicembre 2026, 23:00 ora italiana */
+const CHIUSURA=new Date('2026-12-26T23:00:00+01:00');
+function icd(){const el=document.getElementById('icd');if(!el)return;const pad=n=>String(n).padStart(2,'0'),ms=Math.max(0,CHIUSURA-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;el.innerHTML=[[d,d===1?'giorno':'giorni'],[pad(h),'ore'],[pad(m),'minuti'],[pad(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
+setInterval(icd,1000);
 document.getElementById('close').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)open(g.dataset.go)});
