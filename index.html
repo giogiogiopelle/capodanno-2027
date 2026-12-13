@@ -187,7 +187,7 @@ input[type=checkbox]{accent-color:#fff;width:18px;height:18px}
 .tr1::before,.tr3::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.5px;background:#fff;transform-origin:top;animation:growY .8s var(--d,0s) cubic-bezier(.6,0,.2,1) both}
 .tr1::before,.tr3:first-child::before{width:4px}
 .tr2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tr3{position:relative;height:300px;padding:2px 0 0 9px;display:flex;flex-direction:column;gap:10px}
+.tr3{position:relative;height:320px;padding:2px 0 0 9px;display:flex;flex-direction:column;gap:10px}
 .tr3>*{animation:fadeUp .6s calc(var(--d,0s) + .5s) both;transition:opacity .3s,color .3s}
 .tr2:hover .tr3:not(:hover)>*{opacity:.35}
 .tr3 .dj{align-self:flex-start;writing-mode:vertical-rl;font-size:20px;line-height:1}
@@ -231,11 +231,11 @@ body.dim #scene{filter:brightness(.55) saturate(.85)}
 <script>
 {
 /* ---------- contenuti ---------- */
-const SLOTS=[['21:00','Ken Joe','host · vinile'],['23:00','Götie','Il Mondo Nuovo · digitale'],['00:30','Pavlov','digitale'],['01:30','Guè','vinile'],['03:00','20 dicembre','Diggiez · da rivelare',1],['04:30','26 dicembre','B2BF · da rivelare',1]];
+const SLOTS=[['23:00','Ken Joe','host · vinile'],['00:15','Götie','Il Mondo Nuovo · digitale'],['01:30','Pavlov','Il Mondo Nuovo · digitale'],['02:45','Guè','vinile'],['04:00','Da rivelare','Diggiez · il 20 dicembre',1],['05:00','Da rivelare','B2BF · il 26 dicembre',1]];
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
-const lineup=()=>tree()+`<p class="note">Il quinto nome, di Diggiez, verrà rivelato il 20 dicembre. Il sesto, di B2BF (Born 2 B Funky), a Santo Stefano, il 26 dicembre.</p><p class="note">Diggiez, B2BF e altri artisti si alternano tra techno, electro, funk, disco e boogie. Orari indicativi.</p>`;
+const lineup=()=>tree();
 const C={
- ingresso:{k:'Ingresso',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Iscriviti</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
+ ingresso:{k:'Ingresso',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>Dopo la cena si esibiranno Il Mondo Nuovo, Diggiez, Born 2 B Funky e altri artisti, alternandosi tra techno, electro e funky house.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Iscriviti</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:30</td><td class="n">Si riparte</td><td>Porticato, fino all’alba</td><td></td></tr><tr><td>05:30</td><td class="n">Alba</td><td>Spaghetti all’arrabbiata per i superstiti. Poi vediamo se ripartire</td><td></td></tr></tbody></table>`},
