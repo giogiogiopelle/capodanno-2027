@@ -71,7 +71,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
     <div class="hr"></div>
     <div class="meta">
       <span>DJ collective<br>and friends</span>
-      <span class="m">22:00 → alba<br>Porticato, tenda, piscina</span>
+      <span class="m">21:00 → alba<br>Porticato, tenda, piscina</span>
       <span><span class="m">A mezzanotte mancano</span><span class="cdn" id="cd">—</span></span>
       <span class="go">Entra</span>
     </div>
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
   <div id="hint" class="m">Clicca un luogo · trascina per girare</div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
-    <span class="m">31.12.2026 · 22:00 → alba</span>
+    <span class="m">31.12.2026 · 21:00 → alba</span>
   </div>
 </footer>
 <div id="inside" hidden><span class="m" id="intxt"></span><button id="inbtn" data-go="tenda"></button><button id="exit">↳ esci</button></div>
@@ -225,17 +225,17 @@ body.dim #scene{filter:brightness(.55) saturate(.85)}
 <script>
 {
 /* ---------- contenuti ---------- */
-const SLOTS=[['22:00','Born 2 B Funky','vinile'],['23:00','Diggiez','digitale'],['00:30','Born 2 B Funky','vinile'],['01:30','Diggiez','digitale'],['03:00','Born 2 B Funky','vinile'],['04:30','Diggiez','digitale']];
+const SLOTS=[['21:00','Born 2 B Funky','vinile'],['23:00','Diggiez','digitale'],['00:30','Born 2 B Funky','vinile'],['01:30','Diggiez','digitale'],['03:00','Born 2 B Funky','vinile'],['04:30','Diggiez','digitale']];
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,c,f])=>`<div class="tr3 x"><span class="h">${h}</span><span class="dj t">Da annunciare</span><span class="f">${c} · ${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree()+`<p class="note">Diggiez (techno, electro) e Born 2 B Funky (funk, disco, boogie) si alternano. Nomi in arrivo, orari e ordine indicativi.</p>`;
 const C={
- ingresso:{k:'Ingresso',t:'Informazioni',l:'Due collettivi, due modi di intendere il ballo. Una casa in Maremma, una notte sola.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 22:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Chi</dt><dd>Born 2 B Funky × Diggiez, and friends</dd><dt>Ingresso</dt><dd>Solo su invito, 80 posti. Ogni persona deve essere accettata da noi</dd><dt>Parcheggio</dt><dd>Nel campo accanto alla piscina</dd><dt>Casa</dt><dd>Con la piscina interna riscaldata</dd><dt>Note</dt><dd>Festa all’aperto. Vestitevi per la notte d’inverno e portate una coperta</dd></dl><p class="note">↳ <button data-go="iscrizione">Iscriviti</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
+ ingresso:{k:'Ingresso',t:'Informazioni',l:'Due collettivi, due modi di intendere il ballo. Una casa in Maremma, una notte sola.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Chi</dt><dd>Born 2 B Funky × Diggiez, and friends</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso. Ogni persona deve essere accettata da noi</dd></dl><p class="note">↳ <button data-go="iscrizione">Iscriviti</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'Qui suonano tutti. Sotto le travi, davanti all’acqua, i due collettivi si alternano fino all’alba.',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
- piscina:{k:'Piscina',t:'Programma',l:'La piscina resta accesa tutta la notte. Si guarda, non si tocca.',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>22:00</td><td class="n">Apertura</td><td>Si comincia sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:30</td><td class="n">Si riparte</td><td>Porticato, fino all’alba</td><td></td></tr><tr><td>05:30</td><td class="n">Alba</td><td>Ultimo set</td><td></td></tr></tbody></table><p class="note">Niente vetro, posacenere ovunque, in acqua non si entra.</p>`},
+ piscina:{k:'Piscina',t:'Programma',l:'La piscina resta accesa tutta la notte. Si guarda, non si tocca.',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Si comincia sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:30</td><td class="n">Si riparte</td><td>Porticato, fino all’alba</td><td></td></tr><tr><td>05:30</td><td class="n">Alba</td><td>Ultimo set</td><td></td></tr></tbody></table><p class="note">Niente vetro, posacenere ovunque, in acqua non si entra.</p>`},
  bar:{k:'Bar',t:'Bar',l:'Dall’altro lato della piscina. Incluso nella quota.',b:`<dl class="kv"><dt>Bevande</dt><dd><button data-go="bevande">↳ cosa si beve</button></dd><dt>Vin brulé</dt><dd><button data-go="vinbrule">↳ il pentolone</button></dd><dt>Cibo</dt><dd><button data-go="menu">↳ il menu</button></dd></dl>`},
  bevande:{k:'Bar · bevande',t:'Cosa si beve',l:'Tutto incluso nella quota. Lista di esempio, da confermare.',b:`<dl class="kv"><dt>Rosso</dt><dd>Morellino di Scansano</dd><dt>Bianco</dt><dd>Vermentino</dd><dt>Bollicine</dt><dd>Per la mezzanotte</dd><dt>Birra</dt><dd>Chiara, in bottiglia</dd><dt>Miscelati</dt><dd>Gin tonic, spritz</dd><dt>Senza alcol</dt><dd>Acqua, succhi, bibite</dd></dl>`},
- vinbrule:{k:'Bar · vin brulé',t:'Vin brulé',l:'Il pentolone resta acceso tutta la notte, accanto al bar.',b:`<dl class="kv"><dt>Dentro</dt><dd>Vino rosso, arancia, cannella, chiodi di garofano, zucchero</dd><dt>Quando</dt><dd>Dalle 22:00, finché dura</dd><dt>Bicchieri</dt><dd>Tazze di carta, niente vetro</dd></dl><p class="note">Ricetta di esempio, da confermare.</p>`},
+ vinbrule:{k:'Bar · vin brulé',t:'Vin brulé',l:'Il pentolone resta acceso tutta la notte, accanto al bar.',b:`<dl class="kv"><dt>Dentro</dt><dd>Vino rosso, arancia, cannella, chiodi di garofano, zucchero</dd><dt>Quando</dt><dd>Dalle 21:00, finché dura</dd><dt>Bicchieri</dt><dd>Tazze di carta, niente vetro</dd></dl><p class="note">Ricetta di esempio, da confermare.</p>`},
  menu:{k:'Bar · menu',t:'Menu',l:'Si mangia in piedi, a bordo piscina. Menu di esempio, da confermare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Dal barbecue</dt><dd>Salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla all’aperto. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>Come per stare fuori di notte d’inverno</dd><dt>Portate</dt><dd>Una coperta</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
