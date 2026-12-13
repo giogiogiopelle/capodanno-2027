@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 @keyframes pulse{50%{opacity:.35}}
 @media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.meta>:empty{display:none}.meta .cdw{grid-column:1/-1;order:-1}.dd{margin-bottom:6px}.big{font-size:17vw;letter-spacing:-.06em}.hero{bottom:28px}
 #top .t{font-size:14px;white-space:nowrap}#top nav{gap:12px!important;flex-wrap:nowrap}#top nav button{font-size:12px}#top nav button[data-go=piscina]{display:none}#top{padding:14px 16px;align-items:center}
-#bot{padding:40px 16px 14px}#bot .line{font-size:12px}#hint{font-size:12px}.lab{font-size:11px}}
+#bot{padding:40px 16px 14px}#bot .line{font-size:12px}#bot .line{grid-template-columns:1fr 1fr;row-gap:12px}#bot #player,#bot .dt{white-space:nowrap}#bot #player{justify-self:start}#isc{grid-column:1/-1;order:-1;justify-self:stretch;justify-content:center;padding:15px 0;font-size:20px}#hint{font-size:12px}.lab{font-size:11px}}
 </style>
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
   <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span style="animation-delay:1.5s">31.12.2026</span></div>
@@ -87,56 +87,65 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 </div>
 
 <script>
-/* ---------- "Capo" in pelliccia ---------- */
+/* ---------- "Capo" in pelliccia marrone, mossa dal vento ---------- */
 {
-const el=document.getElementById('fur'),cv=el.querySelector('canvas');
-/* rumore liscio deterministico: il pelo è uguale a ogni ridisegno */
+const el=document.getElementById('fur'),cv=el.querySelector('canvas'),intro=document.getElementById('intro');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h=(x,y)=>{let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
 const sm=t=>t*t*(3-2*t);
 const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf};
 const fbm=(x,y)=>vn(x,y)*.6+vn(x*2.1+5,y*2.1+9)*.3+vn(x*4.3+1,y*4.3+3)*.1;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function draw(){
- const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);if(!fs)return;
+/* toni del visone: sottopelo scuro, pelo medio, punte più chiare */
+const LAYERS=[{n:.55,len:.75,w:.0042,l:[13,21],s:38,a:.95},{n:.5,len:1,w:.0032,l:[22,33],s:42,a:.9},{n:.34,len:1.15,w:.0024,l:[34,52],s:40,a:.9}];
+const col=(ly,b)=>`hsla(24,${ly.s}%,${ly.l[0]+(ly.l[1]-ly.l[0])*b/5}%,${ly.a})`;
+let st=null,H=null,dpr=1,W0=0,H0=0,FS=0,raf=0,last=0;
+function build(){
+ const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);if(!fs)return false;FS=fs;
  const font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`,ls=parseFloat(cs.letterSpacing)||0;
- const pad=Math.ceil(fs*.12),pv=Math.ceil(fs*.3),W=Math.ceil(el.offsetWidth)+pad*2,H=Math.ceil(el.offsetHeight)+pv*2;
- const dpr=Math.min(devicePixelRatio||1,2);
- cv.style.left=-pad+'px';cv.style.top=-pv+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;
- /* maschera delle lettere, stessa spaziatura del testo */
- const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');
- mx.font=font;mx.fillStyle='#fff';mx.textBaseline='alphabetic';
+ const pad=Math.ceil(fs*.14),pv=Math.ceil(fs*.3),W=Math.ceil(el.offsetWidth)+pad*2,Hh=Math.ceil(el.offsetHeight)+pv*2;W0=W;H0=Hh;
+ dpr=Math.min(devicePixelRatio||1,2);
+ cv.style.left=-pad+'px';cv.style.top=-pv+'px';cv.style.width=W+'px';cv.style.height=Hh+'px';cv.width=W*dpr;cv.height=Hh*dpr;
+ const m=document.createElement('canvas');m.width=W;m.height=Hh;const mx=m.getContext('2d');
+ mx.font=font;mx.fillStyle='#fff';
  const mt=mx.measureText('C'),asc=mt.fontBoundingBoxAscent||fs*.92,dsc=mt.fontBoundingBoxDescent||fs*.25,lh=parseFloat(cs.lineHeight)||fs*.8,base=pv+(lh-asc-dsc)/2+asc;
  let x=pad;for(const ch of el.firstChild.textContent){mx.fillText(ch,x,base);x+=mx.measureText(ch).width+ls}
- const A=mx.getImageData(0,0,W,H).data,al=(x,y)=>{x|=0;y|=0;return x<0||y<0||x>=W||y>=H?0:A[(y*W+x)*4+3]/255};
- const c=cv.getContext('2d');c.setTransform(dpr,1e-9,0,dpr,0,0);c.clearRect(0,0,W,H);c.lineCap='round';
+ const A=mx.getImageData(0,0,W,Hh).data,al=(x,y)=>{x|=0;y|=0;return x<0||y<0||x>=W||y>=Hh?0:A[(y*W+x)*4+3]/255};
+ /* parte ferma: base piena + sottopelo + pelo medio interno, disegnati una volta */
+ st=document.createElement('canvas');st.width=W*dpr;st.height=Hh*dpr;const c=st.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.lineCap='round';
+ c.filter=`blur(${Math.max(.5,fs*.004)}px)`;c.drawImage(m,0,0);c.globalCompositeOperation='source-in';c.fillStyle='hsl(24,40%,17%)';c.fillRect(0,0,W,Hh);c.globalCompositeOperation='source-over';c.filter='none';
  const L=fs*.05,sc=1/(fs*.18);seed=7;
- /* base piena sotto il pelo, così le lettere non sembrano vuote */
- c.filter=`blur(${Math.max(.5,fs*.004)}px)`;c.globalAlpha=.9;c.drawImage(m,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#a9a9a9';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.filter='none';c.globalAlpha=1;
- /* tre strati: sottopelo scuro, pelo medio, punte chiare */
- const layers=[{n:.55,len:.75,w:.0042,tone:[150,195],a:.9},{n:.5,len:1,w:.0032,tone:[195,232],a:.85},{n:.32,len:1.15,w:.0024,tone:[236,255],a:.9}];
- for(const ly of layers){
-  const B=Array.from({length:6},()=>new Path2D()),tones=[];
-  const count=Math.round(W*H*ly.n*(60/fs)**.0*.9/Math.max(1,(fs/90)**.35));
+ const mv={x:[],y:[],dx:[],dy:[],len:[],bend:[],b:[],ly:[],wt:[]};
+ LAYERS.forEach((ly,li)=>{const B=Array.from({length:6},()=>new Path2D());
+  const count=Math.round(W*Hh*ly.n*.9/Math.max(1,(fs/90)**.35));
   for(let i=0;i<count;i++){
-   const px=rnd()*W,py=rnd()*H,a0=al(px,py);if(a0<.5)continue;
+   const px=rnd()*W,py=rnd()*Hh;if(al(px,py)<.5)continue;
    const r=L*.35,gx=al(px-r,py)-al(px+r,py),gy=al(px,py-r)-al(px,py+r),edge=Math.min(1,Math.hypot(gx,gy));
-   /* direzione: verso il basso con un'inclinazione, ciuffi dal rumore, ai bordi il pelo esce dalla lettera */
-   let ang=Math.PI/2+.5+(fbm(px*sc,py*sc)-.5)*2.4;
-   let dx=Math.cos(ang),dy=Math.sin(ang);
+   let ang=Math.PI/2+.5+(fbm(px*sc,py*sc)-.5)*2.4,dx=Math.cos(ang),dy=Math.sin(ang);
    if(edge>.05){const k=edge*.6,n=Math.hypot(gx,gy)||1;dx=dx*(1-k)+gx/n*k;dy=dy*(1-k)+gy/n*k;const q=Math.hypot(dx,dy);dx/=q;dy/=q}
    const len=L*ly.len*(.55+rnd()*.7)*(1-edge*.25),bend=(fbm(px*sc+20,py*sc)-.5)*.9;
-   const ex=px+dx*len,ey=py+dy*len,cx=px+dx*len*.5-dy*len*bend,cy=py+dy*len*.5+dx*len*bend;
-   /* luce dall'alto: più chiaro in alto, ciuffi più o meno luminosi */
-   const light=(1-py/H)*.35+fbm(px*sc*1.7+40,py*sc*1.7)*.65,b=Math.min(5,Math.max(0,Math.floor(light*6)));
-   const P=B[b];P.moveTo(px,py);P.quadraticCurveTo(cx,cy,ex,ey);
-  }
-  B.forEach((P,b)=>{const t=Math.round(ly.tone[0]+(ly.tone[1]-ly.tone[0])*b/5);c.strokeStyle=`rgba(${t},${t},${t},${ly.a})`;c.lineWidth=Math.max(.5,fs*ly.w);c.stroke(P)});
- }
- el.classList.add('on');
-}
-let tm;const redo=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};
-(document.fonts?document.fonts.load('500 100px "Space Grotesk"').then(()=>document.fonts.ready):Promise.resolve()).then(draw,draw);
-addEventListener('resize',redo);
+   const light=(1-py/Hh)*.35+fbm(px*sc*1.7+40,py*sc*1.7)*.65,b=Math.min(5,Math.max(0,Math.floor(light*6)));
+   /* si muovono le punte e i peli del bordo; il resto resta fermo */
+   if(!still&&(li===2||(li===1&&edge>.05))){mv.x.push(px);mv.y.push(py);mv.dx.push(dx);mv.dy.push(dy);mv.len.push(len);mv.bend.push(bend);mv.b.push(b);mv.ly.push(li);mv.wt.push(.55+edge*.9);continue}
+   const ex=px+dx*len,ey=py+dy*len;B[b].moveTo(px,py);B[b].quadraticCurveTo(px+dx*len*.5-dy*len*bend,py+dy*len*.5+dx*len*bend,ex,ey)}
+  B.forEach((P,b)=>{c.strokeStyle=col(ly,b);c.lineWidth=Math.max(.5,fs*ly.w);c.stroke(P)})});
+ H={n:mv.x.length};for(const k in mv)H[k]=Float32Array.from(mv[k]);
+ return true}
+/* vento: una brezza lenta più raffiche che attraversano la parola da sinistra a destra */
+function frame(t){
+ const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(st,0,0);c.setTransform(dpr,0,0,dpr,0,0);c.lineCap='round';
+ const B=[0,1,2].map(()=>Array.from({length:6},()=>new Path2D())),u=1/FS;
+ for(let i=0;i<H.n;i++){const x=H.x[i],y=H.y[i],xu=x*u,yu=y*u;
+  const g=Math.sin((xu*1.1-t*.55)*Math.PI*2);const gust=g>0?g*g*g:0;
+  const a=H.wt[i]*(Math.sin(t*1.7+xu*3+yu*2)*.12+Math.sin(t*3.9+xu*7.3+H.bend[i]*6)*.07+gust*.55);
+  const ca=Math.cos(a),sa=Math.sin(a),dx=H.dx[i]*ca-H.dy[i]*sa,dy=H.dx[i]*sa+H.dy[i]*ca,len=H.len[i],bd=H.bend[i]+a*.6;
+  B[H.ly[i]][H.b[i]].moveTo(x,y);B[H.ly[i]][H.b[i]].quadraticCurveTo(x+dx*len*.5-dy*len*bd,y+dy*len*.5+dx*len*bd,x+dx*len,y+dy*len)}
+ [1,2].forEach(li=>B[li].forEach((P,b)=>{c.strokeStyle=col(LAYERS[li],b);c.lineWidth=Math.max(.5,FS*LAYERS[li].w);c.stroke(P)}))}
+function loop(ts){raf=0;if(intro.classList.contains('out')||document.hidden)return;if(ts-last>=33){last=ts;frame(ts/1000)}raf=requestAnimationFrame(loop)}
+function go(){if(!build())return;frame(0);el.classList.add('on');if(!still&&!raf)raf=requestAnimationFrame(loop)}
+let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(go,150)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st&&!raf&&!still)raf=requestAnimationFrame(loop)});
+(document.fonts?document.fonts.load('500 100px "Space Grotesk"').then(()=>document.fonts.ready):Promise.resolve()).then(go,go);
 }
 </script>
 
@@ -166,6 +175,13 @@ addEventListener('resize',redo);
 #player{display:flex;gap:14px;align-items:baseline}
 #play{position:relative}#play::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.2,1)}#play:hover::after{transform:scaleX(1);transform-origin:left}
 #hint{text-align:center;margin-bottom:12px}
+/* Iscriviti: riquadro grande in basso al centro */
+#bot .line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#bot .line .dt{justify-self:end}
+#isc{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1;padding:16px clamp(28px,3vw,44px);border:1px solid #fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .35s,color .35s;display:flex;gap:.6em;align-items:baseline}
+#isc i{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.19,1,.22,1)}
+#isc:hover{background:#fff;color:#000}#isc:hover i{transform:translateX(4px)}
+#inside{bottom:118px!important}
 #inside{position:fixed;left:50%;bottom:64px;text-shadow:0 0 12px rgba(0,0,0,.8);transform:translateX(-50%);z-index:5;display:flex;gap:28px;white-space:nowrap;text-shadow:0 0 8px #000}
 #inside[hidden]{display:none}
 #sky{position:fixed;top:clamp(78px,11vh,120px);left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);z-index:3;pointer-events:none;transition:opacity .8s}
@@ -188,20 +204,21 @@ addEventListener('resize',redo);
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
 #labels{transition:opacity .6s}
-@media(max-width:700px){#inside{left:16px;right:16px;bottom:112px;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
+@media(max-width:700px){#inside{left:16px;right:16px;bottom:150px!important;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
 <div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>From disco house to techno,</span></span><span class="ln"><span>from digital to vinyl.</span></span><span class="ln"><span>Records chosen like the guests: with care.</span></span></p></div>
 <header id="top">
   <span class="t">Il Capo dell’Anno</span>
-  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Iscriviti</button></nav>
+  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button></nav>
 </header>
 <footer id="bot">
   <div id="hint" class="m">Clicca un luogo · trascina per girare</div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
-    <span class="m">31.12.2026 · 21:00 → alba</span>
+    <button id="isc" data-go="iscrizione">Iscriviti <i>→</i></button>
+    <span class="m dt">31.12.2026 · 21:00 → alba</span>
   </div>
 </footer>
 <div id="inside" hidden><span class="m" id="intxt"></span><button id="inbtn" data-go="tenda"></button><button id="exit">↳ esci</button></div>
@@ -741,7 +758,73 @@ const sg=new THREE.BufferGeometry(),sp=[],sc=[];for(let i=0;i<1800;i++){const a=
 sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,vertexColors:true,fog:false})));
 
+/* ---------- omini: manichini bianchi, ognuno con un accessorio di pelliccia diverso ---------- */
+const bodyM=S({color:0xf4f4f2,roughness:.55,emissive:0x1c1c1c});
+/* texture del pelo: ciocche corte su un colore base */
+function furTex(base,spots){return tex(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);
+ if(spots){g.fillStyle=spots;for(let i=0;i<34;i++){const x=rnd(0,w),y=rnd(0,h),r=rnd(7,13);g.beginPath();g.ellipse(x,y,r,r*.8,rnd(0,3),0,7);g.lineWidth=rnd(3,5);g.strokeStyle=spots;g.setLineDash([rnd(6,12),rnd(3,7)]);g.stroke();g.setLineDash([]);g.globalAlpha=.35;g.fill();g.globalAlpha=1}}
+ g.lineCap='round';for(let i=0;i<5200;i++){const x=rnd(0,w),y=rnd(0,h),l=rnd(5,14),a=Math.PI/2+rnd(-.5,.5),v=rnd(-1,1);g.strokeStyle=v>0?`rgba(255,255,255,${v*.22})`:`rgba(0,0,0,${-v*.3})`;g.lineWidth=rnd(.6,1.4);g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}},2,2)}
+/* ciuffi di pelo veri, in un solo InstancedMesh per accessorio */
+const tuftG=new THREE.ConeGeometry(.011,1,4,1,true).translate(0,.5,0);
+function samplePts(geo,n){const g=geo.index?geo.toNonIndexed():geo,P=g.attributes.position,N=g.attributes.normal,tri=P.count/3,acc=[];let tot=0;const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+ for(let i=0;i<tri;i++){a.fromBufferAttribute(P,i*3);b.fromBufferAttribute(P,i*3+1);c.fromBufferAttribute(P,i*3+2);tot+=b.clone().sub(a).cross(c.clone().sub(a)).length()/2;acc.push(tot)}
+ const out=[];for(let k=0;k<n;k++){const r=Math.random()*tot;let lo=0,hi=tri-1;while(lo<hi){const m=(lo+hi)>>1;if(acc[m]<r)lo=m+1;else hi=m}let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}const w=1-u-v,i=lo*3;
+  const p=new THREE.Vector3().fromBufferAttribute(P,i).multiplyScalar(w).add(a.fromBufferAttribute(P,i+1).multiplyScalar(u)).add(b.fromBufferAttribute(P,i+2).multiplyScalar(v));
+  const nm=new THREE.Vector3().fromBufferAttribute(N,i).multiplyScalar(w).add(a.fromBufferAttribute(N,i+1).multiplyScalar(u)).add(b.fromBufferAttribute(N,i+2).multiplyScalar(v)).normalize();out.push([p,nm])}return out}
+function fur(geo,o){const g=new THREE.Group(),m=new THREE.Mesh(geo,S({map:o.map||furTex(o.col,o.spots),bumpMap:o.map||furTex('#808080'),bumpScale:.03,roughness:1,color:0xffffff}));m.castShadow=m.receiveShadow=true;g.add(m);
+ const pts=samplePts(geo,o.n||260),im=new THREE.InstancedMesh(tuftG,S({roughness:1,color:0xffffff}),pts.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),base=new THREE.Color(o.col),cc=new THREE.Color(),sp=o.spots&&new THREE.Color(o.spots);
+ pts.forEach(([p,nm],i)=>{const d=nm.clone().add(new THREE.Vector3(rnd(-.45,.45),rnd(-.55,.05),rnd(-.45,.45))).normalize();q.setFromUnitVectors(up,d);const L=(o.len||.05)*rnd(.6,1.3),k=rnd(.8,1.3);m4.compose(p,q,new THREE.Vector3(k,L,k));im.setMatrixAt(i,m4);
+  cc.copy(sp&&Math.random()<.22?sp:base).offsetHSL(0,0,rnd(-.08,.08));im.setColorAt(i,cc.convertSRGBToLinear())});
+ im.castShadow=true;g.add(im);return g}
+/* il manichino: testa, busto, braccia e gambe con ginocchia e gomiti */
+function omino(){const root=new THREE.Group(),body=new THREE.Group();root.add(body);const mk=(geo,x,y,z,par=body)=>{const m=new THREE.Mesh(geo,bodyM);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;par.add(m);return m};
+ mk(lathe([[0,0],[.13,.01],[.155,.1],[.14,.26],[.17,.42],[.2,.52],[.17,.58],[.07,.62],[0,.63]],24),0,.9,0);
+ mk(new THREE.CylinderGeometry(.045,.05,.1,12),0,1.55,0);const head=mk(new THREE.SphereGeometry(.115,24,18),0,1.69,0);head.scale.set(.92,1.08,1);
+ const limb=(x,y,r1,r2,l1,l2)=>{const a=new THREE.Group();a.position.set(x,y,0);body.add(a);mk(new THREE.SphereGeometry(r1,12,10),0,0,0,a);mk(new THREE.CylinderGeometry(r1,r1*.85,l1,12).translate(0,-l1/2,0),0,0,0,a);
+  const b=new THREE.Group();b.position.y=-l1;a.add(b);mk(new THREE.SphereGeometry(r1*.85,12,10),0,0,0,b);mk(new THREE.CylinderGeometry(r1*.82,r2,l2,12).translate(0,-l2/2,0),0,0,0,b);mk(new THREE.SphereGeometry(r2*1.15,12,10),0,-l2,0,b).scale.set(1,.8,1.5);return[a,b]};
+ const L=[limb(-.085,.92,.068,.045,.44,.44),limb(.085,.92,.068,.045,.44,.44)],A=[limb(-.21,1.44,.045,.032,.29,.27),limb(.21,1.44,.045,.032,.29,.27)];
+ A[0][0].rotation.z=-.1;A[1][0].rotation.z=.1;return{root,body,head,L,A}}
+/* gli accessori, uno per omino */
+const leo=furTex('#c99a52','#2a1a0e');
+const ACC=[
+ o=>{const h=fur(new THREE.CylinderGeometry(.15,.14,.22,24,1),{col:'#ece4d4',len:.05,n:320});h.position.y=1.8;o.body.add(h)}, /* colbacco crema */
+ o=>{const g=new THREE.SphereGeometry(.14,24,14,0,Math.PI*2,0,Math.PI*.55),h=fur(g,{col:'#4a2c1a',len:.06,n:280});h.position.y=1.7;o.body.add(h);
+  for(const x of[-.12,.12]){const e=fur(new THREE.SphereGeometry(.07,14,10),{col:'#4a2c1a',len:.05,n:70});e.scale.set(.6,1.3,1);e.position.set(x,1.63,0);o.body.add(e)}}, /* colbacco con paraorecchie */
+ o=>{const t=fur(new THREE.TorusGeometry(.17,.075,14,32).rotateX(Math.PI/2),{col:'#9a9a9e',len:.07,n:380});t.position.y=1.5;o.body.add(t)}, /* stola di volpe argentata */
+ o=>{const c=fur(lathe([[.17,0],[.2,.3],[.22,.62],[.24,.82],[.2,.88],[.1,.92]],28),{col:'#3a2416',len:.05,n:650});c.position.y=.6;o.body.add(c);
+  for(const a of o.A){const s=fur(new THREE.CylinderGeometry(.065,.07,.3,14,1).translate(0,-.15,0),{col:'#3a2416',len:.04,n:90});a[0].add(s)}}, /* cappotto di pelliccia */
+ o=>{const g=lathe([[0,.13],[.12,.13],[.13,.05],[.21,0],[.22,-.02],[.14,-.02],[0,-.02]],28),h=fur(g,{map:leo,col:'#c99a52',spots:'#2a1a0e',len:.035,n:260});h.position.y=1.76;o.body.add(h)}, /* cappello maculato */
+ o=>{for(const x of[-.125,.125]){const e=fur(new THREE.SphereGeometry(.075,16,12),{col:'#e86aa6',len:.05,n:120});e.position.set(x,1.69,0);o.body.add(e)}
+  const b=new THREE.Mesh(new THREE.TorusGeometry(.13,.012,8,24,Math.PI),S({color:0xe86aa6}));b.position.y=1.69;o.body.add(b)}, /* paraorecchie rosa */
+ o=>{for(const l of o.L){const s=fur(new THREE.CylinderGeometry(.08,.085,.3,16,1).translate(0,-.25,0),{col:'#d9b98c',len:.05,n:160});l[1].add(s)}}, /* stivali après-ski */
+ o=>{const t=fur(new THREE.TorusGeometry(.13,.06,12,28).rotateX(Math.PI/2),{col:'#141414',len:.06,n:260});t.position.y=1.52;o.body.add(t);
+  const tail=fur(new THREE.CylinderGeometry(.055,.045,.55,12,1),{col:'#141414',len:.05,n:160});tail.position.set(.1,1.22,.15);tail.rotation.z=.08;o.body.add(tail)}, /* sciarpa nera lunga */
+ o=>{const v=fur(lathe([[.16,0],[.18,.25],[.21,.5],[.19,.58],[.12,.62]],24,),{col:'#f1ece0',len:.07,n:520});v.position.y=.95;o.body.add(v)}, /* gilet di montone */
+];
+/* percorsi chiusi sul prato e intorno alla piscina, più chi balla sotto il porticato */
+const PATHS=[[[-2.8,-6.7],[2.8,-6.7],[2.8,6.7],[-2.8,6.7]],[[-3.2,1.5],[-6.5,6.6],[-10.6,5.2],[-10.2,1.6],[-6.4,.6]],[[3.2,-8.6],[4.2,-15],[9,-16.4],[14.2,-13.2],[13.6,-8],[8,-6.8]],
+ [[-3.4,9.2],[3.6,9.2],[3.8,12.8],[-3.4,12.8]],[[-4,-1.2],[-11.5,-3.6],[-16,-6.4],[-12,-6.6],[-5.2,-3.6]],[[3.7,-7],[3.7,7],[3.2,8],[3.2,-8]]];
+const DANCE=[[5.6,-.6],[5.9,1.9],[6.6,3.6]];
+const groundY=(x,z)=>(x>4.4&&x<9&&Math.abs(z)<5.3)?.25:(Math.abs(x)<3.15&&Math.abs(z)<7.95)?.24:0;
+const walkers=[];
+ACC.forEach((acc,i)=>{const o=omino();acc(o);scene.add(o.root);const s=1.18+(i%3)*.05;o.root.scale.setScalar(s);
+ if(i<PATHS.length){const pts=PATHS[i].map(([x,z])=>new THREE.Vector3(x,0,z)),c=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=c;o.len=c.getLength();o.u=Math.random();o.sp=rnd(.75,1.05)*(i%2?1:-1)}
+ else{const[x,z]=DANCE[i-PATHS.length];o.root.position.set(x,.25,z);o.root.rotation.y=-Math.PI/2+rnd(-.5,.5)}
+ o.ph=Math.random()*6;walkers.push(o)});
+const tv=new THREE.Vector3();
+function moveWalkers(t,dt){walkers.forEach((o,i)=>{const[[lh,lk],[rh,rk]]=o.L,[[la,le],[ra,re]]=o.A;
+ if(o.curve){o.u=(o.u+o.sp*dt/o.len+1)%1;const p=o.curve.getPointAt(o.u);o.curve.getTangentAt(o.u,tv);if(o.sp<0)tv.negate();
+  const gy=groundY(p.x,p.z);o.root.position.set(p.x,o.root.position.y+(gy-o.root.position.y)*Math.min(1,dt*8),p.z);
+  const ry=Math.atan2(tv.x,tv.z);let d=ry-o.root.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));o.root.rotation.y+=d*Math.min(1,dt*6);
+  o.ph+=dt*Math.abs(o.sp)*4.6;const w=Math.sin(o.ph);lh.rotation.x=w*.5;rh.rotation.x=-w*.5;lk.rotation.x=Math.max(0,-Math.cos(o.ph))*.7;rk.rotation.x=Math.max(0,Math.cos(o.ph))*.7;
+  la.rotation.x=-w*.4;ra.rotation.x=w*.4;le.rotation.x=-.25;re.rotation.x=-.25;o.body.position.y=Math.abs(Math.cos(o.ph))*.03;o.body.rotation.z=0}
+ else{/* ballano a tempo con l'anteprima: 120 bpm circa */const b=t*Math.PI*2*(126/60)/2+o.ph;o.body.position.y=-Math.abs(Math.sin(b))*.06;o.body.rotation.z=Math.sin(b*.5)*.06;
+  lk.rotation.x=Math.abs(Math.sin(b))*.25;rk.rotation.x=lk.rotation.x;lh.rotation.x=-lk.rotation.x*.5;rh.rotation.x=lh.rotation.x;
+  la.rotation.x=-.9+Math.sin(b)*.35;ra.rotation.x=-.9-Math.sin(b)*.35;le.rotation.x=-.6;re.rotation.x=-.6;o.head.rotation.x=Math.sin(b*2)*.12}})}
+let lastW=0;
+
 function tick(t){
+ moveWalkers(t,Math.min(.1,t-lastW));lastW=t;
  fl.intensity=2.4+Math.sin(t*13)*.35+Math.sin(t*7.3)*.3;flame.scale.set(1+Math.sin(t*9)*.07,1+Math.sin(t*11)*.16,1+Math.cos(t*8)*.07);flame2.scale.y=1+Math.sin(t*15)*.2;flame.rotation.y=t*.8;
  for(let i=0;i<SPN;i++){sl[i]+=.006+(i%5)*.001;if(sl[i]>1)sl[i]=0;const a=i*2.4+t*.5,r=.25*(1-sl[i])+.05;sv[i*3]=-8+Math.cos(a)*r+Math.sin(t+i)*.2*sl[i];sv[i*3+1]=1+sl[i]*3.2;sv[i*3+2]=4+Math.sin(a)*r}
  sparks.attributes.position.needsUpdate=true;
