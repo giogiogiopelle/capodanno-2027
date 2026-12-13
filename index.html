@@ -60,18 +60,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{opacity:.35}}
-@media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.big{font-size:17vw;letter-spacing:-.06em}.hero{bottom:28px}
+@media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.meta>:empty{display:none}.big{font-size:17vw;letter-spacing:-.06em}.hero{bottom:28px}
 #top .t{font-size:14px;white-space:nowrap}#top nav{gap:12px!important;flex-wrap:nowrap}#top nav button{font-size:12px}#top nav button[data-go=piscina]{display:none}#top{padding:14px 16px;align-items:center}
 #bot{padding:40px 16px 14px}#bot .line{font-size:12px}#hint{font-size:12px}.lab{font-size:11px}}
 </style>
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
-  <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span class="m" style="animation-delay:1.3s">Solo su invito, ogni ospite va accettato</span><span class="m" style="animation-delay:1.4s">Born 2 B Funky × Diggiez</span><span style="animation-delay:1.5s">31.12.2026</span></div>
+  <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span class="m" style="animation-delay:1.4s">Born 2 B Funky × Diggiez</span><span style="animation-delay:1.5s">31.12.2026</span></div>
   <div class="hero">
     <h1 class="big"><span class="ln"><span>Capodanno</span></span><span class="ln r"><span>2027</span></span></h1>
     <div class="hr"></div>
     <div class="meta">
-      <span>DJ collective<br>and friends</span>
-      <span class="m">21:00 → alba<br>Porticato, tenda, piscina</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
       <span><span class="m">A mezzanotte mancano</span><span class="cdn" id="cd">—</span></span>
       <span class="go">Entra</span>
     </div>
