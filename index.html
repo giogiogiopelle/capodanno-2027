@@ -46,7 +46,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
 .meta>*{opacity:0;animation:fadeUp .9s forwards}
 .meta>*:nth-child(1){animation-delay:1.3s}.meta>*:nth-child(2){animation-delay:1.4s}.meta>*:nth-child(3){animation-delay:1.5s}.meta>*:nth-child(4){animation-delay:1.6s}
-.cdn{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;display:block;margin-top:6px}
+.cdn{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;display:flex;gap:.5em;margin-top:6px}
+.cdn .u{display:flex;flex-direction:column;align-items:flex-start}.cdn b{font-weight:inherit}
+.cdn i{font:normal 11px/1 'AUTHENTIC Sans',Arial,sans-serif;letter-spacing:.01em;color:var(--g);margin-top:7px}
 .go{justify-self:end;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;line-height:1;position:relative;padding-bottom:6px}
 .go::after{content:'';position:absolute;left:0;right:0;bottom:0;height:.5px;background:#fff;transform-origin:left;animation:draw 1.2s 2s cubic-bezier(.7,0,.2,1) both}
 .go i{display:inline-block;font-style:normal;transition:transform .5s cubic-bezier(.19,1,.22,1)}
@@ -772,7 +774,7 @@ loop();
 /* ingresso */
 const introEl=document.getElementById('intro'),cdEl=document.getElementById('cd');
 const NY=new Date(2027,0,1,0,0,0);const p2=n=>String(n).padStart(2,'0');
-function cd(){const ms=NY-new Date();if(ms<=0){cdEl.textContent='Buon 2027';return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;cdEl.textContent=`${d}g ${p2(h)}:${p2(m)}:${p2(se)}`}
+function cd(){const ms=NY-new Date();if(ms<=0){cdEl.textContent='Buon 2027';return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;cdEl.innerHTML=[[d,d===1?'giorno':'giorni'],[p2(h),'ore'],[p2(m),'minuti'],[p2(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
 cd();setInterval(cd,1000);
 function enter(){if(entered)return;introEl.classList.add('out');setTimeout(()=>{entered=true},700);try{if(!playing)start();else unlock()}catch(e){stop()}}
 introEl.addEventListener('click',e=>{if(!e.target.closest('.go')&&!wasPlaying)return;enter()});let wasPlaying=false;introEl.addEventListener('pointerdown',()=>{wasPlaying=playing},true);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
