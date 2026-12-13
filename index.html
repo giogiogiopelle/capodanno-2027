@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capodanno 2027</title>
+<title>Il Capo dell’Anno · Capodanno 2027</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="Sito invito per una festa di Capodanno: una schermata nera con il titolo, poi uno spazio 3D notturno realistico con piscina illuminata, porticato e tenda. Si cliccano i luoghi per leggere line-up, programma, informazioni e iscrizione. Stile minimale svizzero, testo bianco su nero, simile a un sito immersivo per eventi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #intro.out .ln>span{animation:leave .9s cubic-bezier(.7,0,.84,0) forwards}
 #intro.out .ln:nth-child(2)>span{animation-delay:.08s}
 #intro.out .meta,#intro.out .hr,#intro.out .ih{transition:opacity .6s;opacity:0}
+/* "Capo" in pelliccia: il testo vero resta (trasparente) per layout e accessibilità, il pelo è disegnato su canvas sopra */
+.ln.fl{padding:.14em .12em .26em;margin:-.14em -.12em -.26em}
+.fur{position:relative;display:inline-block}
+.fur.on{color:transparent}
+.fur canvas{position:absolute;pointer-events:none}
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes leave{from{transform:translateY(0)}to{transform:translateY(-110%)}}
 @keyframes fadeIn{to{opacity:1}}
@@ -70,7 +75,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
   <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span style="animation-delay:1.5s">31.12.2026</span></div>
   <div class="hero">
-    <h1 class="big"><span class="ln"><span>Una Cosa</span></span><span class="ln r"><span>A Casa 2027</span></span></h1>
+    <h1 class="big"><span class="ln fl"><span>Il <span class="fur" id="fur">Capo<canvas aria-hidden="true"></canvas></span></span></span><span class="ln r"><span>dell’Anno</span></span></h1>
     <div class="hr"></div>
     <div class="meta">
       <span class="dte"><span class="m">Giovedì</span><span class="dd">31 dicembre 2026</span></span>
@@ -80,6 +85,60 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
     </div>
   </div>
 </div>
+
+<script>
+/* ---------- "Capo" in pelliccia ---------- */
+{
+const el=document.getElementById('fur'),cv=el.querySelector('canvas');
+/* rumore liscio deterministico: il pelo è uguale a ogni ridisegno */
+const h=(x,y)=>{let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+const sm=t=>t*t*(3-2*t);
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf};
+const fbm=(x,y)=>vn(x,y)*.6+vn(x*2.1+5,y*2.1+9)*.3+vn(x*4.3+1,y*4.3+3)*.1;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function draw(){
+ const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);if(!fs)return;
+ const font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`,ls=parseFloat(cs.letterSpacing)||0;
+ const pad=Math.ceil(fs*.12),pv=Math.ceil(fs*.3),W=Math.ceil(el.offsetWidth)+pad*2,H=Math.ceil(el.offsetHeight)+pv*2;
+ const dpr=Math.min(devicePixelRatio||1,2);
+ cv.style.left=-pad+'px';cv.style.top=-pv+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;
+ /* maschera delle lettere, stessa spaziatura del testo */
+ const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');
+ mx.font=font;mx.fillStyle='#fff';mx.textBaseline='alphabetic';
+ const mt=mx.measureText('C'),asc=mt.fontBoundingBoxAscent||fs*.92,dsc=mt.fontBoundingBoxDescent||fs*.25,lh=parseFloat(cs.lineHeight)||fs*.8,base=pv+(lh-asc-dsc)/2+asc;
+ let x=pad;for(const ch of el.firstChild.textContent){mx.fillText(ch,x,base);x+=mx.measureText(ch).width+ls}
+ const A=mx.getImageData(0,0,W,H).data,al=(x,y)=>{x|=0;y|=0;return x<0||y<0||x>=W||y>=H?0:A[(y*W+x)*4+3]/255};
+ const c=cv.getContext('2d');c.setTransform(dpr,1e-9,0,dpr,0,0);c.clearRect(0,0,W,H);c.lineCap='round';
+ const L=fs*.05,sc=1/(fs*.18);seed=7;
+ /* base piena sotto il pelo, così le lettere non sembrano vuote */
+ c.filter=`blur(${Math.max(.5,fs*.004)}px)`;c.globalAlpha=.9;c.drawImage(m,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#a9a9a9';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.filter='none';c.globalAlpha=1;
+ /* tre strati: sottopelo scuro, pelo medio, punte chiare */
+ const layers=[{n:.55,len:.75,w:.0042,tone:[150,195],a:.9},{n:.5,len:1,w:.0032,tone:[195,232],a:.85},{n:.32,len:1.15,w:.0024,tone:[236,255],a:.9}];
+ for(const ly of layers){
+  const B=Array.from({length:6},()=>new Path2D()),tones=[];
+  const count=Math.round(W*H*ly.n*(60/fs)**.0*.9/Math.max(1,(fs/90)**.35));
+  for(let i=0;i<count;i++){
+   const px=rnd()*W,py=rnd()*H,a0=al(px,py);if(a0<.5)continue;
+   const r=L*.35,gx=al(px-r,py)-al(px+r,py),gy=al(px,py-r)-al(px,py+r),edge=Math.min(1,Math.hypot(gx,gy));
+   /* direzione: verso il basso con un'inclinazione, ciuffi dal rumore, ai bordi il pelo esce dalla lettera */
+   let ang=Math.PI/2+.5+(fbm(px*sc,py*sc)-.5)*2.4;
+   let dx=Math.cos(ang),dy=Math.sin(ang);
+   if(edge>.05){const k=edge*.6,n=Math.hypot(gx,gy)||1;dx=dx*(1-k)+gx/n*k;dy=dy*(1-k)+gy/n*k;const q=Math.hypot(dx,dy);dx/=q;dy/=q}
+   const len=L*ly.len*(.55+rnd()*.7)*(1-edge*.25),bend=(fbm(px*sc+20,py*sc)-.5)*.9;
+   const ex=px+dx*len,ey=py+dy*len,cx=px+dx*len*.5-dy*len*bend,cy=py+dy*len*.5+dx*len*bend;
+   /* luce dall'alto: più chiaro in alto, ciuffi più o meno luminosi */
+   const light=(1-py/H)*.35+fbm(px*sc*1.7+40,py*sc*1.7)*.65,b=Math.min(5,Math.max(0,Math.floor(light*6)));
+   const P=B[b];P.moveTo(px,py);P.quadraticCurveTo(cx,cy,ex,ey);
+  }
+  B.forEach((P,b)=>{const t=Math.round(ly.tone[0]+(ly.tone[1]-ly.tone[0])*b/5);c.strokeStyle=`rgba(${t},${t},${t},${ly.a})`;c.lineWidth=Math.max(.5,fs*ly.w);c.stroke(P)});
+ }
+ el.classList.add('on');
+}
+let tm;const redo=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};
+(document.fonts?document.fonts.load('500 100px "Space Grotesk"').then(()=>document.fonts.ready):Promise.resolve()).then(draw,draw);
+addEventListener('resize',redo);
+}
+</script>
 
 <style>
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -135,7 +194,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 <div id="labels"></div>
 <div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>From disco house to techno,</span></span><span class="ln"><span>from digital to vinyl.</span></span><span class="ln"><span>Records chosen like the guests: with care.</span></span></p></div>
 <header id="top">
-  <span class="t">Capodanno 2027</span>
+  <span class="t">Il Capo dell’Anno</span>
   <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Iscriviti</button></nav>
 </header>
 <footer id="bot">
