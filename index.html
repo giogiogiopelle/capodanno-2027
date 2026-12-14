@@ -143,7 +143,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .hot span{position:absolute;left:30px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;text-shadow:0 0 8px #000;opacity:.85}
 .hot:hover i{transform:scale(1.3)}.hot i{transition:transform .3s}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
-#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .4s ease-in-out}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .3s ease-in-out}
 #labels{transition:opacity .6s}
 @media(max-width:700px){#inside{left:16px;right:16px;bottom:112px;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
 </style>
@@ -313,7 +313,7 @@ const C={
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, alla cena</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
- iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
+ iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Prima compila il form: ci arriva la tua richiesta. Poi paga la quota con il link qui sotto e riceverai una mail con tutti i dettagli.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><h3 class="fh">1 · Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p><h3 class="fh">2 · Pagamento</h3><dl class="kv"><dt>Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
 var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
@@ -324,7 +324,7 @@ function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}i
 
  const f=document.getElementById('f');if(f)f.onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('fmsg'),btn=f.querySelector('.send');if(btn.disabled)return;btn.disabled=true;msg.textContent='Invio in corso…';
   try{const r=await fetch('/api/iscrizione',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Riceverai una mail con tutti i dettagli.'}
+   if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Ora paga la quota con il link qui sotto: poi riceverai una mail con tutti i dettagli.'}
    else msg.textContent=j.error==='dati_mancanti'?'Controlla nome, email e chi ti ha invitato.':'Non siamo riusciti a salvare la richiesta. Riprova tra poco.'}
   catch(_){msg.textContent='Connessione assente. Riprova tra poco.'}
   btn.disabled=false};icd()}
@@ -1170,7 +1170,7 @@ const smoother=k=>k*k*k*(k*(k*6-15)+10),soft3=k=>k*k*(3-2*k);
 const angOf=d=>{const n=d.clone().normalize();return[Math.atan2(-n.x,-n.z),Math.asin(Math.max(-1,Math.min(1,n.y)))]};
 function flyTo(P0,P1,P2,P3,endLook,o={}){const curve=new THREE.CubicBezierCurve3(P0.clone(),P1,P2,P3.clone()),len=curve.getLength(),dir=V(0,0,0);cam.getWorldDirection(dir);
  const[y0,p0]=angOf(dir),[y1,p1]=angOf(endLook.clone().sub(P3));
- fly={curve,y0,p0,y1:y0+wrapA(y1-y0),p1,t:0,dur:o.dur||(o.fast?Math.min(2.6,Math.max(1.8,1.5+len*.018)):Math.min(4.8,Math.max(3.2,2.8+len*.03))),hw:o.hw===undefined?Math.min(.8,len/30):o.hw,done:o.done,dest:o.dest,cy:y0,cp:p0}}
+ fly={curve,y0,p0,y1:y0+wrapA(y1-y0),p1,t:0,dur:o.dur||(o.fast?Math.min(1.9,Math.max(1.3,1.1+len*.014)):Math.min(3.1,Math.max(2.1,1.8+len*.02))),hw:o.hw===undefined?Math.min(.8,len/30):o.hw,done:o.done,dest:o.dest,cy:y0,cp:p0}}
 function flyStep(dt){const f=fly;f.t+=dt;const k=Math.min(1,f.t/f.dur),e=soft3(k),r=smoother(Math.min(1,Math.max(0,(k-.04)/.92)));
  cam.position.copy(f.curve.getPointAt(e));
  let y=f.y0+(f.y1-f.y0)*r,p=f.p0+(f.p1-f.p0)*r;
@@ -1195,7 +1195,7 @@ const CARD={
  tenda:{k:'Sei nella tenda',t:'Tenda',l:C.tenda.l,b:kvOf('tenda')},
  bar:{k:'Sei alla cena',t:'Cena',l:'Il tavolo della cena, dall’altro lato della piscina. Tutto incluso nella quota.',acts:[['menu','Menù'],['bevande','Bevande'],['vinbrule','Vin brulé']]},
  barbecue:{k:'Sei al barbecue',t:'Barbecue',l:C.barbecue.l,b:kvOf('barbecue')},
- fuoco:{k:'Sei al fuoco',t:'Fuoco',l:C.fuoco.l,b:kvOf('fuoco')},
+ fuoco:{k:'Sei al fuoco',t:'Fuoco',l:'Il fuoco resta acceso tutta la notte, per scaldarsi tra un ballo e l’altro.'},
  casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
  porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: techno, electro e funky house, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
 function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
@@ -1205,20 +1205,20 @@ function hideCard(){cardEl.classList.remove('on')}
 cardEl.addEventListener('click',e=>{if(e.target.closest('#explore'))leave();else if(e.target.closest('.cmin')){cardEl.classList.toggle('min');e.target.closest('.cmin').textContent=cardEl.classList.contains('min')?'+':'–'}});
 function arrive(id){here=id;yawT=yaw;yawVel=0;camMode='in';showCard(id);setMode(id==='ingresso'?'welcome':'place')}
 function goPlace(id){if(!entered||camMode==='fly')return;const pl=PLACES[id];if(!pl||here===id)return;close();hideCard();setMode('fly');
- if(here&&PLACES[here].room){const old=PLACES[here];camMode='fly';setFade(1);setTimeout(()=>{zone(false);here=null;cam.position.copy(old.door);cam.lookAt(old.doorLook);camMode='out';setFade(0);goPlace(id)},420);return}
+ if(here&&PLACES[here].room){const old=PLACES[here];camMode='fly';setFade(1);setTimeout(()=>{zone(false);here=null;cam.position.copy(old.door);cam.lookAt(old.doorLook);camMode='out';setFade(0);goPlace(id)},300);return}
  const from=cam.position.clone();camMode='fly';yaw=pl.base;
  const end=pl.room?pl.door.clone():pl.pos.clone(),look=pl.room?pl.doorLook.clone():lookOf(pl),dist=from.distanceTo(end),lift=Math.min(6,1.2+dist*.1);
  /* arriva dal lato della porta, in orizzontale; parte alzandosi (dal luogo in cui è) o scendendo piano (dall'alto) */
  const P2=pl.room?end.clone().add(end.clone().sub(look).setY(0).normalize().multiplyScalar(Math.min(7,dist*.3))).add(UPV(lift*.4)):pl.door.clone().add(UPV(lift*.35));
  const P1=here?PLACES[here].door.clone().add(UPV(lift)):(()=>{const q=from.clone().lerp(P2,.35);q.y=Math.max(P2.y+lift,from.y*.85);return q})();
  here=null;
- flyTo(from,P1,P2,end,look,{dest:pl.room?null:id,done:pl.room?()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},420)}:()=>arrive(id)});
+ flyTo(from,P1,P2,end,look,{dest:pl.room?null:id,done:pl.room?()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},300)}:()=>arrive(id)});
  if(pl.station!==undefined)try{setStation(pl.station)}catch(e){}}
 /* Indietro: si alza come un drone e torna alla villa dall'alto */
 function leave(fast){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();hideCard();camMode='fly';setMode('fly');explored=true;
  const done=()=>{here=null;camMode='out';setMode('out')};
  const up=start=>{const end=orbitPos(),P1=pl.door.clone().add(UPV(Math.min(6,2+start.distanceTo(end)*.06))),P2=end.clone().lerp(P1,.3);P2.y=Math.max(P2.y,end.y*.92);flyTo(start,P1,P2,end,target.clone(),{hw:.25,done,fast:!!fast})};
- if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);up(cam.position.clone())},420)}
+ if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);up(cam.position.clone())},300)}
  else up(cam.position.clone())}
 function back(){if(panel.classList.contains('on')){close();return}if(camMode==='in'&&here&&here!=='ingresso')leave(true)}
 backEl.onclick=back;
