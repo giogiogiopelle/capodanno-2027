@@ -775,8 +775,13 @@ add(RB(1.5,2.5,.12,.02),S({color:0x3a2a1c,roughness:.6}),-30,1.25,-7.45,'casa');
 const hl=new THREE.PointLight(0xffb050,1.3,16,1.6);hl.position.set(-30,3,-5.5);scene.add(hl);
 
 /* ingresso dal parcheggio */
-for(const x of[11.8,17.2])add(RB(.4,1.9,.4,.03),stuccoM,x,.95,-27,'ingresso');
-for(const x of[11.8,17.2])add(new THREE.SphereGeometry(.12,12,10),bulbM,x,2.05,-27,'ingresso',false);
+for(const x of[11.8,17.2])add(RB(.4,1.9,.4,.03),stuccoM,x,.95,-31,'ingresso');
+for(const x of[11.8,17.2])add(new THREE.SphereGeometry(.12,12,10),bulbM,x,2.05,-31,'ingresso',false);
+/* stradina di pietre dal cancello fino al bordo della piscina, girando a sinistra della tenda, con i lampioncini come quella della casa */
+{const cu=new THREE.CatmullRomCurve3([[14.5,-36],[14.5,-30],[13.6,-25],[9.4,-21.8],[5.8,-17.6],[4.6,-12.4]].map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),N=44;
+ for(let i=0;i<N;i++){const k=i/(N-1),p=cu.getPointAt(k),t=cu.getTangentAt(k),nx=t.z,nz=-t.x;
+  add(new THREE.CylinderGeometry(rnd(.32,.42),rnd(.34,.44),.06,9),stoneM,p.x+rnd(-.15,.15),.03,p.z+rnd(-.15,.15),'ingresso',false).rotation.y=rnd(0,3);
+  if(i%6===3&&i>4){const s=i%12===3?1:-1;add(new THREE.CylinderGeometry(.035,.045,.55,8),iron,p.x+nx*.95*s,.28,p.z+nz*.95*s,'ingresso');add(new THREE.SphereGeometry(.08,10,8),bulbM,p.x+nx*.95*s,.6,p.z+nz*.95*s,'ingresso',false)}}}
 
 
 /* ulivi e cipressi */
@@ -1134,7 +1139,7 @@ const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
 function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
 zone(false);
 /* etichette dei luoghi */
-const SP=[['ingresso','Ingresso',14.5,2.2,-27],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
+const SP=[['ingresso','Ingresso',14.5,2.2,-31],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
 const labels=document.getElementById('labels');
 const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(.15+i*.06)+'s');labels.appendChild(b);return b});
 const v=new THREE.Vector3();
@@ -1161,7 +1166,7 @@ const PLACES={
  casa:{room:true,pos:V(RX+2.0,RY+1.6,RZ+5.5),door:V(-22,2,-3.5),doorLook:V(-20.5,1.4,-11.5),ly:RY+.95,dist:6,base:Math.PI+.32,env:[.9,.15,.18,0,.22],ui:'Piscina interna riscaldata',btn:['casa','info e regole']},
  porticato:{pos:V(3.6,2.1,1),door:V(.5,3.4,1.5),doorLook:V(9.4,1.6,0),ly:1.3,dist:6,base:Math.PI/2+.3,env:[1.1,.6,.65,.6,.22],ui:'Sotto il porticato · qui si balla',btn:['porticato','line-up']},
  fuoco:{pos:V(-7.35,1.65,5.3),door:V(-4,3.2,6.5),doorLook:V(-10.5,1,4),ly:.9,dist:3.4,base:-1.96,env:[1,.5,.6,.55,.22],ui:'Intorno al fuoco · trascina per guardare',btn:['fuoco','il caldo']},
- ingresso:{pos:V(14.5,1.8,-33),door:V(15.5,3.6,-36.5),doorLook:V(14.5,1.3,-27),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
+ ingresso:{pos:V(14.5,1.8,-37.5),door:V(15.5,3.6,-41),doorLook:V(14.5,1.3,-31),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
 /* nella scena (oggetti 3D ed etichette della mappa) cliccare un luogo ti porta lì, da qualsiasi punto;
    il banco, le bottiglie, i piatti e il pentolone ti portano al bar, e solo da lì aprono bevande, menu e vin brulé */
 function visit(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PLACES[id]&&here!==id){goPlace(id);return}if(id==='bar')return;open(id)}
