@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .ln>span{display:block;transform:translateY(110%);animation:rise 1.6s cubic-bezier(.19,1,.22,1) forwards}
 .ln:nth-child(2)>span{animation-delay:.18s}
-.sub{margin:.7em 0 0;text-align:right;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:min(calc(100cqw / 18.1),53px);letter-spacing:-.03em;line-height:1.05;opacity:0;animation:fadeUp .9s 1.1s forwards}
+.sub{margin:.7em 0 0;text-align:right;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:min(calc(100cqw / 16.1),59.6px);letter-spacing:-.03em;line-height:1.05;opacity:0;animation:fadeUp .9s 1.1s forwards}
 .hr{height:.5px;background:#fff;margin:28px 0 14px;transform:scaleX(0);transform-origin:left;animation:draw 1.6s .9s cubic-bezier(.7,0,.2,1) forwards}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
 .meta>*{opacity:0;animation:fadeUp .9s forwards}
@@ -69,6 +69,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #intro.out .ln>span{animation:leave .9s cubic-bezier(.7,0,.84,0) forwards}
 #intro.out .ln:nth-child(2)>span{animation-delay:.08s}
 #intro.out .meta,#intro.out .hr,#intro.out .ih,#intro.out .sub{transition:opacity .6s;opacity:0}
+/* copertina: titolo, sottotitolo, filetto e dati entrano tutti insieme, con la stessa curva, solo quando il font è pronto */
+#intro .ih span,#intro .sub,#intro .meta>*{animation:fadeUp 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+#intro .ln>span{animation:rise 1.1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .hr{animation:draw 1.1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .go::after{animation:draw 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+#intro:not(.ready) *,#intro:not(.ready) *::after{animation-play-state:paused!important}
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes leave{from{transform:translateY(0)}to{transform:translateY(-110%)}}
 @keyframes fadeIn{to{opacity:1}}
@@ -80,11 +86,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #bot{padding:40px 16px 14px}#bot .line{font-size:12px}#hint{font-size:12px}.lab{font-size:11px}}
 </style>
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
-  <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span style="animation-delay:1.5s">31.12.2026</span></div>
+  <div class="ih"><span>Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>31.12.2026</span></div>
   <div class="hero">
     <div class="tt">
       <h1 class="big"><span class="ln"><span>ESKIMO’S</span></span><span class="ln r"><span>LAST DANCE</span></span></h1>
-      <p class="sub">A Hectic Arctic House&nbsp;Party&nbsp;—&nbsp;NYE&nbsp;2027</p>
+      <p class="sub">New Year’s Eve House&nbsp;Party&nbsp;—&nbsp;2027</p>
     </div>
     <div class="hr"></div>
     <div class="meta">
@@ -95,6 +101,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
     </div>
   </div>
 </div>
+<script>{const i=document.getElementById('intro');(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>i.classList.add('ready')))}</script>
 
 
 <style>
@@ -246,6 +253,7 @@ body.dim #scene{filter:brightness(.55) saturate(.85)}
 #isc i{font-style:normal;transition:transform .25s}#isc:hover{background:#fff;color:#000}#isc:hover i{transform:translateX(4px)}
 body[data-mode=out] #isc,body[data-mode=place] #isc{display:flex}
 #hint{display:none}body[data-mode=out] #hint{display:block}
+#top,#bot{transition:opacity .6s .3s}body[data-mode=intro] #top,body[data-mode=intro] #bot{opacity:0;pointer-events:none;transition:none}body[data-mode=intro] #bot *{pointer-events:none}
 /* scheda del luogo: cosa c'è e cosa si può aprire, senza coprire la scena */
 #card{position:fixed;z-index:6;left:clamp(18px,3vw,36px);bottom:112px;width:min(440px,calc(100% - 36px));max-height:calc(100vh - 220px);overflow:auto;overscroll-behavior:contain;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:.5px solid var(--r);padding:14px 22px 18px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
 #card.on{opacity:1;transform:none;pointer-events:auto}
@@ -916,7 +924,7 @@ const CAST=[
  /* un terzo che fa il giro della piscina, a un quarto di giro dagli altri due */
   {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'g',u0:.25,sp:.8},
  /* nella tenda: seduti sui cuscini contro la parete, fumano e si rilassano (sugli stessi angoli dei cuscini) */
- ...[3,4,6,7].map((i,k)=>{const a=i/10*Math.PI*2+.31;return{r:'smoke',p:[TX+Math.sin(a)*2.3,TZ+Math.cos(a)*2.3],look:[TX,TZ],w:['h','g','80','p'][k]}})];
+ ...[3,4,6,7].map((i,k)=>{const a=i/10*Math.PI*2+.31;return{r:'smoke',p:[TX+Math.sin(a)*1.95,TZ+Math.cos(a)*1.95],look:[TX,TZ],w:['h','g','80','p'][k]}})];
 /* la sigaretta tra le dita della mano destra, con la brace accesa */
 const cigM=S({color:0xf2efe8,roughness:.6}),emberM=new THREE.MeshStandardMaterial({color:0xff5a10,emissive:0xff4000,emissiveIntensity:2.4});
 function cig(hand){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.007,.007,.085,8).rotateX(Math.PI/2),cigM);c.position.set(0,-.07,.05);g.add(c);
@@ -973,7 +981,7 @@ function moveWalkers(t,dt){walkers.forEach(o=>{const[[lh,lk],[rh,rk]]=o.L,[[la,l
   if(o.r==='eat')hd.rotation.y=Math.sin(t*.7+o.ph)*.25*(1-e)}
  else if(o.r==='smoke'){/* seduto, schiena al cuscino; ogni sette secondi un tiro, poi butta fuori il fumo */
   const per=7,e=pulse(t+o.ph,per,1.6,per-2.2),k=((t+o.ph)%per+per)%per;
-  B.position.y=-.24;B.rotation.x=-.12;lh.rotation.x=rh.rotation.x=-1.45;lh.rotation.z=-.12;rh.rotation.z=.12;lk.rotation.x=rk.rotation.x=1.2;
+  B.position.y=-.24;B.rotation.x=-.04;lh.rotation.x=rh.rotation.x=-1.45;lh.rotation.z=-.12;rh.rotation.z=.12;lk.rotation.x=rk.rotation.x=1.2;
   la.rotation.x=-.55;la.rotation.z=-AS+.15;ra.rotation.x=-.5-e*2.05;ra.rotation.z=AS-e*(AS+.2);
   hd.rotation.x=-.08-e*.1+Math.sin(t*.6+o.ph)*.04;hd.rotation.y=Math.sin(t*.3+o.ph)*.2*(1-e);o.exh=k>per-.6||k<.9}
  else if(o.r==='dj'){/* testa a tempo, mani sui piatti, ogni tanto una mano alla cuffia */
