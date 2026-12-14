@@ -705,10 +705,14 @@ const WEAR={
  eschimese_parka:{hide:'col',rep:[8,4]},eschimese_cappuccio:{hide:'col',rep:[5,3]},eschimese_manica:{hide:'col',rep:[3,2]},eschimese_bordo:{trim:1},
  eschimese_muffola:{hide:'boot',rep:[2,2]},eschimese_pollice:{hide:'boot',rep:[1,1]},eschimese_stivale:{hide:'boot',rep:[3,2]},eschimese_piede:{hide:'boot',rep:[3,2]},
  eschimese_gorgiera:{fur:'ruff',rep:[6,2],len:.06,sr:[2,1],up:1},eschimese_orlo:{fur:'ruff',rep:[8,1],len:.035,sr:[3,1]},
- eschimese_polsino:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]},eschimese_risvolto:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]}};
+ eschimese_polsino:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]},eschimese_risvolto:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]},
+ anni80_cappotto:{fur:'col',rep:[7,4],len:.065,sr:[3,1]},anni80_manica:{fur:'col',rep:[3,2],len:.06,sr:[1,1]},anni80_collo:{fur:'collo',rep:[6,2],len:.08,sr:[2,1]}};
 /* cappotti: visone, volpe argentata, maculato, crema, nero col collo argento, rosa */
 const COATS=[{col:'#4a2c1a',hat:'#4a2c1a'},{col:'#9a9a9e'},{col:'#c99a52',spots:'#2a1a0e',collo:'#2a1a0e'},{col:'#ece4d4',hat:'#ece4d4'},{col:'#1c1a19',collo:'#9a9a9e'},{col:'#e07aa8',hat:'#e07aa8'}];
 /* eschimesi: parka di caribù, gorgiera di lupo o di volpe bianca, stivali di foca */
+/* pellicce anni '80, pelo lungo nei colori veri (tip: il colore delle punte): volpe argentata (il DJ), volpe rossa,
+   visone, volpe bianca, cincillà, procione */
+const FUR80=[{col:'#26252a',tip:'#ecebe8'},{col:'#b5652a',tip:'#f3e6d4'},{col:'#3e2a1c',tip:'#8a6646'},{col:'#e6e2da',tip:'#a3a8b2'},{col:'#8b8986',tip:'#f0efec'},{col:'#6d6156',tip:'#1d1915'}];
 const ESKS=[{col:'#a27a52',ruff:'#8c7b66',boot:'#4b3a2c'},{col:'#d6c09c',ruff:'#f1ede5',boot:'#6b4f38'},{col:'#6e4b33',ruff:'#c9b79a',boot:'#2e241c'},{col:'#8a6a4a',ruff:'#ebe5d9',boot:'#3e3026'}];
 /* texture del pelo: ciocche corte su un colore base, a volte maculato; una tela per colore, ripetuta quanto serve */
 const furCv={},wearC={};
@@ -735,13 +739,14 @@ function shellGeo(geo){let g=shellC.get(geo);if(g)return g;
  g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('shell',new THREE.Float32BufferAttribute(sh,1));g.setIndex(ind);shellC.set(geo,g);return g}
 function furShader(sh){const u=this.userData;sh.uniforms.furLen={value:u.len};sh.uniforms.droop={value:u.droop};sh.uniforms.strands={value:strands};sh.uniforms.strandRep={value:new THREE.Vector2(...u.sr)};
+ sh.uniforms.tipCol={value:u.tip||new THREE.Color(0)};sh.uniforms.tipAmt={value:u.tip?.6:0};
  sh.vertexShader='attribute float shell;\nvarying float vShell;\nuniform float furLen,droop;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*shell*furLen;transformed.y-=droop*furLen*shell*shell;vShell=shell;');
- sh.fragmentShader='varying float vShell;\nuniform sampler2D strands;\nuniform vec2 strandRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(texture2D(strands,vUv*strandRep).r<vShell)discard;\ndiffuseColor.rgb*=mix(.6,1.,vShell);')}
-function shellMat(r,col,spots){const k=r.rep+col+(spots||'')+r.len+r.sr+(r.up?'u':'');
- if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
+ sh.fragmentShader='varying float vShell;\nuniform sampler2D strands;\nuniform vec2 strandRep;\nuniform vec3 tipCol;\nuniform float tipAmt;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(texture2D(strands,vUv*strandRep).r<vShell)discard;\ndiffuseColor.rgb*=mix(.6,1.,vShell);diffuseColor.rgb=mix(diffuseColor.rgb,tipCol,tipAmt*smoothstep(.6,1.,vShell));')}
+function shellMat(r,col,spots,tip){const k=r.rep+col+(spots||'')+r.len+r.sr+(r.up?'u':'')+(tip||'');
+ if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7,tip:tip&&new THREE.Color(tip).convertSRGBToLinear()};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
 function dress(m,r,w){if(r.trim){m.material=trimM;return}
  const col=w[r.fur||r.hide]||w.col,spots=r.fur==='col'?w.spots:null;m.material=wearMat(r,col,spots);
- if(r.fur){const f=new THREE.Mesh(shellGeo(m.geometry),shellMat(r,col,spots));f.castShadow=false;f.receiveShadow=true;m.add(f)}}
+ if(r.fur){const f=new THREE.Mesh(shellGeo(m.geometry),shellMat(r,col,spots,w.tip));f.castShadow=false;f.receiveShadow=true;m.add(f)}}
 /* l'omino: corpo a uovo, testa con il perno sul collo, gambe con piede, braccia con mano; w è la tenuta (o niente) */
 function omino(proto,w){const root=new THREE.Group(),body=proto.clone(true);root.add(body);const ms=[];
  body.traverse(m=>{if(m.isMesh)ms.push(m)});
@@ -751,12 +756,21 @@ function omino(proto,w){const root=new THREE.Group(),body=proto.clone(true);root
   else dress(m,r,w)});
  const n=k=>body.getObjectByName(k),L=[0,1].map(i=>[n('gamba'+i),n('piede'+i)]),A=[0,1].map(i=>[n('braccio'+i),n('mano'+i)]);
  A[0][0].rotation.z=-AS;A[1][0].rotation.z=AS;return{root,body,head:n('testa'),L,A}}
+/* la cuffia del DJ: archetto sopra la testa e due padiglioni sulle orecchie */
+function phones(head){const m=S({color:0x141414,roughness:.45,metalness:.3}),g=new THREE.Group();
+ const band=new THREE.Mesh(new THREE.TorusGeometry(.19,.014,8,28,Math.PI),m);band.position.y=.15;g.add(band);
+ for(const s of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.045,20).rotateZ(Math.PI/2),m);c.position.set(s*.175,.15,0);g.add(c)}
+ g.traverse(x=>{x.castShadow=true});head.add(g)}
+/* i funghi riscaldanti: due sotto il porticato, uno al bar, uno in mezzo al prato con tre amici attorno */
+const HEAT=[[7.2,4.9],[7.2,-6.3],[2.7,12.9],[-6.6,-5.6]];
 /* chi c'è e cosa fa: ogni gruppo sta in un posto e fa una cosa */
 const FIRE=[-10.5,4],DJ=[6.9*BIGS,-2.4*BIGS],B=v=>v.map(n=>n*BIGS);
 const ring=(c,r,a)=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r];
 const CAST=[
  /* ballano sotto il porticato, rivolti al DJ */
  {r:'dance',p:B([6.2,-.9]),look:DJ,v:0,w:'p'},{r:'dance',p:B([7.35,-.55]),look:DJ,v:1,w:'e'},{r:'dance',p:B([5.7,.65]),look:DJ,v:2},{r:'dance',p:B([6.85,.95]),look:DJ,v:0,w:'e'},{r:'dance',p:B([7.6,1.9]),look:DJ,v:1,w:'p'},{r:'dance',p:B([5.9,2.4]),look:DJ,v:2},
+ /* il DJ dietro la consolle, rivolto alla pista, in pelliccia anni '80 con la cuffia */
+ {r:'dj',p:[6.9*BIGS,-3.04*BIGS],look:[6.9*BIGS,0],w:'80'},
  /* mangiano al barbecue */
  {r:'eat',p:[BX-.5,BBZ+1.15],look:[BX,BBZ],w:'e'},{r:'eat',p:[BX+.55,BBZ+1.2],look:[BX,BBZ],w:'p'},
  /* bevono al bar */
@@ -765,13 +779,30 @@ const CAST=[
  {r:'talk',p:ring(FIRE,1.6,1.18),look:FIRE,g:0,w:'e'},{r:'talk',p:ring(FIRE,1.6,2.75),look:FIRE,g:0},{r:'talk',p:ring(FIRE,1.6,4.32),look:FIRE,g:0,w:'p'},
  /* due che parlano a bordo piscina */
  {r:'talk',p:[-5.3,-3.3],look:[-5.3,-2.1],g:1,w:'e'},{r:'talk',p:[-5.3,-2.1],look:[-5.3,-3.3],g:1},
+ /* tre in pelliccia anni '80 attorno al fungo riscaldante del prato */
+ {r:'talk',p:ring(HEAT[3],1.05,.4),look:HEAT[3],g:2,w:'80'},{r:'talk',p:ring(HEAT[3],1.05,2.5),look:HEAT[3],g:2,w:'80'},{r:'talk',p:ring(HEAT[3],1.05,4.6),look:HEAT[3],g:2,w:'80'},
  /* chi passeggia tra un gruppo e l'altro */
  {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'p'},{r:'walk',path:[[-5,1.4],[-6.8,8.2],[-2.2,12.3],[-4.9,5.2]],w:'e'}];
 const groundY=(x,z)=>(x>4.4*BIGS&&x<9*BIGS&&Math.abs(z)<5.3*BIGS)?.25:(Math.abs(x)<3.15*BIGS&&Math.abs(z)<7.95*BIGS)?.24:0;
+/* funghi riscaldanti: bombolone, palo, bruciatore acceso e cappello a fungo che rimanda il calore giù.
+   Il calore è finto (bruciatore che brilla col bloom, alone, cerchio caldo per terra): niente luci in più da calcolare */
+{const steel=S({color:0xa4a6aa,metalness:.8,roughness:.32}),dark=S({color:0x2b2c2e,metalness:.6,roughness:.45});
+ const burn=new THREE.MeshStandardMaterial({color:0xff6a20,emissive:0xff3a08,emissiveIntensity:1.5});
+ const under=new THREE.MeshStandardMaterial({color:0x6a6c70,metalness:.5,roughness:.4,emissive:0xff4a10,emissiveIntensity:.22,side:THREE.BackSide});
+ const warm=new THREE.MeshBasicMaterial({map:soft,color:0xff6a20,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}),
+  halo=new THREE.SpriteMaterial({map:soft,color:0xff5010,transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false});
+ const hood=lathe([[.03,.2],[.16,.17],[.3,.1],[.43,0],[.44,-.02]],32),disc=new THREE.PlaneGeometry(3.4,3.4).rotateX(-Math.PI/2);
+ const parts=[[new THREE.CylinderGeometry(.28,.31,.05,28),dark,.025],[new THREE.CylinderGeometry(.21,.23,.74,28),steel,.42],[new THREE.CylinderGeometry(.215,.215,.03,28),dark,.8],
+  [new THREE.CylinderGeometry(.032,.032,1.27,12),steel,1.435],[new THREE.CylinderGeometry(.1,.12,.24,18,1,true),burn,2.19],[new THREE.CylinderGeometry(.13,.13,.03,18),dark,2.325],[hood,steel,2.34],[hood,under,2.335]];
+ HEAT.forEach(([x,z])=>{const g=new THREE.Group(),y=groundY(x,z);g.position.set(x,y,z);
+  parts.forEach(([geo,mat,h])=>{const m=new THREE.Mesh(geo,mat);m.position.y=h;m.castShadow=mat!==burn&&mat!==under;m.receiveShadow=true;g.add(m)});
+  const sp=new THREE.Sprite(halo);sp.position.y=2.19;sp.scale.setScalar(.95);g.add(sp);
+  const w=new THREE.Mesh(disc,warm);w.position.y=.015;w.renderOrder=1;g.add(w);scene.add(g)})}
 const walkers=[];
 if(THREE.GLTFLoader)new THREE.GLTFLoader().load('models/omino.glb',g=>{const proto=g.scene.getObjectByName('corpo');
-let np=0,ne=0;
-CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'},COATS[np++%COATS.length]):c.w==='e'?Object.assign({t:'eschimese'},ESKS[ne++%ESKS.length]):null);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
+let np=0,ne=0,n8=0;
+CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'},COATS[np++%COATS.length]):c.w==='e'?Object.assign({t:'eschimese'},ESKS[ne++%ESKS.length])
+  :c.w==='80'?Object.assign({t:'anni80'},FUR80[n8++%FUR80.length]):null);if(c.r==='dj')phones(o.head);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
  if(c.r==='walk'){const pts=c.path.map(([x,z])=>new THREE.Vector3(x,0,z)),cu=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=cu;o.len=cu.getLength();o.u=Math.random();o.sp=rnd(.7,.9)}
  else{const[x,z]=c.p;o.root.position.set(x,groundY(x,z),z);o.root.rotation.y=Math.atan2(c.look[0]-x,c.look[1]-z)}
  walkers.push(o)})});
@@ -791,6 +822,10 @@ function moveWalkers(t,dt){walkers.forEach(o=>{const[[lh,lk],[rh,rk]]=o.L,[[la,l
  else if(o.r==='eat'||o.r==='drink'){const per=o.r==='eat'?4.2:5.5,e=pulse(t+o.ph,per,1.3,per-1.6);
   la.rotation.x=-.75;ra.rotation.x=-.4-e*2.1;ra.rotation.z=AS-e*(AS+.25);hd.rotation.x=o.r==='drink'?-e*.35:e*.12;B.rotation.x=o.r==='eat'?e*.05:-e*.04;
   if(o.r==='eat')hd.rotation.y=Math.sin(t*.7+o.ph)*.25*(1-e)}
+ else if(o.r==='dj'){/* testa a tempo, mani sui piatti, ogni tanto una mano alla cuffia */
+  const b=t*Math.PI*(126/60),k=Math.abs(Math.sin(b)),cue=pulse(t,11,2.6,7);
+  B.position.y=-k*.025;B.rotation.y=Math.sin(b*.25)*.06;hd.rotation.x=.18+k*.12;hd.rotation.z=-cue*.18;
+  la.rotation.x=-1.4-cue*1.5;la.rotation.z=-AS+cue*.6;ra.rotation.x=-1.38+Math.sin(b*2)*.05;ra.rotation.z=AS-.3+Math.sin(b)*.12}
  else if(o.r==='talk'){/* chi parla gesticola, gli altri annuiscono; il turno passa ogni pochi secondi */
   const grp=walkers.filter(w=>w.r==='talk'&&w.g===o.g),sp=grp[Math.floor((t+o.g*1.7)/3.4)%grp.length]===o;
   if(sp){la.rotation.x=-.7+Math.sin(t*4.1)*.35;ra.rotation.x=-.55+Math.sin(t*3.3+1)*.4;la.rotation.z=-AS+Math.sin(t*2.6)*.1;B.rotation.y=Math.sin(t*1.3)*.12;hd.rotation.x=Math.sin(t*5)*.06}
