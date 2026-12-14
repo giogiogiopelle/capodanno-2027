@@ -3,3 +3,4 @@
 .env*
 apps-script/
 *.blend1
+node_modules/
