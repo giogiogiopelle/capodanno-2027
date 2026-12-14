@@ -310,7 +310,7 @@ const SLOTS=[['23:00','Ken Joe','host · digitale'],['00:15','Götie','digitale'
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree();
 const C={
- ingresso:{k:'Ingresso',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>Vestitevi a tema eschimese, anche solo con un indumento o un accessorio in pelliccia.<br>Dopo la cena si esibiranno artisti e amici, alternandosi tra techno, electro e funky house.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Partecipa</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
+ ingresso:{k:'Ingresso',t:'Informazioni',l:'Fuori fa freddo, dentro no. Una casa vicino a Capalbio, l’ultima notte dell’anno.<br>Prima la cena, poi i DJ set: amici che si danno il cambio alla consolle, dalla disco house alla techno, fino all’alba.<br>Dress code eschimese, anche solo un capo o accessorio in pelliccia.<br>Alla lista e alla sicurezza pensa lo staff all’ingresso. A voi, il resto.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Una casa vicino a Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Musica</dt><dd>Disco house e techno, DJ set di amici che si alternano</dd><dt>Dress code</dt><dd>Eschimese, anche solo un capo in pelliccia</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Partecipa</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>23:00</td><td class="n">DJ set</td><td>Si comincia a ballare sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:15</td><td class="n">Si riparte</td><td>Porticato, fino alle 06:00</td><td></td></tr><tr><td>06:00</td><td class="n">Alba vista mare</td><td>Spaghetti all’arrabbiata per i superstiti. Per chi vuole la festa continua.</td><td></td></tr></tbody></table>`},
@@ -775,8 +775,8 @@ add(RB(1.5,2.5,.12,.02),S({color:0x3a2a1c,roughness:.6}),-30,1.25,-7.45,'casa');
 const hl=new THREE.PointLight(0xffb050,1.3,16,1.6);hl.position.set(-30,3,-5.5);scene.add(hl);
 
 /* ingresso dal parcheggio */
-for(const x of[13,16])add(RB(.4,1.9,.4,.03),stuccoM,x,.95,-20,'ingresso');
-for(const x of[13,16])add(new THREE.SphereGeometry(.12,12,10),bulbM,x,2.05,-20,'ingresso',false);
+for(const x of[11.8,17.2])add(RB(.4,1.9,.4,.03),stuccoM,x,.95,-27,'ingresso');
+for(const x of[11.8,17.2])add(new THREE.SphereGeometry(.12,12,10),bulbM,x,2.05,-27,'ingresso',false);
 
 
 /* ulivi e cipressi */
@@ -1134,7 +1134,7 @@ const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
 function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
 zone(false);
 /* etichette dei luoghi */
-const SP=[['ingresso','Ingresso',14.5,2.2,-20],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
+const SP=[['ingresso','Ingresso',14.5,2.2,-27],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
 const labels=document.getElementById('labels');
 const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(.15+i*.06)+'s');labels.appendChild(b);return b});
 const v=new THREE.Vector3();
@@ -1161,7 +1161,7 @@ const PLACES={
  casa:{room:true,pos:V(RX+2.0,RY+1.6,RZ+5.5),door:V(-22,2,-3.5),doorLook:V(-20.5,1.4,-11.5),ly:RY+.95,dist:6,base:Math.PI+.32,env:[.9,.15,.18,0,.22],ui:'Piscina interna riscaldata',btn:['casa','info e regole']},
  porticato:{pos:V(3.6,2.1,1),door:V(.5,3.4,1.5),doorLook:V(9.4,1.6,0),ly:1.3,dist:6,base:Math.PI/2+.3,env:[1.1,.6,.65,.6,.22],ui:'Sotto il porticato · qui si balla',btn:['porticato','line-up']},
  fuoco:{pos:V(-7.35,1.65,5.3),door:V(-4,3.2,6.5),doorLook:V(-10.5,1,4),ly:.9,dist:3.4,base:-1.96,env:[1,.5,.6,.55,.22],ui:'Intorno al fuoco · trascina per guardare',btn:['fuoco','il caldo']},
- ingresso:{pos:V(14.5,1.8,-26),door:V(15.5,3.6,-29.5),doorLook:V(14.5,1.3,-20),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
+ ingresso:{pos:V(14.5,1.8,-33),door:V(15.5,3.6,-36.5),doorLook:V(14.5,1.3,-27),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
 /* nella scena (oggetti 3D ed etichette della mappa) cliccare un luogo ti porta lì, da qualsiasi punto;
    il banco, le bottiglie, i piatti e il pentolone ti portano al bar, e solo da lì aprono bevande, menu e vin brulé */
 function visit(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PLACES[id]&&here!==id){goPlace(id);return}if(id==='bar')return;open(id)}
@@ -1205,7 +1205,7 @@ const CARD={
  barbecue:{k:'Sei al barbecue',t:'Barbecue',l:C.barbecue.l,b:kvOf('barbecue')},
  fuoco:{k:'Sei al fuoco',t:'Fuoco',l:'Il fuoco resta acceso tutta la notte, per scaldarsi tra un ballo e l’altro.'},
  casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
- porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: techno, electro e funky house, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
+ porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: disco house e techno, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
 function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
  cardEl.className=c.wel?'wel':'';cardEl.innerHTML=`<div class="ch"><span class="m">${c.k}</span><button class="cmin" aria-label="Riduci o apri la scheda">–</button></div><h2 class="t ct">${c.t}</h2><div class="cb">${c.l?`<p class="cl">${c.l}</p>`:''}${c.b||''}${c.acts?`<div class="acts">${c.acts.map(([g,n])=>`<button class="act" data-go="${g}">${n} <i>→</i></button>`).join('')}</div>`:''}${c.wel?`<div class="acts wel"><button class="act pri" id="explore">Esplora la festa <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`:''}<p class="m drag">Trascina per guardarti intorno</p></div>`;
  cardEl.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')))}
