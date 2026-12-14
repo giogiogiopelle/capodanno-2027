@@ -369,14 +369,23 @@ const edgeList=[];
 const lathe=(pts,seg=28)=>new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),seg);
 
 /* luce */
-const hemi=new THREE.HemisphereLight(0x4a5c90,0x0c0a06,.7);scene.add(hemi);
-const moon=new THREE.DirectionalLight(0xa8b8ff,.7);moon.position.set(-40,60,-30);moon.castShadow=true;moon.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);
+/* cielo e luna danno poca luce: AMB e MOON la abbassano ovunque, anche nei luoghi (env).
+   A illuminare sono le fonti vere: la piscina accesa, la luce rossa del porticato, fuoco, bar, barbecue, tenda e casa */
+const AMB=.6,MOON=.55;
+const hemi=new THREE.HemisphereLight(0x4a5c90,0x0c0a06,.7*AMB);scene.add(hemi);
+const moon=new THREE.DirectionalLight(0xa8b8ff,.7*MOON);moon.position.set(-40,60,-30);moon.castShadow=true;moon.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);
 Object.assign(moon.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:10,far:160});moon.shadow.bias=-.0005;moon.shadow.normalBias=.02;scene.add(moon);
 const moonDisc=new THREE.Mesh(new THREE.SphereGeometry(4,24,16),new THREE.MeshBasicMaterial({color:0xfff6dc,fog:false}));moonDisc.position.set(-160,140,-260);scene.add(moonDisc);
 
 /* terreno, prato, colline */
-add(new THREE.PlaneGeometry(600,600).rotateX(-Math.PI/2),S({map:field}),0,0,0,null,false);
-add(new THREE.CircleGeometry(19,64).rotateX(-Math.PI/2),S({map:grass}),3,.01,-2,null,false);
+/* terreno e prato hanno un buco dove c'è la vasca (2,8 × 7,35 m di mezza misura, già allargata come BIG): così attraverso l'acqua
+   si vedono pareti, fondo e fari subacquei. holed: forma con buco, UV rimappate come quelle del piano o del cerchio di prima */
+const holed=(outer,hx0,hx1,hy0,hy1,uv)=>{const h=new THREE.Path();h.moveTo(hx0,hy0);h.lineTo(hx0,hy1);h.lineTo(hx1,hy1);h.lineTo(hx1,hy0);h.lineTo(hx0,hy0);outer.holes.push(h);
+ const g=new THREE.ShapeGeometry(outer,48),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++){const[a,b]=uv(p.getX(i),p.getY(i));u.setXY(i,a,b)}return g.rotateX(-Math.PI/2)};
+{const f=new THREE.Shape();f.moveTo(-300,-300);f.lineTo(300,-300);f.lineTo(300,300);f.lineTo(-300,300);f.lineTo(-300,-300);
+ add(holed(f,-2.85,2.85,-7.4,7.4,(x,y)=>[(x+300)/600,(y+300)/600]),S({map:field}),0,0,0,null,false);
+ const c=new THREE.Shape();c.absarc(0,0,19,0,Math.PI*2,false);
+ add(holed(c,-5.85,-.15,-9.4,5.4,(x,y)=>[(x/19+1)/2,(y/19+1)/2]),S({map:grass}),3,.01,-2,null,false)}
 const hillM=S({color:0x0a1210,roughness:1});
 [[-120,-160,70],[40,-190,90],[170,-120,60],[-200,40,80],[160,120,70]].forEach(([x,z,r])=>{const h=new THREE.Mesh(new THREE.SphereGeometry(r,24,12),hillM);h.scale.y=.28;h.position.set(x,-4,z);scene.add(h)});
 
@@ -391,13 +400,28 @@ add(new THREE.BoxGeometry(2.2,DT,PL),tile(2.2,PL),-(PW/2+1.1),DT/2,0,null);
 add(new THREE.BoxGeometry(2.2,DT,PL),tile(2.2,PL),(PW/2+1.1),DT/2,0,null);
 const copM=S({color:0xb26a46,roughness:.7});
 for(const[x,z,w,d]of[[0,-PL/2-.18,PW+.72,.36],[0,PL/2+.18,PW+.72,.36],[-PW/2-.18,0,.36,PL],[PW/2+.18,0,.36,PL]])add(RB(w,.07,d,.03),copM,x,DT+.035,z,null);
-const tileM=S({map:poolTile,emissive:0x0fa0b8,emissiveMap:poolTile,emissiveIntensity:.55,roughness:.4});
+const tileM=S({map:poolTile,emissive:0x0fa0b8,emissiveMap:poolTile,emissiveIntensity:.42,roughness:.4});
 add(new THREE.PlaneGeometry(PW,PL).rotateX(-Math.PI/2),tileM,0,-1.25,0,null,false);
 for(const[x,z,ry,w]of[[0,-PL/2,0,PW],[0,PL/2,Math.PI,PW],[-PW/2,0,Math.PI/2,PL],[PW/2,0,-Math.PI/2,PL]]){const p=add(new THREE.PlaneGeometry(w,1.5),tileM,x,-.5,z,null,false);p.rotation.y=ry}
 add(new THREE.BoxGeometry(PW,.8,1.2),tileM,0,-.85,-PL/2+.6,null,false);
-const waterM=new THREE.MeshStandardMaterial({color:0x4fd8e8,emissive:0x0aa8c0,emissiveMap:caust,emissiveIntensity:.9,transparent:true,opacity:.78,roughness:.05,metalness:.15});lin(waterM);
+/* acqua opaca (Lambert): niente riflesso a puntino della luce della piscina, brilla da sola con le caustiche.
+   Non scrive la profondità, così i fari subacquei disegnati dopo si vedono attraverso */
+const waterM=new THREE.MeshLambertMaterial({color:0x4fd8e8,emissive:0x0aa8c0,emissiveMap:caust,emissiveIntensity:.75,transparent:true,opacity:.78,depthWrite:false});lin(waterM);
 const water=add(new THREE.PlaneGeometry(PW,PL).rotateX(-Math.PI/2),waterM,0,.12,0,null,false);
-const pl=new THREE.PointLight(0x40e6ff,2.2,14,1.6);pl.position.set(0,-.4,0);scene.add(pl);
+/* la piscina accesa è una fonte di luce: una luce un metro sopra l'acqua illumina vasca, bordo e chi ci passa accanto; portata corta, così non schiarisce il porticato */
+const pl=new THREE.PointLight(0x5ae6ff,1.4,13,1.6);pl.position.set(0,1.2,0);scene.add(pl);
+/* fari subacquei: tre per lato lungo e uno sulla parete in fondo, mezzo metro sotto il pelo dell'acqua.
+   Ogni faro è un disco acceso con la ghiera, un alone sulla parete e una macchia di luce sul fondo: luce finta
+   (niente luci in più da calcolare), disegnata dopo l'acqua così brilla attraverso. g.scale.x compensa l'allargamento di BIG */
+{const lampM=new THREE.MeshBasicMaterial({color:0xf2feff,transparent:true}),rimM=S({color:0x8a9496,metalness:.7,roughness:.35});
+ const glow=(c,o)=>new THREE.MeshBasicMaterial({map:soft,color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
+ const glowW=glow(0x9ff6ff,.3),glowF=glow(0x5fe6ff,.07);
+ const lampG=new THREE.CircleGeometry(.1,24),rimG=new THREE.RingGeometry(.1,.14,24),wallG=new THREE.PlaneGeometry(1.6,1.1),floorG=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);
+ for(const[x,z,ry]of[[-PW/2,-2.6,Math.PI/2],[-PW/2,0,Math.PI/2],[-PW/2,2.6,Math.PI/2],[PW/2,-2.6,-Math.PI/2],[PW/2,0,-Math.PI/2],[PW/2,2.6,-Math.PI/2],[0,PL/2,Math.PI]]){
+  const nx=Math.sin(ry),nz=Math.cos(ry),g=new THREE.Group();g.position.set(x+nx*.012,-.5,z+nz*.012);g.rotation.y=ry;g.scale.x=1/BIGS;
+  const lamp=new THREE.Mesh(lampG,lampM);lamp.renderOrder=3;const rim=new THREE.Mesh(rimG,rimM);rim.position.z=-.002;
+  const w=new THREE.Mesh(wallG,glowW);w.position.z=-.006;w.renderOrder=2;g.add(lamp,rim,w);scene.add(g);
+  const f=new THREE.Mesh(floorG,glowF);f.position.set(x+nx*.8,-1.24,z+nz*.8);f.renderOrder=2;scene.add(f)}}
 
 
 /* porticato (PH: quanto è stato alzato rispetto al disegno di partenza) */
@@ -427,7 +451,7 @@ add(RB(1.8,.95,.7,.04),S({color:0x161616,roughness:.55}),6.9,.68,-2.4,'porticato
 for(const z of[-3.6,-1.2])add(RB(.55,1.1,.5,.03),S({color:0x0c0c0c,roughness:.7}),7.8,.8,z,'porticato');
 const bulbM=new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffb050,emissiveIntensity:3});
 /* sotto il porticato: una sola luce rossa */
-const pr=new THREE.PointLight(0xff1e1e,2.4,13,1.4);pr.position.set(6.7,2.35+PH,0);scene.add(pr);
+const pr=new THREE.PointLight(0xff1e1e,2.7,13,1.4);pr.position.set(6.7,2.35+PH,0);scene.add(pr);
 
 add(new THREE.SphereGeometry(.07,12,10),new THREE.MeshStandardMaterial({color:0xff6060,emissive:0xff1010,emissiveIntensity:3}),6.7,2.62+PH,0,'porticato',false);
 /* telo semitrasparente che chiude il porticato su tre lati: dietro (oltre la panca) e ai due capi; davanti, verso la piscina, resta aperto.
@@ -492,7 +516,7 @@ const VX=2.55;
 const STN=80,stv=new Float32Array(STN*3),sta=new Float32Array(STN);for(let i=0;i<STN;i++)sta[i]=Math.random();
 const steamG=new THREE.BufferGeometry();steamG.setAttribute('position',new THREE.BufferAttribute(stv,3));
 const steam=new THREE.Points(steamG,new THREE.PointsMaterial({map:soft,size:.32,transparent:true,opacity:.16,depthWrite:false,color:0xffffff}));steam.userData.spot='vinbrule';scene.add(steam);
-const bl=new THREE.PointLight(0xffc88a,1.3,8,1.6);bl.position.set(.3,2.4,BZ-1.2);scene.add(bl);
+const bl=new THREE.PointLight(0xffc88a,1.6,9,1.6);bl.position.set(.3,2.4,BZ-1.2);scene.add(bl);
 
 
 /* barbecue in muratura, all'angolo del porticato */
@@ -533,7 +557,7 @@ add(lathe([[0,0],[.35,0],[.55,.2],[.78,.48],[.72,.5],[.5,.25],[0,.25]],28),S({co
 for(let i=0;i<5;i++){const l=add(new THREE.CylinderGeometry(.07,.08,.9,7),woodM,-8,.42,4,'fuoco');l.rotation.z=Math.PI/2;l.rotation.y=i*.63}
 const flame=add(new THREE.ConeGeometry(.42,1.1,10,1,true),new THREE.MeshBasicMaterial({color:0xffa030,transparent:true,opacity:.92}),-8,1,4,'fuoco',false);
 const flame2=add(new THREE.ConeGeometry(.25,.7,8,1,true),new THREE.MeshBasicMaterial({color:0xfff0b0}),-8,.85,4,'fuoco',false);
-const fl=new THREE.PointLight(0xff7a20,2.6,16,1.6);fl.position.set(-8,1.5,4);fl.castShadow=false;scene.add(fl);
+const fl=new THREE.PointLight(0xff7a20,3,17,1.6);fl.position.set(-8,1.5,4);fl.castShadow=false;scene.add(fl);
 const sparks=new THREE.BufferGeometry(),SPN=80,sv=new Float32Array(SPN*3),sl=new Float32Array(SPN);
 for(let i=0;i<SPN;i++)sl[i]=Math.random();sparks.setAttribute('position',new THREE.BufferAttribute(sv,3));
 scene.add(new THREE.Points(sparks,new THREE.PointsMaterial({color:0xffb050,size:.07,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
@@ -998,7 +1022,7 @@ function tick(t){
  sparks.attributes.position.needsUpdate=true;
  for(let i=0;i<STN;i++){sta[i]+=.004+(i%7)*.0006;if(sta[i]>1)sta[i]=0;const a=i*2.1+t*.3,r=.05+sta[i]*.35;stv[i*3]=VX+Math.cos(a)*r*.6+Math.sin(t*.7+i)*.08*sta[i];stv[i*3+1]=1.2+sta[i]*1.6;stv[i*3+2]=BZ+Math.sin(a)*r*.6}
  steamG.attributes.position.needsUpdate=true;
- caust.offset.set(Math.sin(t*.3)*.06,t*.025);waterM.emissiveIntensity=.85+Math.sin(t*1.3)*.08;
+ caust.offset.set(Math.sin(t*.3)*.06,t*.025);waterM.emissiveIntensity=.75+Math.sin(t*1.3)*.07;
  pr.intensity=2.3+Math.sin(t*.7)*.2;
  tl.intensity=(camMode==='in'?.55:1.15)+Math.sin(t*3.1)*.08;tdoor.intensity=camMode==='in'?.2:1;
  cl.intensity=.8+Math.sin(t*17)*.1+Math.sin(t*7)*.08;candles.forEach((c,i)=>c.scale.y=1+Math.sin(t*14+i)*.25);
@@ -1096,7 +1120,7 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
   const k=ease(intro);mixAudio(k);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
  if(camMode!=='out'||fly)mixAudio(1);
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
- R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]-hemi.intensity)*kk;moon.intensity+=(E[3]-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
+ R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]*AMB-hemi.intensity)*kk;moon.intensity+=(E[3]*MOON-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
  const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  /* su telefono il pannello copre tutto lo schermo: si smette di disegnare la scena per non scaldare e scaricare la batteria */
  if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly))draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
