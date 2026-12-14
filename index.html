@@ -706,7 +706,7 @@ sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setAttribu
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,vertexColors:true,fog:false})));
 
 /* ---------- omini: manichini bianchi modellati in Blender (blender/omino.py → models/omino.glb), alti circa 1,5 m;
-   tutti con qualcosa di pelliccia: cappotto, eschimese, anni '80, giacca corta, sciarpa e cappello, o una scarpa sola ---------- */
+   tutti con qualcosa di pelliccia: cappotto, eschimese, anni '80, giacca corta, o sciarpa e cappello ---------- */
 const bodyM=S({color:0xdedcd8,roughness:.65,emissive:0x0a0a0a});
 const AS=.38;/* braccia a riposo, appena aperte */
 /* vestiti: nel glb ci sono sia il cappotto di pelliccia sia la tenuta da eschimese, agganciati alle parti del corpo;
@@ -732,9 +732,10 @@ const COATS=[{col:'#4a2c1a',hat:'#4a2c1a'},{col:'#9a9a9e'},{col:'#c99a52',spots:
 const FUR80=[{col:'#26252a',tip:'#ecebe8'},{col:'#b5652a',tip:'#f3e6d4'},{col:'#3e2a1c',tip:'#8a6646'},{col:'#e6e2da',tip:'#a3a8b2'},{col:'#8b8986',tip:'#f0efec'},{col:'#6d6156',tip:'#1d1915'}];
 /* giacche corte a gambe scoperte: visone nero, volpe bianca, maculata col collo scuro, volpe rossa, visone marrone */
 const JACKETS=[{col:'#141313',tip:'#5a5a5a'},{col:'#efe9df'},{col:'#c99a52',spots:'#2a1a0e',collo:'#2a1a0e'},{col:'#b5652a',tip:'#f3e6d4'},{col:'#4a2c1a',tip:'#8a6646'}];
-/* sciarpa e cappello di pelliccia, sotto niente: volpe argentata, sciarpa nera e cappello rosa, sciarpa bianca e cappello visone */
-const SCARVES=[{col:'#9a9a9e',hat:'#9a9a9e',tip:'#ecebe8'},{col:'#141313',hat:'#e07aa8'},{col:'#efe9df',hat:'#4a2c1a'}];
-/* una scarpa di pelliccia sola (one: su quale piede), e basta */
+/* sciarpa e cappello di pelliccia, sotto niente: volpe argentata, sciarpa di volpe rossa e cappello crema, sciarpa nera e cappello rosa,
+   sciarpa bianca e cappello visone, sciarpa maculata e cappello nero (nell'ordine in cui compaiono nella lista qui sotto) */
+const SCARVES=[{col:'#9a9a9e',hat:'#9a9a9e',tip:'#ecebe8'},{col:'#b5652a',hat:'#ece4d4',tip:'#f3e6d4'},{col:'#141313',hat:'#e07aa8'},{col:'#efe9df',hat:'#4a2c1a'},{col:'#c99a52',spots:'#2a1a0e',hat:'#1c1a19'}];
+/* una scarpa di pelliccia sola (one: su quale piede), e basta: per ora non la porta nessuno */
 const SHOES=[{col:'#e07aa8',one:1},{col:'#f2efe8',one:0}];
 const ESKS=[{col:'#a27a52',ruff:'#8c7b66',boot:'#4b3a2c'},{col:'#d6c09c',ruff:'#f1ede5',boot:'#6b4f38'},{col:'#6e4b33',ruff:'#c9b79a',boot:'#2e241c'},{col:'#8a6a4a',ruff:'#ebe5d9',boot:'#3e3026'}];
 /* texture del pelo: ciocche corte su un colore base, a volte maculato; una tela per colore, ripetuta quanto serve */
@@ -792,8 +793,8 @@ const ring=(c,r,a)=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r];
 const CAST=[
  /* ballano sotto il porticato, rivolti al DJ */
  {r:'dance',p:B([6.2,-.9]),look:DJ,v:0,w:'p'},{r:'dance',p:B([7.35,-.55]),look:DJ,v:1,w:'e'},{r:'dance',p:B([5.7,.65]),look:DJ,v:2,w:'g'},{r:'dance',p:B([6.85,.95]),look:DJ,v:0,w:'e'},{r:'dance',p:B([7.6,1.9]),look:DJ,v:1,w:'p'},{r:'dance',p:B([5.9,2.4]),look:DJ,v:2,w:'h'},
- /* altri due in pista: uno con la giacca corta, uno con una scarpa di pelliccia sola */
- {r:'dance',p:B([6.6,3.4]),look:DJ,v:2,w:'g'},{r:'dance',p:B([8.2,.5]),look:DJ,v:0,w:'s'},
+ /* altri due in pista: uno con la giacca corta, uno con sciarpa e cappello di pelliccia */
+ {r:'dance',p:B([6.6,3.4]),look:DJ,v:2,w:'g'},{r:'dance',p:B([8.2,.5]),look:DJ,v:0,w:'h'},
  /* il DJ dietro la consolle, rivolto alla pista, in pelliccia anni '80 con la cuffia */
  {r:'dj',p:[6.9*BIGS,-3.04*BIGS],look:[6.9*BIGS,0],w:'80'},
  /* mangiano al barbecue */
@@ -807,7 +808,7 @@ const CAST=[
  /* tre in pelliccia anni '80 attorno al fungo riscaldante del prato */
  {r:'talk',p:ring(HEAT[3],1.05,.4),look:HEAT[3],g:2,w:'80'},{r:'talk',p:ring(HEAT[3],1.05,2.5),look:HEAT[3],g:2,w:'80'},{r:'talk',p:ring(HEAT[3],1.05,4.6),look:HEAT[3],g:2,w:'80'},
  /* chi passeggia tra un gruppo e l'altro */
- {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'p',u0:0,sp:.8},{r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'s',u0:.5,sp:.8},{r:'walk',path:[[-5,1.4],[-6.8,8.2],[-2.2,12.3],[-4.9,5.2]],w:'e'}];
+ {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'p',u0:0,sp:.8},{r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'h',u0:.5,sp:.8},{r:'walk',path:[[-5,1.4],[-6.8,8.2],[-2.2,12.3],[-4.9,5.2]],w:'e'}];
 const groundY=(x,z)=>(x>4.4*BIGS&&x<9*BIGS&&Math.abs(z)<5.3*BIGS)?.25:(Math.abs(x)<3.15*BIGS&&Math.abs(z)<7.95*BIGS)?.24:0;
 /* funghi riscaldanti: bombolone, palo, bruciatore acceso e cappello a fungo che rimanda il calore giù.
    Il calore è finto (bruciatore che brilla col bloom, alone, cerchio caldo per terra): niente luci in più da calcolare */
