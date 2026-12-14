@@ -94,7 +94,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
     </div>
     <div class="hr"></div>
     <div class="meta">
-      <span class="dte"><span class="m">Giovedì</span><span class="dd">31 dicembre 2026</span></span>
+      <span class="dte"><span class="dd">31 dicembre 2026</span></span>
       <span aria-hidden="true"></span>
       <span class="cdw"><span class="m">A mezzanotte mancano</span><span class="cdn" id="cd">—</span></span>
       <span class="go">Entra</span>
@@ -165,7 +165,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
     <button id="isc" data-go="iscrizione">Partecipa <i>→</i></button>
-    <span class="m dt">31.12.2026 · 21:00 → alba</span>
+    <span class="m dt">31.12.2026 · 21:00 — till late</span>
   </div>
 </footer>
 <section id="card" aria-live="polite"></section>
@@ -206,6 +206,20 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40p
 .chk{grid-template-columns:8.5em auto 1fr;gap:8px}
 input[type=checkbox]{accent-color:#fff;width:18px;height:18px}
 .send{margin-top:24px;justify-self:start;padding:12px 0;border-bottom:.5px solid #fff}
+/* form unico, più grande, con il pagamento dentro */
+form.big{border-top:0;margin-top:28px}
+form.big .fs{margin:26px 0 4px;font:500 20px/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;padding-bottom:10px;border-bottom:.5px solid #fff}
+form.big label,form.big .prow{display:grid;grid-template-columns:9em 1fr;align-items:baseline;border-bottom:.5px solid var(--r);padding:12px 0}
+form.big .prow>span:first-child,form.big label>span:first-child{color:var(--g)}
+form.big input[type=text],form.big input[type=email]{font-size:18px;padding:6px 0}
+form.big .prow b{font-size:22px;font-weight:500}
+form.big .chk{grid-template-columns:9em auto 1fr;gap:10px}
+#panel:has(form.big){width:min(640px,100%)}
+form.big .prow>span,form.big label>span{line-height:1.4}
+form.big .ast{margin:18px 0 0;color:var(--g);font-size:13px;line-height:1.45}
+form.big .send{justify-self:stretch;margin-top:22px;padding:18px 20px;background:#fff;color:#000;border:0;font:500 20px/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;display:flex;justify-content:space-between}
+form.big .send i{font-style:normal}form.big .send:hover{background:#d9d9d9}
+@media(max-width:600px){form.big label,form.big .prow{grid-template-columns:8.2em 1fr;column-gap:8px}form.big .chk{grid-template-columns:8.2em auto 1fr}}
 .iban{font-family:"Space Grotesk",sans-serif;font-size:14px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .copy{color:var(--g);margin-left:10px}
 .tree{margin-top:8px}
@@ -271,6 +285,7 @@ body[data-mode=out] #isc,body[data-mode=place] #isc{display:flex}
 #card .drag{margin:14px 0 0;font-size:12px}
 #card.wel{left:50%;right:auto;width:min(560px,calc(100% - 36px));transform:translate(-50%,14px);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;overflow:visible;max-height:none}
 #card.wel.on{transform:translate(-50%,0)}
+#card.wel .wtx{margin:0 0 10px;padding:16px 20px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:.5px solid var(--r);font-size:14px;line-height:1.55;color:#e6e6e6}
 #card.wel .acts{grid-template-columns:1fr 1fr;gap:10px;margin:0}
 #card.wel .act{font-size:22px;padding:20px 20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #card.wel .act.pri{background:#fff;color:#000}#card.wel .act:hover{background:#fff;color:#000}#card.wel .act.pri:hover{background:#d9d9d9}
@@ -292,7 +307,7 @@ body[data-mode=welcome] #card{bottom:90px}
  #bot .line{grid-template-columns:1fr 1fr;row-gap:12px}#bot #player,#bot .dt{white-space:nowrap}#bot #player{justify-self:start}
  #isc{grid-column:1/-1;order:-1;justify-self:stretch;justify-content:center;padding:12px 0;font-size:18px}
  #card,#card.wel{left:10px;right:10px;width:auto;bottom:112px;max-height:38vh;padding:10px 16px 14px}#card .ct{font-size:24px;margin:6px 0 6px}#card .kv{grid-template-columns:6.5em 1fr}#card:not(.wel){max-height:26vh;padding:8px 12px 10px}#card:not(.wel) .ct{font-size:18px;margin:2px 0 4px}
- body[data-mode=welcome] #card{bottom:64px}#card.wel{left:12px;right:12px;width:auto;transform:translateY(14px);padding:0;max-height:none}#card.wel.on{transform:none}#card.wel .act{font-size:18px;padding:17px 14px}#top nav button{font-size:16px;padding:9px 18px}.act{font-size:16px;padding:13px 12px}.act.pri{font-size:18px;padding:16px 14px}}
+ body[data-mode=welcome] #card{bottom:64px}#card.wel{left:12px;right:12px;width:auto;transform:translateY(14px);padding:0;max-height:none}#card.wel.on{transform:none}#card.wel .act{font-size:18px;padding:17px 14px}#card.wel .wtx{font-size:13px;line-height:1.5;padding:12px 14px;max-height:46vh;overflow:auto}#top nav button{font-size:16px;padding:9px 18px}.act{font-size:16px;padding:13px 12px}.act.pri{font-size:18px;padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){body.dim #scene{filter:none}}
 </style>
 <aside id="panel" aria-hidden="true"><div class="ph"><button id="close" class="bk"><i>←</i> Indietro</button><span id="pk" class="m"></span></div><div id="pc"></div></aside>
@@ -316,7 +331,7 @@ const SLOTS=[['23:00','Ken Joe','host · digitale'],['00:15','Götie','digitale'
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree();
 const C={
- ingresso:{k:'Info',t:'Informazioni',l:'',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR)</dd><dt>Musica</dt><dd>Disco house, techno</dd><dt>Dress code</dt><dd>Eschimese</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl>`},
+ ingresso:{k:'Info',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>Vestitevi a tema eschimese, anche solo con un indumento o un accessorio in pelliccia.<br>Dopo la cena si esibiranno artisti e amici, alternandosi tra techno, electro e funky house.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, 21:00 — till late</dd><dt>Dove</dt><dd>Capalbio (GR)</dd><dt>Musica</dt><dd>Disco house, techno</dd><dt>Dress code</dt><dd>Eschimese</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>23:00</td><td class="n">DJ set</td><td>Si comincia a ballare sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:15</td><td class="n">Si riparte</td><td>Porticato, fino alle 06:00</td><td></td></tr><tr><td>06:00</td><td class="n">Alba vista mare</td><td>Spaghetti all’arrabbiata per i superstiti. Per chi vuole la festa continua.</td><td></td></tr></tbody></table>`},
@@ -327,7 +342,7 @@ const C={
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, alla cena</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
- iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Prima compila il form: ci arriva la tua richiesta. Poi paga la quota con il link qui sotto e riceverai una mail con tutti i dettagli.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><h3 class="fh">1 · Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p><h3 class="fh">2 · Pagamento</h3><dl class="kv"><dt>Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl>`},
+ iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Compila il form e paga la quota: è tutto qui sotto.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><form id="f" class="big"><p class="fs">Chi sei</p><label><span>Nome e cognome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><p class="fs">Pagamento</p><div class="prow"><span>Quota</span><b class="t">35 €</b></div><div class="prow"><span>Paga qui</span><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">Paga con Revolut ↗</a></div><div class="prow"><span>Causale</span><span>Capodanno 2027, nome e cognome</span></div><div class="prow"><span>Più quote</span><span>Un solo pagamento per più persone va bene, con il nome di ognuno nella causale. Il form va compilato da ogni invitato.</span></div><label class="chk"><span>Fatto</span><input type="checkbox" name="pagato" required><span>Ho pagato la quota</span></label><p class="ast">* Verrai messo in lista una volta ricevuti la richiesta e il pagamento. Ti scriveremo una mail con l’indirizzo preciso della casa.</p><button class="send" type="submit">Invia la richiesta <i>→</i></button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
 var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
@@ -338,7 +353,7 @@ function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}i
 
  const f=document.getElementById('f');if(f)f.onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('fmsg'),btn=f.querySelector('.send');if(btn.disabled)return;btn.disabled=true;msg.textContent='Invio in corso…';
   try{const r=await fetch('/api/iscrizione',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Ora paga la quota con il link qui sotto: poi riceverai una mail con tutti i dettagli.'}
+   if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Quando avremo visto anche il pagamento sarai in lista, e ti scriveremo l’indirizzo preciso della casa.'}
    else msg.textContent=j.error==='dati_mancanti'?'Controlla nome, email e chi ti ha invitato.':'Non siamo riusciti a salvare la richiesta. Riprova tra poco.'}
   catch(_){msg.textContent='Connessione assente. Riprova tra poco.'}
   btn.disabled=false};icd()}
@@ -1221,12 +1236,12 @@ const CARD={
  ingresso:{wel:1},
  tenda:{k:'Sei nella tenda',t:'Tenda',l:C.tenda.l,b:kvOf('tenda')},
  bar:{k:'Sei alla cena',t:'Cena',l:'Il tavolo della cena, dall’altro lato della piscina. Tutto incluso nella quota.',acts:[['menu','Menù'],['bevande','Bevande'],['vinbrule','Vin brulé']]},
- barbecue:{k:'Sei al barbecue',t:'Barbecue',l:C.barbecue.l,b:kvOf('barbecue')},
+ barbecue:{k:'Sei al barbecue',t:'Barbecue',b:kvOf('barbecue')},
  fuoco:{k:'Sei al fuoco',t:'Fuoco',l:'Il fuoco resta acceso tutta la notte, per scaldarsi tra un ballo e l’altro.'},
  casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
  porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: disco house e techno, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
 function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
- if(c.wel){cardEl.className='wel';cardEl.innerHTML=`<div class="acts wel"><button class="act pri" id="explore">Esplora <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')));return}
+ if(c.wel){cardEl.className='wel';cardEl.innerHTML=`<p class="wtx">${C.ingresso.l}</p><div class="acts wel"><button class="act pri" id="explore">Esplora <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')));return}
  cardEl.className=c.wel?'wel':'';cardEl.innerHTML=`<div class="ch"><span class="m">${c.k}</span><button class="cmin" aria-label="Riduci o apri la scheda">–</button></div><h2 class="t ct">${c.t}</h2><div class="cb">${c.l?`<p class="cl">${c.l}</p>`:''}${c.b||''}${c.acts?`<div class="acts">${c.acts.map(([g,n])=>`<button class="act" data-go="${g}">${n} <i>→</i></button>`).join('')}</div>`:''}${c.wel?`<div class="acts wel"><button class="act pri" id="explore">Esplora la festa <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`:''}<p class="m drag">Trascina per guardarti intorno</p></div>`;
  cardEl.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')))}
 function hideCard(){cardEl.classList.remove('on')}
