@@ -414,6 +414,20 @@ const bulbM=new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffb050,emi
 const pr=new THREE.PointLight(0xff1e1e,2.4,13,1.4);pr.position.set(6.7,2.35+PH,0);scene.add(pr);
 
 add(new THREE.SphereGeometry(.07,12,10),new THREE.MeshStandardMaterial({color:0xff6060,emissive:0xff1010,emissiveIntensity:3}),6.7,2.62+PH,0,'porticato',false);
+/* telo semitrasparente che chiude il porticato su tre lati: dietro (oltre la panca) e ai due capi; davanti, verso la piscina, resta aperto.
+   Ai capi pende dai travetti esterni e ne segue la pendenza, dietro da un'asta sotto il tavolato; arriva a terra con pieghe morbide,
+   più strette in alto dove è arricciato. Non fa ombra, così la luce rossa passa e lo accende da dentro */
+{const veilM=S({color:0xf3eee6,roughness:.95,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false,emissive:0x3a2620,emissiveIntensity:.3});
+ const VB=9.79,VZ=5.4,VF=4.4;
+ const veil=(p0,p1,top)=>{const L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),n=Math.round(L*24),nx=-(p1[1]-p0[1])/L,nz=(p1[0]-p0[0])/L,v=[],ix=[];
+  for(let i=0;i<=n;i++){const t=i/n,x=p0[0]+(p1[0]-p0[0])*t,z=p0[1]+(p1[1]-p0[1])*t,f=Math.sin(t*L*Math.PI/.15)*.04;
+   v.push(x+nx*f,.02,z+nz*f,x+nx*f*.55,top(x),z+nz*f*.55)}
+  for(let i=0;i<n;i++){const a=i*2;ix.push(a,a+2,a+1,a+1,a+2,a+3)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,veilM);m.userData.spot='porticato';m.renderOrder=2;scene.add(m)};
+ for(const s of[-1,1])veil([VF,s*VZ],[VB,s*VZ],x=>roofY(x)-.01);
+ veil([VB,-VZ],[VB,VZ],()=>roofY(VB)+.06);
+ const rod=add(new THREE.CylinderGeometry(.025,.025,VZ*2+.1,8),S({color:0x2a2622,metalness:.6,roughness:.4}),VB,roofY(VB)+.08,0,'porticato',false);rod.rotation.x=Math.PI/2}
 
 delete scene.add;BIG.updateMatrixWorld(true);
 /* daybed con baldacchino e orci */
