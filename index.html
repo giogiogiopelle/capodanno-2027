@@ -65,7 +65,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 @keyframes pulse{50%{opacity:.35}}
 @media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.meta>:empty{display:none}.meta .cdw{grid-column:1/-1;order:-1}.dd{margin-bottom:6px}.big{font-size:17vw;letter-spacing:-.06em}.hero{bottom:28px}
 #top .t{font-size:14px;white-space:nowrap}#top nav{gap:12px!important;flex-wrap:nowrap}#top nav button{font-size:12px}#top nav button[data-go=piscina]{display:none}#top{padding:14px 16px;align-items:center}
-#bot{padding:40px 16px 14px}#bot .line{font-size:12px}#bot .line{grid-template-columns:1fr 1fr;row-gap:12px}#bot #player,#bot .dt{white-space:nowrap}#bot #player{justify-self:start}#isc{grid-column:1/-1;order:-1;justify-self:stretch;justify-content:center;padding:15px 0;font-size:20px}#hint{font-size:12px}.lab{font-size:11px}}
+#bot{padding:40px 16px 14px}#bot .line{font-size:12px}#hint{font-size:12px}.lab{font-size:11px}}
 </style>
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
   <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span style="animation-delay:1.5s">31.12.2026</span></div>
@@ -108,13 +108,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #player{display:flex;gap:14px;align-items:baseline}
 #play{position:relative}#play::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.2,1)}#play:hover::after{transform:scaleX(1);transform-origin:left}
 #hint{text-align:center;margin-bottom:12px}
-/* Iscriviti: riquadro grande in basso al centro */
-#bot .line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-#bot .line .dt{justify-self:end}
-#isc{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1;padding:16px clamp(28px,3vw,44px);border:1px solid #fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .35s,color .35s;display:flex;gap:.6em;align-items:baseline}
-#isc i{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.19,1,.22,1)}
-#isc:hover{background:#fff;color:#000}#isc:hover i{transform:translateX(4px)}
-#inside{bottom:118px!important}
 #inside{position:fixed;left:50%;bottom:64px;text-shadow:0 0 12px rgba(0,0,0,.8);transform:translateX(-50%);z-index:5;display:flex;gap:28px;white-space:nowrap;text-shadow:0 0 8px #000}
 #inside[hidden]{display:none}
 #sky{position:fixed;top:clamp(78px,11vh,120px);left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);z-index:3;pointer-events:none;transition:opacity .8s}
@@ -137,20 +130,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
 #labels{transition:opacity .6s}
-@media(max-width:700px){#inside{left:16px;right:16px;bottom:150px!important;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
+@media(max-width:700px){#inside{left:16px;right:16px;bottom:112px;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
 <div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>From disco house to techno,</span></span><span class="ln"><span>from digital to vinyl.</span></span><span class="ln"><span>Records chosen like the guests: with care.</span></span></p></div>
 <header id="top">
   <span class="t">Capodanno 2027</span>
-  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button></nav>
+  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Partecipa</button></nav>
 </header>
 <footer id="bot">
   <div id="hint" class="m">Clicca un luogo · trascina per girare · zoom con rotella o due dita</div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
-    <button id="isc" data-go="iscrizione">Iscriviti <i>→</i></button>
     <span class="m dt">31.12.2026 · 21:00 → alba</span>
   </div>
 </footer>
@@ -248,7 +240,7 @@ const SLOTS=[['23:00','Ken Joe','host · vinile'],['00:15','Götie','Il Mondo Nu
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree();
 const C={
- ingresso:{k:'Ingresso',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>Dopo la cena si esibiranno Il Mondo Nuovo, Diggiez, Born 2 B Funky e altri artisti, alternandosi tra techno, electro e funky house.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Iscriviti</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
+ ingresso:{k:'Ingresso',t:'Informazioni',l:'Una notte. Una casa in Maremma. Tanti amici e tanta voglia di fare festa.<br>Dopo la cena si esibiranno Il Mondo Nuovo, Diggiez, Born 2 B Funky e altri artisti, alternandosi tra techno, electro e funky house.<br>All’ingresso vi accoglieranno dei membri dello staff, che si occuperà della lista e della sicurezza durante tutta la serata.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Partecipa</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>23:00</td><td class="n">DJ set</td><td>Si comincia a ballare sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:15</td><td class="n">Si riparte</td><td>Porticato, fino alle 06:00</td><td></td></tr><tr><td>06:00</td><td class="n">Alba vista mare</td><td>Spaghetti all’arrabbiata per i superstiti. Per chi vuole la festa continua.</td><td></td></tr></tbody></table>`},
@@ -259,7 +251,7 @@ const C={
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
- iscrizione:{k:'Iscrizione',t:'Iscriviti',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
+ iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
 var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'];
@@ -699,12 +691,64 @@ const sg=new THREE.BufferGeometry(),sp=[],sc=[];for(let i=0;i<1800;i++){const a=
 sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,vertexColors:true,fog:false})));
 
-/* ---------- omini: manichini bianchi modellati in Blender (blender/omino.py → models/omino.glb), alti circa 1,5 m ---------- */
+/* ---------- omini: manichini bianchi modellati in Blender (blender/omino.py → models/omino.glb), alti circa 1,5 m;
+   alcuni in pelliccia, alcuni da eschimesi, gli altri nudi ---------- */
 const bodyM=S({color:0xdedcd8,roughness:.65,emissive:0x0a0a0a});
 const AS=.38;/* braccia a riposo, appena aperte */
-/* l'omino: corpo a uovo, testa con il perno sul collo, gambe con piede, braccia con mano */
-function omino(proto){const root=new THREE.Group(),body=proto.clone(true);root.add(body);
- body.traverse(m=>{if(m.isMesh){m.material=bodyM;m.castShadow=m.receiveShadow=true}});
+/* vestiti: nel glb ci sono sia il cappotto di pelliccia sia la tenuta da eschimese, agganciati alle parti del corpo;
+   ogni omino tiene la sua (o resta nudo), con i suoi colori. Per ogni pezzo: pelo (fur) o pelle (hide), quale colore,
+   quante volte si ripete la texture del colore (rep); per il pelo la lunghezza (len) e quante volte si ripete la trama
+   dei peli attorno e lungo il pezzo (sr, interi: niente cucitura) */
+const WEAR={
+ pelliccia_cappotto:{fur:'col',rep:[7,4],len:.035,sr:[3,1]},pelliccia_manica:{fur:'col',rep:[3,2],len:.03,sr:[1,1]},
+ pelliccia_collo:{fur:'collo',rep:[6,2],len:.05,sr:[2,1]},pelliccia_colbacco:{fur:'hat',rep:[4,2],len:.035,sr:[2,1]},
+ eschimese_parka:{hide:'col',rep:[8,4]},eschimese_cappuccio:{hide:'col',rep:[5,3]},eschimese_manica:{hide:'col',rep:[3,2]},eschimese_bordo:{trim:1},
+ eschimese_muffola:{hide:'boot',rep:[2,2]},eschimese_pollice:{hide:'boot',rep:[1,1]},eschimese_stivale:{hide:'boot',rep:[3,2]},eschimese_piede:{hide:'boot',rep:[3,2]},
+ eschimese_gorgiera:{fur:'ruff',rep:[6,2],len:.06,sr:[2,1],up:1},eschimese_orlo:{fur:'ruff',rep:[8,1],len:.035,sr:[3,1]},
+ eschimese_polsino:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]},eschimese_risvolto:{fur:'ruff',rep:[3,1],len:.03,sr:[1,1]}};
+/* cappotti: visone, volpe argentata, maculato, crema, nero col collo argento, rosa */
+const COATS=[{col:'#4a2c1a',hat:'#4a2c1a'},{col:'#9a9a9e'},{col:'#c99a52',spots:'#2a1a0e',collo:'#2a1a0e'},{col:'#ece4d4',hat:'#ece4d4'},{col:'#1c1a19',collo:'#9a9a9e'},{col:'#e07aa8',hat:'#e07aa8'}];
+/* eschimesi: parka di caribù, gorgiera di lupo o di volpe bianca, stivali di foca */
+const ESKS=[{col:'#a27a52',ruff:'#8c7b66',boot:'#4b3a2c'},{col:'#d6c09c',ruff:'#f1ede5',boot:'#6b4f38'},{col:'#6e4b33',ruff:'#c9b79a',boot:'#2e241c'},{col:'#8a6a4a',ruff:'#ebe5d9',boot:'#3e3026'}];
+/* texture del pelo: ciocche corte su un colore base, a volte maculato; una tela per colore, ripetuta quanto serve */
+const furCv={},wearC={};
+function furTex(col,spots,rep){const k=col+(spots||'');
+ if(!furCv[k])furCv[k]=tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);
+  const wrap=(x,y,f)=>{for(const ox of x<20?[0,w]:x>w-20?[0,-w]:[0])for(const oy of y<20?[0,h]:y>h-20?[0,-h]:[0])f(x+ox,y+oy)};/* chi tocca il bordo ricompare dall'altra parte: niente giunture */
+  if(spots){g.fillStyle=g.strokeStyle=spots;for(let i=0;i<34;i++){const r=rnd(7,13),ro=rnd(0,3),lw=rnd(3,5),da=[rnd(6,12),rnd(3,7)];wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.ellipse(x,y,r,r*.8,ro,0,7);g.lineWidth=lw;g.setLineDash(da);g.stroke();g.setLineDash([]);g.globalAlpha=.35;g.fill();g.globalAlpha=1})}}
+  g.lineCap='round';for(let i=0;i<5200;i++){const l=rnd(5,14),a=Math.PI/2+rnd(-.5,.5),v=rnd(-1,1);g.strokeStyle=v>0?`rgba(255,255,255,${v*.22})`:`rgba(0,0,0,${-v*.3})`;g.lineWidth=rnd(.6,1.4);wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()})}}).image;
+ const t=new THREE.CanvasTexture(furCv[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+/* pelle e base del pelo (più scura: è la radice, tra un pelo e l'altro) */
+function wearMat(r,col,spots){const k=r.rep+col+(spots||'')+(r.fur?'f':'h');
+ return wearC[k]||(wearC[k]=S({map:furTex(col,spots,r.rep),bumpMap:furTex('#808080',null,r.rep),bumpScale:r.fur?.03:.012,roughness:r.fur?1:.92,color:r.fur?0x8c8c8c:0xffffff,emissive:0x060606,side:THREE.DoubleSide}))}
+/* fascia ricamata del parka: rombi bianchi e rossi su pelle scura */
+const trimM=S({map:tex(256,32,(g,w,h)=>{g.fillStyle='#2b1d14';g.fillRect(0,0,w,h);g.fillStyle='#efe8da';g.fillRect(0,3,w,3);g.fillRect(0,h-6,w,3);
+ for(let x=0;x<w;x+=32){const d=(c,r)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+16,16-r);g.lineTo(x+16+r,16);g.lineTo(x+16,16+r);g.lineTo(x+16-r,16);g.closePath();g.fill()};d('#efe8da',8);d('#b3362c',5);g.fillStyle='#2f6f78';g.fillRect(x+1,13,4,6)}},6,1),roughness:.85,color:0xffffff,side:THREE.DoubleSide});
+/* pelo a gusci: SHELLS copie del pezzo, ognuna spinta un po' più fuori lungo la normale (e giù, per il peso);
+   in ogni guscio restano solo i peli più lunghi della sua altezza, letti da una trama di rumore. Un solo disegno per pezzo */
+const SHELLS=9,strands=tex(128,128,(g,w,h)=>{const im=g.createImageData(w,h);for(let i=0;i<w*h;i++){const v=Math.pow(Math.random(),.55)*255;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}g.putImageData(im,0,0)},1,1,false);
+const shellC=new WeakMap();
+function shellGeo(geo){let g=shellC.get(geo);if(g)return g;
+ const P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,n=P.count,I=geo.index,pos=[],nor=[],uv=[],sh=[],ind=[];
+ for(let k=1;k<=SHELLS;k++){for(let i=0;i<n;i++){pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i));uv.push(U.getX(i),U.getY(i));sh.push(k/SHELLS)}
+  for(let i=0;i<I.count;i++)ind.push(I.getX(i)+(k-1)*n)}
+ g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('shell',new THREE.Float32BufferAttribute(sh,1));g.setIndex(ind);shellC.set(geo,g);return g}
+function furShader(sh){const u=this.userData;sh.uniforms.furLen={value:u.len};sh.uniforms.droop={value:u.droop};sh.uniforms.strands={value:strands};sh.uniforms.strandRep={value:new THREE.Vector2(...u.sr)};
+ sh.vertexShader='attribute float shell;\nvarying float vShell;\nuniform float furLen,droop;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*shell*furLen;transformed.y-=droop*furLen*shell*shell;vShell=shell;');
+ sh.fragmentShader='varying float vShell;\nuniform sampler2D strands;\nuniform vec2 strandRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(texture2D(strands,vUv*strandRep).r<vShell)discard;\ndiffuseColor.rgb*=mix(.6,1.,vShell);')}
+function shellMat(r,col,spots){const k=r.rep+col+(spots||'')+r.len+r.sr+(r.up?'u':'');
+ if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
+function dress(m,r,w){if(r.trim){m.material=trimM;return}
+ const col=w[r.fur||r.hide]||w.col,spots=r.fur==='col'?w.spots:null;m.material=wearMat(r,col,spots);
+ if(r.fur){const f=new THREE.Mesh(shellGeo(m.geometry),shellMat(r,col,spots));f.castShadow=false;f.receiveShadow=true;m.add(f)}}
+/* l'omino: corpo a uovo, testa con il perno sul collo, gambe con piede, braccia con mano; w è la tenuta (o niente) */
+function omino(proto,w){const root=new THREE.Group(),body=proto.clone(true);root.add(body);const ms=[];
+ body.traverse(m=>{if(m.isMesh)ms.push(m)});
+ ms.forEach(m=>{m.castShadow=m.receiveShadow=true;const k=m.name.replace(/\d+$/,''),r=WEAR[k];
+  if(!r)m.material=bodyM;
+  else if(!w||!k.startsWith(w.t+'_')||(k==='pelliccia_colbacco'&&!w.hat))m.parent.remove(m);
+  else dress(m,r,w)});
  const n=k=>body.getObjectByName(k),L=[0,1].map(i=>[n('gamba'+i),n('piede'+i)]),A=[0,1].map(i=>[n('braccio'+i),n('mano'+i)]);
  A[0][0].rotation.z=-AS;A[1][0].rotation.z=AS;return{root,body,head:n('testa'),L,A}}
 /* chi c'è e cosa fa: ogni gruppo sta in un posto e fa una cosa */
@@ -712,21 +756,22 @@ const FIRE=[-10.5,4],DJ=[6.9*BIGS,-2.4*BIGS],B=v=>v.map(n=>n*BIGS);
 const ring=(c,r,a)=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r];
 const CAST=[
  /* ballano sotto il porticato, rivolti al DJ */
- {r:'dance',p:B([6.2,-.9]),look:DJ,v:0},{r:'dance',p:B([7.35,-.55]),look:DJ,v:1},{r:'dance',p:B([5.7,.65]),look:DJ,v:2},{r:'dance',p:B([6.85,.95]),look:DJ,v:0},{r:'dance',p:B([7.6,1.9]),look:DJ,v:1},{r:'dance',p:B([5.9,2.4]),look:DJ,v:2},
+ {r:'dance',p:B([6.2,-.9]),look:DJ,v:0,w:'p'},{r:'dance',p:B([7.35,-.55]),look:DJ,v:1,w:'e'},{r:'dance',p:B([5.7,.65]),look:DJ,v:2},{r:'dance',p:B([6.85,.95]),look:DJ,v:0,w:'e'},{r:'dance',p:B([7.6,1.9]),look:DJ,v:1,w:'p'},{r:'dance',p:B([5.9,2.4]),look:DJ,v:2},
  /* mangiano al barbecue */
- {r:'eat',p:[BX-.5,BBZ+1.15],look:[BX,BBZ]},{r:'eat',p:[BX+.55,BBZ+1.2],look:[BX,BBZ]},
+ {r:'eat',p:[BX-.5,BBZ+1.15],look:[BX,BBZ],w:'e'},{r:'eat',p:[BX+.55,BBZ+1.2],look:[BX,BBZ],w:'p'},
  /* bevono al bar */
- {r:'drink',p:[-.75,BZ-.95],look:[-.75,BZ]},{r:'drink',p:[.65,BZ-.9],look:[.65,BZ]},
+ {r:'drink',p:[-.75,BZ-.95],look:[-.75,BZ],w:'p'},{r:'drink',p:[.65,BZ-.9],look:[.65,BZ]},
  /* chiacchierano intorno al fuoco */
- {r:'talk',p:ring(FIRE,1.6,1.18),look:FIRE,g:0},{r:'talk',p:ring(FIRE,1.6,2.75),look:FIRE,g:0},{r:'talk',p:ring(FIRE,1.6,4.32),look:FIRE,g:0},
+ {r:'talk',p:ring(FIRE,1.6,1.18),look:FIRE,g:0,w:'e'},{r:'talk',p:ring(FIRE,1.6,2.75),look:FIRE,g:0},{r:'talk',p:ring(FIRE,1.6,4.32),look:FIRE,g:0,w:'p'},
  /* due che parlano a bordo piscina */
- {r:'talk',p:[-5.3,-3.3],look:[-5.3,-2.1],g:1},{r:'talk',p:[-5.3,-2.1],look:[-5.3,-3.3],g:1},
+ {r:'talk',p:[-5.3,-3.3],look:[-5.3,-2.1],g:1,w:'e'},{r:'talk',p:[-5.3,-2.1],look:[-5.3,-3.3],g:1},
  /* chi passeggia tra un gruppo e l'altro */
- {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]]},{r:'walk',path:[[-5,1.4],[-6.8,8.2],[-2.2,12.3],[-4.9,5.2]]}];
+ {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'p'},{r:'walk',path:[[-5,1.4],[-6.8,8.2],[-2.2,12.3],[-4.9,5.2]],w:'e'}];
 const groundY=(x,z)=>(x>4.4*BIGS&&x<9*BIGS&&Math.abs(z)<5.3*BIGS)?.25:(Math.abs(x)<3.15*BIGS&&Math.abs(z)<7.95*BIGS)?.24:0;
 const walkers=[];
 if(THREE.GLTFLoader)new THREE.GLTFLoader().load('models/omino.glb',g=>{const proto=g.scene.getObjectByName('corpo');
-CAST.forEach((c,i)=>{const o=omino(proto);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
+let np=0,ne=0;
+CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'},COATS[np++%COATS.length]):c.w==='e'?Object.assign({t:'eschimese'},ESKS[ne++%ESKS.length]):null);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
  if(c.r==='walk'){const pts=c.path.map(([x,z])=>new THREE.Vector3(x,0,z)),cu=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=cu;o.len=cu.getLength();o.u=Math.random();o.sp=rnd(.7,.9)}
  else{const[x,z]=c.p;o.root.position.set(x,groundY(x,z),z);o.root.rotation.y=Math.atan2(c.look[0]-x,c.look[1]-z)}
  walkers.push(o)})});
