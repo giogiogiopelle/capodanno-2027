@@ -22,6 +22,8 @@
 #   eschimese_*   parka con bordo ricamato e orlo di pelo, cappuccio con la gorgiera di pelo,
 #                 maniche con polsino, muffole col pollice, stivali (mukluk) col risvolto
 #   anni80_*      pelliccia anni '80: lunga a metà polpaccio, larga, spalline, maniche a campana, collo enorme
+#   giacca_*      giacca di pelliccia corta, finisce in vita: sedere e gambe scoperti
+#   scarpa_*      scarpa di pelliccia alla caviglia, tipo doposci (una per piede: il sito può tenerne una sola)
 # Il sito tiene solo la tenuta di ciascun omino, ci mette i colori e il pelo vero.
 # I vestiti hanno le coordinate uv (giro attorno, scorrere lungo) per le texture del sito.
 
@@ -210,7 +212,7 @@ def materiali():
             'pelliccia80': tinta('pelliccia80', '#b5652a', 1)}
 
 
-TENUTE = ('pelliccia', 'eschimese', 'anni80')
+TENUTE = ('pelliccia', 'eschimese', 'anni80', 'giacca', 'scarpa')
 PANCIA = lambda y: .03 * math.exp(-((y - .72) / .25) ** 2)  # come la pancia del busto, appena più larga
 # manica dalla punta (sopra il gomito) alla spalla, chiusa da una cupola centrata sul perno:
 # così quando il braccio gira la spalla resta coperta
@@ -294,6 +296,21 @@ def vestiti(p, M, tenute, colbacco):
         for i in (0, 1):
             oggetto('anni80_manica%d' % i, giro('anni80_manica%d' % i, MANICA80, seg=22), p['braccio%d' % i], mat=M['pelliccia80'])
 
+    if 'giacca' in tenute:
+        # giacca corta: segue il busto dalla vita in su, collo piccolo, maniche intere
+        giacca = catmull([(.37, .72), (.385, .82), (.38, 1.0), (.345, 1.18), (.3, 1.3), (.235, 1.39), (.185, 1.43)], 3)
+        oggetto('giacca_busto', giro('giacca_busto', giacca, seg=36, rz=.92, avanti=PANCIA), corpo, mat=M['pelliccia'])
+        oggetto('giacca_collo', anello('giacca_collo', .19, .065, (0, 1.41, 0), s2=.95), corpo, mat=M['pelliccia'])
+        for i in (0, 1):
+            oggetto('giacca_manica%d' % i, giro('giacca_manica%d' % i, MANICA, seg=20), p['braccio%d' % i], mat=M['pelliccia'])
+
+    if 'scarpa' in tenute:
+        # gambaletto attorno alla caviglia (figlio della gamba) e scarpa tonda sopra il piede (figlia del piede)
+        for i in (0, 1):
+            oggetto('scarpa_gambale%d' % i, giro('scarpa_gambale%d' % i, [(.12, -.46), (.125, -.38), (.13, -.3), (.132, -.27)], seg=22),
+                    p['gamba%d' % i], mat=M['pelo'])
+            oggetto('scarpa_piede%d' % i, palla('scarpa_piede%d' % i, (0, -.1, .045), (.14, .105, .2)), p['piede%d' % i], mat=M['pelo'])
+
 
 def esporta():
     os.makedirs(os.path.dirname(GLB), exist_ok=True)
@@ -320,8 +337,8 @@ def anteprima(M, file):
     for o in [bpy.data.objects['corpo'], *bpy.data.objects['corpo'].children_recursive]:
         o.hide_render = True  # l'omino esportato resta in posa di riposo: nell'anteprima ci sono solo le copie
     pose = [
-        ((-1.65, 0, 0.5), ('pelliccia',), {'braccio0': (0, -.38), 'braccio1': (0, .38)}),
-        ((-.55, 0, 0.2), ('anni80',), {'braccio0': (0, -.38), 'braccio1': (0, .38)}),
+        ((-1.65, 0, 0.5), ('giacca',), {'braccio0': (0, -.38), 'braccio1': (0, .38)}),
+        ((-.55, 0, 0.2), ('scarpa',), {'braccio0': (0, -.38), 'braccio1': (0, .38), 'gamba0': (.4, 0), 'gamba1': (-.4, 0)}),
         ((.55, 0, -0.2), ('anni80',), {'braccio0': (-2.6, -.38), 'braccio1': (-2.6, .38), 'testa': (.15, 0)}),
         ((1.65, 0, -0.5), ('eschimese',), {'braccio0': (-.75, -.38), 'braccio1': (-2.5, -.25), 'testa': (-.35, 0),
                                            'gamba0': (.4, 0), 'gamba1': (-.4, 0)}),
