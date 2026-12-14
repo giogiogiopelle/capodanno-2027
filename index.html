@@ -1015,7 +1015,7 @@ const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
 function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
 zone(false);
 /* etichette dei luoghi */
-const SP=[['ingresso','Ingresso',14.5,2.2,-20],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Bar',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina riscaldata',-20.5,3.6,-11.5]];
+const SP=[['ingresso','Ingresso',14.5,2.2,-20],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Bar',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
 const labels=document.getElementById('labels');
 const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(1.2+i*.14)+'s');labels.appendChild(b);return b});
 const v=new THREE.Vector3();
