@@ -155,7 +155,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
   <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Partecipa</button></nav>
 </header>
 <footer id="bot">
-  <div id="hint" class="m">Clicca un luogo · trascina per girare · zoom con rotella o due dita</div>
+  <div id="hint" class="m">Clicca un luogo · trascina per girare · zoom con due dita</div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
     <span class="m dt">31.12.2026 · 21:00 → alba</span>
@@ -263,14 +263,15 @@ const C={
  bevande:{k:'Bar · bevande',t:'Cosa si beve',l:'Tutto incluso nella quota. Lista indicativa: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Rosso</dt><dd>Morellino di Scansano</dd><dt>Bianco</dt><dd>Vermentino</dd><dt>Bollicine</dt><dd>Per la mezzanotte</dd><dt>Birra</dt><dd>Chiara, in bottiglia</dd><dt>Miscelati</dt><dd>Gin tonic, spritz, negroni ecc.</dd><dt>Senza alcol</dt><dd>Acqua, succhi, bibite</dd></dl>`},
  vinbrule:{k:'Bar · vin brulé',t:'Vin brulé',l:'Il pentolone resta acceso tutta la notte, accanto al bar.',b:`<dl class="kv"><dt>Dentro</dt><dd>Vino rosso, arancia, cannella, chiodi di garofano, zucchero</dd><dt>Quando</dt><dd>Dalle 21:00</dd></dl><p class="note">Ricetta indicativa: qualche elemento potrebbe variare.</p>`},
  menu:{k:'Bar · menu',t:'Menu',l:'Si mangia in piedi, a casa o intorno ai falò e ai funghi riscaldanti. Menu indicativo: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Dal barbecue</dt><dd>Salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
- barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu</button></p>`},
+ barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, al bar</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
  iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
-var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'];
-function open(id){if(PL_IDS.includes(id)&&here!==id){goPlace(id);return}const c=C[id];if(!c)return;pk.textContent=c.k;pc.innerHTML=`<h2 class="t pt">${c.t}</h2>${c.l?`<p class="lead">${c.l}</p>`:''}${c.b}`;panel.classList.add('on');document.body.classList.add('dim');panel.setAttribute('aria-hidden','false');panel.scrollTop=0;
+var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
+/* bevande, cibo e vin brulé si aprono solo stando al bar: da qualsiasi altro punto ti portano al bar */
+function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PL_IDS.includes(id)&&here!==id){goPlace(id);return}const c=C[id];if(!c)return;pk.textContent=c.k;pc.innerHTML=`<h2 class="t pt">${c.t}</h2>${c.l?`<p class="lead">${c.l}</p>`:''}${c.b}`;panel.classList.add('on');document.body.classList.add('dim');panel.setAttribute('aria-hidden','false');panel.scrollTop=0;
  let di=0;pc.querySelectorAll('.pt,.lead,#icdw,.kv>*,.grid tr,.note,.fh,form>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--d',(.15+di++*.05)+'s')});
  pc.querySelectorAll('.tr1,.tr3').forEach((el,i)=>el.style.setProperty('--d',(.3+i*.12)+'s'));
 
@@ -287,7 +288,7 @@ function icd(){const el=document.getElementById('icd');if(!el)return;const pad=n
 setInterval(icd,1000);
 document.getElementById('close').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)open(g.dataset.go)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)(g.closest('#labels')?visit:open)(g.dataset.go)});
 
 /* ---------- audio: due anteprime sintetiche ---------- */
 let ac,master,playing=false,station=0,next=0,step=0,timer;
@@ -1039,7 +1040,13 @@ const PLACES={
  tenda:{pos:V(TX,1.45,TZ+2.3),door:V(TX,1.7,TZ+8),doorLook:V(TX,1.3,TZ),ly:1.05,dist:3,base:Math.PI,env:[.82,.9,.04,.05,.06],ui:'Dentro la tenda · zona relax, al caldo',btn:['tenda','la tenda'],cozy:true},
  bar:{pos:V(.5,2.05,BZ-4),door:V(.5,3.4,BZ-9),doorLook:V(.5,1,BZ),ly:1.0,dist:4,base:0,env:[1.2,.55,.7,.6,.22],ui:'Al bar · clicca le bottiglie, il pentolone o i piatti',btn:['menu','menu'],cozy:false,hot:[['bevande','Bevande',-1.1,1.35,BZ-.05],['menu','Menu',.5,1.22,BZ-.05],['vinbrule','Vin brulé',VX,1.5,BZ]]},
  barbecue:{pos:V(BX+.05,1.9,BBZ+1.85),door:V(BX+1.5,2.6,BBZ+5),doorLook:V(BX,1.2,BBZ),ly:1.2,dist:1.85,base:Math.PI,env:[.95,.4,.6,.5,.22],ui:'Al barbecue · trascina per guardare',btn:['barbecue','cosa si griglia']},
- casa:{room:true,pos:V(RX+2.0,RY+1.6,RZ+5.5),door:V(-22,2,-3.5),doorLook:V(-20.5,1.4,-11.5),ly:RY+.95,dist:6,base:Math.PI+.32,env:[.9,.15,.18,0,.22],ui:'Piscina interna riscaldata',btn:['casa','info e regole']}};
+ casa:{room:true,pos:V(RX+2.0,RY+1.6,RZ+5.5),door:V(-22,2,-3.5),doorLook:V(-20.5,1.4,-11.5),ly:RY+.95,dist:6,base:Math.PI+.32,env:[.9,.15,.18,0,.22],ui:'Piscina interna riscaldata',btn:['casa','info e regole']},
+ porticato:{pos:V(3.6,2.1,1),door:V(.5,3.4,1.5),doorLook:V(9.4,1.6,0),ly:1.3,dist:6,base:Math.PI/2+.3,env:[1.1,.6,.65,.6,.22],ui:'Sotto il porticato · qui si balla',btn:['porticato','line-up']},
+ fuoco:{pos:V(-7.35,1.65,5.3),door:V(-4,3.2,6.5),doorLook:V(-10.5,1,4),ly:.9,dist:3.4,base:-1.96,env:[1,.5,.6,.55,.22],ui:'Intorno al fuoco · trascina per guardare',btn:['fuoco','il caldo']},
+ ingresso:{pos:V(14.5,1.8,-26),door:V(15.5,3.6,-29.5),doorLook:V(14.5,1.3,-20),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
+/* nella scena (oggetti 3D ed etichette della mappa) cliccare un luogo ti porta lì, da qualsiasi punto;
+   il banco, le bottiglie, i piatti e il pentolone ti portano al bar, e solo da lì aprono bevande, menu e vin brulé */
+function visit(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PLACES[id]&&here!==id){goPlace(id);return}if(id==='bar')return;open(id)}
 const lookOf=pl=>V(pl.pos.x+Math.sin(yaw)*pl.dist,pl.ly,pl.pos.z+Math.cos(yaw)*pl.dist);
 let thT=th,phiT=phi,yawT=0,thVel=0,yawVel=0,ptx=0,pty=0,sptx=0,spty=0;
 addEventListener('pointermove',e=>{ptx=e.clientX/innerWidth*2-1;pty=e.clientY/innerHeight*2-1});
@@ -1076,7 +1083,7 @@ addEventListener('pointermove',e=>{if(!tps.has(e.pointerId))return;tps.set(e.poi
 const tpEnd=e=>{tps.delete(e.pointerId);if(tps.size<2)pinch=null};addEventListener('pointerup',tpEnd);addEventListener('pointercancel',tpEnd);
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();ray.params.Points.threshold=.15;
 addEventListener('pointerup',e=>{if(drag&&!drag.moved&&e.target===canvas&&camMode!=='fly'){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);
- const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);if(h){if(here&&h===here){if(here!=='bar')open(h);return}open(h)}}drag=null});
+ const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);if(h)visit(h)}drag=null});
 addEventListener('pointermove',e=>{if(drag||camMode!=='in')return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);canvas.style.cursor=h&&h!==here?'pointer':''});
 
 const clock=new THREE.Clock();let lastT=0,skyVis=null;const skyEl=document.getElementById('sky');
