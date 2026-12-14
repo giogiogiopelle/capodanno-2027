@@ -367,9 +367,17 @@ function sched(){const spb=60/ST[station].bpm/4;while(next<ac.currentTime+.12){c
  else{if(s===0||s===10)kick(t);if(s===4||s===12)noise(t,1500,.18,.5,'bandpass');noise(t+(s%2?spb*.18:0),9000,.03,.09,'highpass');if(FUNK[s])bass(t,FUNK[s],.22,.4,900)}
  next+=spb;step++}}
 function start(){initAudio();unlock();next=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,25);playing=true;playB.textContent='Ferma la musica'}
-function stop(){clearInterval(timer);playing=false;playB.textContent='Fai partire la musica'}
+function stop(){clearInterval(timer);playing=false;playB.textContent='Fai partire la musica';try{keep&&keep.pause()}catch(e){}}
 function setStation(i){station=(i+ST.length)%ST.length;track.classList.add('sw');setTimeout(()=>{track.textContent=ST[station].name;track.classList.remove('sw')},350);step=0;if(!playing)start()}
 playB.onclick=()=>playing?stop():start();
+/* chiudendo il browser o cambiando app la musica si ferma davvero: si spegne anche l'audio muto che su iPhone
+   teneva viva la sessione (e la faceva continuare in sottofondo). Tornando sul sito riparte se suonava */
+let resumeOnShow=false;
+function pauseHidden(){if(playing)resumeOnShow=true;stop();try{ac&&ac.suspend()}catch(e){}}
+function resumeShow(){if(!resumeOnShow||!ac)return;ac.resume().then(()=>{if(ac.state==='running'&&resumeOnShow&&!document.hidden){resumeOnShow=false;start()}}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>document.hidden?pauseHidden():resumeShow());
+addEventListener('pagehide',pauseHidden);addEventListener('pageshow',resumeShow);
+document.addEventListener('pointerdown',resumeShow,{passive:true});
 /* volume e filtro seguono la distanza: in home basso e ovattato, entrando si apre e sale */
 function mixAudio(k){if(!ac)return;const now=ac.currentTime,tv=playing?(entered?.09+.36*k:.09):0,tf=entered?650+17000*k*k:650;master.gain.setTargetAtTime(tv,now,playing?.35:.12);lp.frequency.setTargetAtTime(tf,now,.4)}
 /* in home la musica parte bassa al primo tocco (i browser non permettono di farla partire da sola) */
