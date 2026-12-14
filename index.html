@@ -31,10 +31,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
-<body>
+<body data-mode="intro">
 
 <style>
-#intro{position:fixed;inset:0;z-index:30;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.92) 100%);backdrop-filter:blur(3px);transition:opacity 1.4s .9s,backdrop-filter 1.4s .9s}
+#intro{position:fixed;inset:0;z-index:30;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.92) 100%);backdrop-filter:blur(3px);transition:opacity .8s .15s,backdrop-filter .8s .15s}
 #intro.out{opacity:0;pointer-events:none;backdrop-filter:blur(0)}
 .ih{position:absolute;top:22px;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ih span{opacity:0;animation:fadeIn 1s forwards}
@@ -143,30 +143,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .hot span{position:absolute;left:30px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;text-shadow:0 0 8px #000;opacity:.85}
 .hot:hover i{transform:scale(1.3)}.hot i{transition:transform .3s}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
-#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .3s}
 #labels{transition:opacity .6s}
 @media(max-width:700px){#inside{left:16px;right:16px;bottom:112px;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
-<div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>From disco house to techno,</span></span><span class="ln"><span>from digital to vinyl.</span></span><span class="ln"><span>Records chosen like the guests: with care.</span></span></p></div>
 <header id="top">
-  <span class="t">Capodanno 2027</span>
-  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Partecipa</button></nav>
+  <span class="t">Capodanno 2027</span><button id="back" aria-label="Torna indietro"><i>←</i> Indietro</button>
+  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button></nav>
 </header>
 <footer id="bot">
-  <div id="hint" class="m">Clicca un luogo · trascina per girare · zoom con due dita</div>
+  <div id="hint" class="m">Clicca un luogo per andarci · trascina per girare · zoom con due dita o rotella</div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
+    <button id="isc" data-go="iscrizione">Partecipa <i>→</i></button>
     <span class="m dt">31.12.2026 · 21:00 → alba</span>
   </div>
 </footer>
-<div id="inside" hidden><span class="m" id="intxt"></span><button id="inbtn" data-go="tenda"></button><button id="exit">↳ esci</button></div>
+<section id="card" aria-live="polite"></section>
 <div id="fade"></div>
 <div id="hots"></div>
 
 <style>
-#panel{position:fixed;top:0;right:0;bottom:0;z-index:10;width:min(540px,100%);background:#000;border-left:.5px solid var(--r);transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:22px clamp(18px,3vw,36px) 60px}
+#panel{position:fixed;top:0;right:0;bottom:0;z-index:10;width:min(540px,100%);background:#000;border-left:.5px solid var(--r);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:22px clamp(18px,3vw,36px) 60px}
 #panel.on{transform:none}
 .ph{display:flex;justify-content:space-between;border-bottom:.5px solid var(--r);padding-bottom:10px}
 .pt{font-size:26px;margin:96px 0 8px}
@@ -221,20 +221,56 @@ input[type=checkbox]{accent-color:#fff;width:18px;height:18px}
 #top nav button::after,#inside button::after,.kv button::after,.note button::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.2,1)}
 #top nav button:hover::after,#inside button:hover::after,.kv button:hover::after,.note button:hover::after{transform:scaleX(1);transform-origin:left}
 #top nav button{transition:color .3s}
-#scene{transition:filter .8s}
+#scene{transition:filter .4s}
 body.dim #scene{filter:brightness(.55) saturate(.85)}
 #inside:not([hidden]){animation:fadeUp .8s .1s both}
-#hint{animation:fadeUp 1s 4.8s both}
+#hint{animation:fadeUp .6s .3s both}
 #track{display:inline-block;transition:opacity .35s,transform .35s}
 #track.sw{opacity:0;transform:translateY(4px)}
 #intro .mid{transition:filter 1.4s,transform 1.6s cubic-bezier(.6,0,.2,1)}
 #intro.out .mid{filter:blur(8px);transform:scale(1.04)}
 #intro .row{transition:opacity .8s}#intro.out .row{opacity:0}
 #panel{box-shadow:-40px 0 80px rgba(0,0,0,.4)}
-#panel .ph{animation:fadeUp .6s .1s both}
+#panel .ph{animation:fadeUp .4s .05s both;align-items:center}
+/* ---------- navigazione: Indietro grande in alto a sinistra, Info e Line-up evidenti, Partecipa in basso al centro ---------- */
+#top{align-items:center}
+#top nav{gap:8px}
+#top nav button{font:500 15px/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;color:#fff;padding:10px 16px;border:.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s}
+#top nav button:hover{background:#fff;color:#000}#top nav button::after{display:none}
+#back,.bk{font:500 18px/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;padding:11px 18px 11px 14px;border:1px solid #fff;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:inline-flex;gap:.5em;align-items:center;transition:background .2s,color .2s}
+#back:hover,.bk:hover{background:#fff;color:#000}#back i,.bk i{font-style:normal;transition:transform .25s}#back:hover i,.bk:hover i{transform:translateX(-3px)}
+#back{display:none}body[data-mode=place] #back{display:inline-flex}body[data-mode=place] #top .t{display:none}
+#bot .line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#bot .line .dt{justify-self:end}
+#isc{display:none;font:500 clamp(20px,2vw,26px)/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;padding:16px clamp(30px,3vw,46px);border:1px solid #fff;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);gap:.6em;align-items:baseline;transition:background .2s,color .2s}
+#isc i{font-style:normal;transition:transform .25s}#isc:hover{background:#fff;color:#000}#isc:hover i{transform:translateX(4px)}
+body[data-mode=out] #isc,body[data-mode=place] #isc{display:flex}
+#hint{display:none}body[data-mode=out] #hint{display:block}
+/* scheda del luogo: cosa c'è e cosa si può aprire, senza coprire la scena */
+#card{position:fixed;z-index:6;left:clamp(18px,3vw,36px);bottom:112px;width:min(440px,calc(100% - 36px));max-height:calc(100vh - 220px);overflow:auto;overscroll-behavior:contain;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:.5px solid var(--r);padding:14px 22px 18px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+#card.on{opacity:1;transform:none;pointer-events:auto}
+#card .ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#card .cmin{font:500 22px/1 "Space Grotesk",sans-serif;width:32px;height:32px;margin-right:-8px;color:var(--g)}#card .cmin:hover{color:#fff}
+#card .ct{font-size:clamp(26px,2.6vw,36px);margin:10px 0 10px}
+#card .cl{color:#d2d2d2;margin:0 0 12px}
+#card .kv{grid-template-columns:7em 1fr}
+#card.min .cb{display:none}#card.min .ct{margin-bottom:2px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:16px}.acts .act{white-space:nowrap}.acts:not(.wel):has(.act:nth-child(3)){grid-template-columns:repeat(3,1fr)}.acts:not(.wel) .act{padding:14px 12px;font-size:16px}
+.act{font:500 17px/1 "Space Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;padding:15px 14px;border:1px solid #fff;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s,color .2s}
+.act:hover{background:#fff;color:#000}.act i{font-style:normal;transition:transform .25s}.act:hover i{transform:translateX(3px)}
+.act.pri{background:#fff;color:#000;font-size:20px;padding:18px 16px}.act.pri:hover{background:#d9d9d9}
+.acts.wel{grid-template-columns:1fr}
+#card .drag{margin:14px 0 0;font-size:12px}
+#card.wel{width:min(520px,calc(100% - 36px))}
+body[data-mode=welcome] #card{bottom:70px;max-height:calc(100vh - 150px)}
+@media(max-width:700px){#top nav button{font-size:13px;padding:8px 12px}#back,.bk{font-size:16px;padding:9px 14px 9px 11px}
+ #bot .line{grid-template-columns:1fr 1fr;row-gap:12px}#bot #player,#bot .dt{white-space:nowrap}#bot #player{justify-self:start}
+ #isc{grid-column:1/-1;order:-1;justify-self:stretch;justify-content:center;padding:15px 0;font-size:20px}
+ #card,#card.wel{left:10px;right:10px;width:auto;bottom:126px;max-height:38vh;padding:10px 16px 14px}#card .ct{font-size:24px;margin:6px 0 6px}#card .kv{grid-template-columns:6.5em 1fr}
+ body[data-mode=welcome] #card{bottom:58px;max-height:68vh}.act{font-size:16px;padding:13px 12px}.act.pri{font-size:18px;padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){body.dim #scene{filter:none}}
 </style>
-<aside id="panel" aria-hidden="true"><div class="ph"><span id="pk" class="m"></span><button id="close">chiudi ×</button></div><div id="pc"></div></aside>
+<aside id="panel" aria-hidden="true"><div class="ph"><button id="close" class="bk"><i>←</i> Indietro</button><span id="pk" class="m"></span></div><div id="pc"></div></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" integrity="sha384-nhO9toQuMo5osCuA0l+YFpSqscZWxDu251Bnho2gD3kSPv1neEwHg0LyEmrA+mPj" crossorigin="anonymous"></script>
@@ -259,11 +295,11 @@ const C={
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>23:00</td><td class="n">DJ set</td><td>Si comincia a ballare sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:15</td><td class="n">Si riparte</td><td>Porticato, fino alle 06:00</td><td></td></tr><tr><td>06:00</td><td class="n">Alba vista mare</td><td>Spaghetti all’arrabbiata per i superstiti. Per chi vuole la festa continua.</td><td></td></tr></tbody></table>`},
- bar:{k:'Bar',t:'Bar',l:'Dall’altro lato della piscina. Incluso nella quota.',b:`<dl class="kv"><dt>Bevande</dt><dd><button data-go="bevande">↳ cosa si beve</button></dd><dt>Vin brulé</dt><dd><button data-go="vinbrule">↳ il pentolone</button></dd><dt>Cibo</dt><dd><button data-go="menu">↳ il menu</button></dd></dl>`},
- bevande:{k:'Bar · bevande',t:'Cosa si beve',l:'Tutto incluso nella quota. Lista indicativa: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Rosso</dt><dd>Morellino di Scansano</dd><dt>Bianco</dt><dd>Vermentino</dd><dt>Bollicine</dt><dd>Per la mezzanotte</dd><dt>Birra</dt><dd>Chiara, in bottiglia</dd><dt>Miscelati</dt><dd>Gin tonic, spritz, negroni ecc.</dd><dt>Senza alcol</dt><dd>Acqua, succhi, bibite</dd></dl>`},
- vinbrule:{k:'Bar · vin brulé',t:'Vin brulé',l:'Il pentolone resta acceso tutta la notte, accanto al bar.',b:`<dl class="kv"><dt>Dentro</dt><dd>Vino rosso, arancia, cannella, chiodi di garofano, zucchero</dd><dt>Quando</dt><dd>Dalle 21:00</dd></dl><p class="note">Ricetta indicativa: qualche elemento potrebbe variare.</p>`},
- menu:{k:'Bar · menu',t:'Menu',l:'Si mangia in piedi, a casa o intorno ai falò e ai funghi riscaldanti. Menu indicativo: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Dal barbecue</dt><dd>Salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
- barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, al bar</button></p>`},
+ bar:{k:'Cena',t:'Cena',l:'Dall’altro lato della piscina. Incluso nella quota.',b:`<dl class="kv"><dt>Bevande</dt><dd><button data-go="bevande">↳ cosa si beve</button></dd><dt>Vin brulé</dt><dd><button data-go="vinbrule">↳ il pentolone</button></dd><dt>Cibo</dt><dd><button data-go="menu">↳ il menu</button></dd></dl>`},
+ bevande:{k:'Cena · bevande',t:'Cosa si beve',l:'Tutto incluso nella quota. Lista indicativa: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Rosso</dt><dd>Morellino di Scansano</dd><dt>Bianco</dt><dd>Vermentino</dd><dt>Bollicine</dt><dd>Per la mezzanotte</dd><dt>Birra</dt><dd>Chiara, in bottiglia</dd><dt>Miscelati</dt><dd>Gin tonic, spritz, negroni ecc.</dd><dt>Senza alcol</dt><dd>Acqua, succhi, bibite</dd></dl>`},
+ vinbrule:{k:'Cena · vin brulé',t:'Vin brulé',l:'Il pentolone resta acceso tutta la notte, accanto al bar.',b:`<dl class="kv"><dt>Dentro</dt><dd>Vino rosso, arancia, cannella, chiodi di garofano, zucchero</dd><dt>Quando</dt><dd>Dalle 21:00</dd></dl><p class="note">Ricetta indicativa: qualche elemento potrebbe variare.</p>`},
+ menu:{k:'Cena · menu',t:'Menu',l:'Si mangia in piedi, a casa o intorno ai falò e ai funghi riscaldanti. Menu indicativo: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Dal barbecue</dt><dd>Salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
+ barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, alla cena</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
  casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
  iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Invia la quota e compila il form, riceverai una mail con tutti i dettagli e aggiornamenti.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><dl class="kv"><dt>1 · Quota</dt><dd>35 €</dd><dt>Link per pagare</dt><dd><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">https://revolut.me/giovan08sc/pocket/KjUGWdwINd</a></dd><dt>Causale</dt><dd>Capodanno 2027, nome e cognome</dd><dt>Più quote</dt><dd>Si possono pagare più quote con un solo bonifico specificando il nome di ognuno, ma deve comunque essere compilato un form per ogni invitato.</dd><dt>2 · Form</dt><dd>Compila il form qui sotto, uno per persona</dd><dt>3 · Conferma</dt><dd>Ti scriviamo una mail con tutti i dettagli e aggiornamenti</dd></dl><h3 class="fh">Form</h3><form id="f"><label><span>Nome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label><span>Instagram</span><input name="instagram" type="text" maxlength="200" placeholder="facoltativo"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><button class="send" type="submit">Invia la richiesta</button></form><p class="note" id="fmsg"></p>`},
@@ -287,7 +323,7 @@ const CHIUSURA=new Date('2026-12-26T23:00:00+01:00');
 function icd(){const el=document.getElementById('icd');if(!el)return;const pad=n=>String(n).padStart(2,'0'),ms=Math.max(0,CHIUSURA-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;el.innerHTML=[[d,d===1?'giorno':'giorni'],[pad(h),'ore'],[pad(m),'minuti'],[pad(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
 setInterval(icd,1000);
 document.getElementById('close').onclick=close;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)(g.closest('#labels')?visit:open)(g.dataset.go)});
 
 /* ---------- audio: due anteprime sintetiche ---------- */
@@ -738,7 +774,7 @@ function buildTrees(){treeParts.forEach(({geo,mat,ms})=>{const im=new THREE.Inst
 const cypM=S({color:0x13241a,roughness:.95});
 function cypress(x,z,h){const g=lathe([[0,0],[.25,0],[.55,.12],[.68,.32],[.6,.6],[.38,.82],[.12,.96],[0,1]].map(([a,b])=>[a,b]),24);g.scale(1,h,1);add(g,cypM,x,0,z)}
 [[-14,-8],[-18,6],[-40,-18],[-12,14],[19,4],[21,-8],[24,10],[-6,-19],[4,-24],[-36,2],[15,15],[-30,-20],[28,-20],[-4,17],[10,21],[-36,8],[34,0],[-16,-26],[22,24]].forEach(([x,z])=>olive(x,z,rnd(.9,1.3)));buildTrees();
-[[-3,-15],[13.5,7.5],[-12,3],[19,-16],[-40,-20],[-58,-4]].forEach(([x,z])=>cypress(x,z,rnd(7,10)));
+[[-3,-15],[-12,3],[19,-16],[-40,-20],[-58,-4]].forEach(([x,z])=>cypress(x,z,rnd(7,10)));
 
 /* stelle */
 const sg=new THREE.BufferGeometry(),sp=[],sc=[];for(let i=0;i<1800;i++){const a=Math.random()*Math.PI*2,e=Math.random()*.95+.04,r=300;sp.push(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r);const b=rnd(.35,1);sc.push(b,b,b*1.05)}
@@ -867,7 +903,22 @@ const CAST=[
  /* due accanto al daybed col baldacchino */
  {r:'talk',p:[-9.25,-9.15],look:[-9.05,-7.95],g:5,w:'h'},{r:'talk',p:[-9.05,-7.95],look:[-9.25,-9.15],g:5,w:'g'},
  /* un terzo che fa il giro della piscina, a un quarto di giro dagli altri due */
- {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'g',u0:.25,sp:.8}];
+  {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'g',u0:.25,sp:.8},
+ /* nella tenda: seduti sui cuscini contro la parete, fumano e si rilassano (sugli stessi angoli dei cuscini) */
+ ...[3,4,6,7].map((i,k)=>{const a=i/10*Math.PI*2+.31;return{r:'smoke',p:[TX+Math.sin(a)*2.3,TZ+Math.cos(a)*2.3],look:[TX,TZ],w:['h','g','80','p'][k]}})];
+/* la sigaretta tra le dita della mano destra, con la brace accesa */
+const cigM=S({color:0xf2efe8,roughness:.6}),emberM=new THREE.MeshStandardMaterial({color:0xff5a10,emissive:0xff4000,emissiveIntensity:2.4});
+function cig(hand){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.007,.007,.085,8).rotateX(Math.PI/2),cigM);c.position.set(0,-.07,.05);g.add(c);
+ const e=new THREE.Mesh(new THREE.SphereGeometry(.009,8,6),emberM);e.position.set(0,-.07,.094);g.add(e);hand.add(g);return e}
+/* il fumo: un filo sottile dalla brace e una nuvola dalla bocca dopo ogni tiro */
+const SMP=22,SMK=4*SMP,skG=new THREE.BufferGeometry(),skV=new Float32Array(SMK*3),skA=new Float32Array(SMK),skO=new Float32Array(SMK*3).fill(-100);
+for(let i=0;i<SMK;i++)skA[i]=Math.random();skG.setAttribute('position',new THREE.BufferAttribute(skV,3));
+const skP=new THREE.Points(skG,new THREE.PointsMaterial({map:soft,size:.24,transparent:true,opacity:.13,depthWrite:false,color:0xd8d2cc}));skP.frustumCulled=false;scene.add(skP);
+const skT=new THREE.Vector3(),skH=new THREE.Vector3();
+function moveSmoke(t,dt){let s=0;walkers.forEach(o=>{if(o.r!=='smoke'||!o.cig||s>=4)return;o.cig.getWorldPosition(skT);o.head.getWorldPosition(skH);const fy=Math.sin(o.root.rotation.y),fz=Math.cos(o.root.rotation.y);
+ for(let j=0;j<SMP;j++){const i=s*SMP+j;skA[i]+=dt*(.28+(j%5)*.04);if(skA[i]>=1){skA[i]-=1;const ex=o.exh&&j%2;skO[i*3]=ex?skH.x+fy*.13:skT.x;skO[i*3+1]=ex?skH.y-.04:skT.y;skO[i*3+2]=ex?skH.z+fz*.13:skT.z}
+  const a=skA[i],sp=o.exh&&j%2?.3:.1;skV[i*3]=skO[i*3]+Math.sin(t*.8+i)*sp*a;skV[i*3+1]=skO[i*3+1]+a*.85;skV[i*3+2]=skO[i*3+2]+Math.cos(t*.7+i)*sp*a}s++});
+ skG.attributes.position.needsUpdate=true}
 /* il bordo della piscina arriva a 4,2 dal centro (piscina larga 4 più 2,2 di bordo per lato) */
 const groundY=(x,z)=>(x>4.4*BIGS&&x<9*BIGS&&Math.abs(z)<5.3*BIGS)?.25:(Math.abs(x)<4.2*BIGS&&Math.abs(z)<7.95*BIGS)?.24:0;
 /* funghi riscaldanti: bombolone, palo, bruciatore acceso e cappello a fungo che rimanda il calore giù.
@@ -889,7 +940,7 @@ if(THREE.GLTFLoader)new THREE.GLTFLoader().load('models/omino.glb',g=>{const pro
 let np=0,ne=0,n8=0,ng=0,ns=0,nh=0;
 CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'},COATS[np++%COATS.length]):c.w==='e'?Object.assign({t:'eschimese'},ESKS[ne++%ESKS.length])
   :c.w==='80'?Object.assign({t:'anni80'},FUR80[n8++%FUR80.length]):c.w==='g'?Object.assign({t:'giacca'},JACKETS[ng++%JACKETS.length])
-  :c.w==='s'?Object.assign({t:'scarpa'},SHOES[ns++%SHOES.length]):c.w==='h'?Object.assign({t:'sciarpa'},SCARVES[nh++%SCARVES.length]):null);if(c.r==='dj')phones(o.head);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
+  :c.w==='s'?Object.assign({t:'scarpa'},SHOES[ns++%SHOES.length]):c.w==='h'?Object.assign({t:'sciarpa'},SCARVES[nh++%SCARVES.length]):null);if(c.r==='dj')phones(o.head);if(c.r==='smoke')o.cig=cig(o.A[1][1]);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
  if(c.r==='walk'){const pts=c.path.map(([x,z])=>new THREE.Vector3(x,0,z)),cu=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=cu;o.len=cu.getLength();/* chi fa lo stesso giro va alla stessa velocità, a distanza fissa */o.u=c.u0!==undefined?c.u0:Math.random();o.sp=c.sp||rnd(.7,.9)}
  else{const[x,z]=c.p;o.root.position.set(x,groundY(x,z),z);o.root.rotation.y=Math.atan2(c.look[0]-x,c.look[1]-z)}
  walkers.push(o)})});
@@ -909,6 +960,11 @@ function moveWalkers(t,dt){walkers.forEach(o=>{const[[lh,lk],[rh,rk]]=o.L,[[la,l
  else if(o.r==='eat'||o.r==='drink'){const per=o.r==='eat'?4.2:5.5,e=pulse(t+o.ph,per,1.3,per-1.6);
   la.rotation.x=-.75;ra.rotation.x=-.4-e*2.1;ra.rotation.z=AS-e*(AS+.25);hd.rotation.x=o.r==='drink'?-e*.35:e*.12;B.rotation.x=o.r==='eat'?e*.05:-e*.04;
   if(o.r==='eat')hd.rotation.y=Math.sin(t*.7+o.ph)*.25*(1-e)}
+ else if(o.r==='smoke'){/* seduto, schiena al cuscino; ogni sette secondi un tiro, poi butta fuori il fumo */
+  const per=7,e=pulse(t+o.ph,per,1.6,per-2.2),k=((t+o.ph)%per+per)%per;
+  B.position.y=-.24;B.rotation.x=-.12;lh.rotation.x=rh.rotation.x=-1.45;lh.rotation.z=-.12;rh.rotation.z=.12;lk.rotation.x=rk.rotation.x=1.2;
+  la.rotation.x=-.55;la.rotation.z=-AS+.15;ra.rotation.x=-.5-e*2.05;ra.rotation.z=AS-e*(AS+.2);
+  hd.rotation.x=-.08-e*.1+Math.sin(t*.6+o.ph)*.04;hd.rotation.y=Math.sin(t*.3+o.ph)*.2*(1-e);o.exh=k>per-.6||k<.9}
  else if(o.r==='dj'){/* testa a tempo, mani sui piatti, ogni tanto una mano alla cuffia */
   const b=t*Math.PI*(126/60),k=Math.abs(Math.sin(b)),cue=pulse(t,11,2.6,7);
   B.position.y=-k*.025;B.rotation.y=Math.sin(b*.25)*.06;hd.rotation.x=.18+k*.12;hd.rotation.z=-cue*.18;
@@ -1035,7 +1091,7 @@ function moveDog(t,dt){const d=dog,st=DS[d.k],R0=d.root,P=R0.position;let want='
 let lastW=0;
 
 function tick(t){
- const dw=Math.min(.1,t-lastW);moveWalkers(t,dw);moveDog(t,dw);lastW=t;
+ const dw=Math.min(.1,t-lastW);moveWalkers(t,dw);moveSmoke(t,dw);moveDog(t,dw);lastW=t;
  fl.intensity=2.4+Math.sin(t*13)*.35+Math.sin(t*7.3)*.3;flame.scale.set(1+Math.sin(t*9)*.07,1+Math.sin(t*11)*.16,1+Math.cos(t*8)*.07);flame2.scale.y=1+Math.sin(t*15)*.2;flame.rotation.y=t*.8;
  for(let i=0;i<SPN;i++){sl[i]+=.006+(i%5)*.001;if(sl[i]>1)sl[i]=0;const a=i*2.4+t*.5,r=.25*(1-sl[i])+.05;sv[i*3]=-8+Math.cos(a)*r+Math.sin(t+i)*.2*sl[i];sv[i*3+1]=1+sl[i]*3.2;sv[i*3+2]=4+Math.sin(a)*r}
  sparks.attributes.position.needsUpdate=true;
@@ -1059,9 +1115,9 @@ const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
 function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
 zone(false);
 /* etichette dei luoghi */
-const SP=[['ingresso','Ingresso',14.5,2.2,-20],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Bar',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
+const SP=[['ingresso','Ingresso',14.5,2.2,-20],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
 const labels=document.getElementById('labels');
-const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(1.2+i*.14)+'s');labels.appendChild(b);return b});
+const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(.15+i*.06)+'s');labels.appendChild(b);return b});
 const v=new THREE.Vector3();
 const labW=new Map(),labPos=labEls.map(()=>({x:0,y:0,ex:0,init:false}));labEls.forEach(el=>{el.style.left='0';el.style.top='0';el.style.willChange='transform'});
 const hotsEl=document.getElementById('hots');let hotFor=null,hotEls=[];
@@ -1094,25 +1150,46 @@ const lookOf=pl=>V(pl.pos.x+Math.sin(yaw)*pl.dist,pl.ly,pl.pos.z+Math.cos(yaw)*p
 let thT=th,phiT=phi,yawT=0,thVel=0,yawVel=0,ptx=0,pty=0,sptx=0,spty=0;
 addEventListener('pointermove',e=>{ptx=e.clientX/innerWidth*2-1;pty=e.clientY/innerHeight*2-1});
 let fly=null;const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-function flyTo(pts,looks,dur,done,dest){const cr=a=>new THREE.CatmullRomCurve3(a.length>2?a:[a[0],a[0].clone().lerp(a[1],.5),a[1]],false,'centripetal');fly={pts,looks,pc:cr(pts),lc:cr(looks),t:0,dur:dur*1.15,done,dest}}
+function flyTo(pts,looks,dur,done,dest){const cr=a=>new THREE.CatmullRomCurve3(a.length>2?a:[a[0],a[0].clone().lerp(a[1],.5),a[1]],false,'centripetal');fly={pts,looks,pc:cr(pts),lc:cr(looks),t:0,dur,done,dest}}
 function along(arr,k){const n=arr.length-1,f=Math.min(n-1e-6,k*n),i=Math.floor(f);return arr[i].clone().lerp(arr[i+1],f-i)}
-const insideUI=document.getElementById('inside'),hint=document.getElementById('hint'),inTxt=document.getElementById('intxt'),inBtn=document.getElementById('inbtn');
+const cardEl=document.getElementById('card'),backEl=document.getElementById('back');
 function curLook(){return here?lookOf(PLACES[here]):cam.getWorldDirection(V(0,0,0)).multiplyScalar(20).add(cam.position)}
 function setFade(on){fade.style.opacity=on?1:0}
-function arrive(id){const pl=PLACES[id];here=id;yawT=yaw;yawVel=0;camMode='in';inTxt.textContent=pl.ui;inBtn.dataset.go=pl.btn[0];inBtn.textContent='↳ '+pl.btn[1];insideUI.hidden=false;hint.hidden=true}
-function goPlace(id){if(!entered||camMode==='fly')return;const pl=PLACES[id];if(!pl||here===id)return;close();insideUI.hidden=true;
- if(here&&PLACES[here].room){const old=PLACES[here];camMode='fly';setFade(1);setTimeout(()=>{zone(false);here=null;cam.position.copy(old.door);cam.lookAt(old.doorLook);camMode='out-tmp';setFade(0);camMode='out';goPlace(id)},550);return}
+/* stati della pagina: intro (copertina), fly (in volo), welcome (all'ingresso), place (in un luogo), out (la villa dall'alto) */
+function setMode(m){document.body.dataset.mode=m}
+let explored=false;
+/* scheda di ogni luogo: le informazioni sono già lì, i bottoni aprono solo quello che serve davvero */
+const kvOf=id=>C[id].b.split('<p class="note"')[0];
+const CARD={
+ ingresso:{k:'Sei all’ingresso',t:'Eskimo’s Last Dance',l:C.ingresso.l,b:kvOf('ingresso'),wel:1},
+ tenda:{k:'Sei nella tenda',t:'Tenda',l:C.tenda.l,b:kvOf('tenda')},
+ bar:{k:'Sei alla cena',t:'Cena',l:'Il tavolo della cena, dall’altro lato della piscina. Tutto incluso nella quota.',acts:[['menu','Menù'],['bevande','Bevande'],['vinbrule','Vin brulé']]},
+ barbecue:{k:'Sei al barbecue',t:'Barbecue',l:C.barbecue.l,b:kvOf('barbecue')},
+ fuoco:{k:'Sei al fuoco',t:'Fuoco',l:C.fuoco.l,b:kvOf('fuoco')},
+ casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
+ porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: techno, electro e funky house, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
+function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
+ cardEl.className=c.wel?'wel':'';cardEl.innerHTML=`<div class="ch"><span class="m">${c.k}</span><button class="cmin" aria-label="Riduci o apri la scheda">–</button></div><h2 class="t ct">${c.t}</h2><div class="cb">${c.l?`<p class="cl">${c.l}</p>`:''}${c.b||''}${c.acts?`<div class="acts">${c.acts.map(([g,n])=>`<button class="act" data-go="${g}">${n} <i>→</i></button>`).join('')}</div>`:''}${c.wel?`<div class="acts wel"><button class="act pri" id="explore">Esplora la festa <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`:''}<p class="m drag">Trascina per guardarti intorno</p></div>`;
+ cardEl.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')))}
+function hideCard(){cardEl.classList.remove('on')}
+cardEl.addEventListener('click',e=>{if(e.target.closest('#explore'))leave();else if(e.target.closest('.cmin')){cardEl.classList.toggle('min');e.target.closest('.cmin').textContent=cardEl.classList.contains('min')?'+':'–'}});
+function arrive(id){here=id;yawT=yaw;yawVel=0;camMode='in';showCard(id);setMode(id==='ingresso'?'welcome':'place')}
+function goPlace(id){if(!entered||camMode==='fly')return;const pl=PLACES[id];if(!pl||here===id)return;close();hideCard();setMode('fly');
+ if(here&&PLACES[here].room){const old=PLACES[here];camMode='fly';setFade(1);setTimeout(()=>{zone(false);here=null;cam.position.copy(old.door);cam.lookAt(old.doorLook);camMode='out';setFade(0);goPlace(id)},320);return}
  const from=cam.position.clone(),fl0=curLook();camMode='fly';yaw=pl.base;
  const pts=here?[from,PLACES[here].door,pl.door]:[from,pl.door],lks=here?[fl0,PLACES[here].doorLook,pl.doorLook]:[fl0,pl.doorLook];here=null;
- if(pl.room){flyTo(pts,lks,2.8,()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},600)})}
- else{pts.push(pl.pos);lks.push(lookOf(pl));flyTo(pts,lks,3,()=>arrive(id),id)}
+ const d=explored?2:2.6;
+ if(pl.room){flyTo(pts,lks,d,()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},320)})}
+ else{pts.push(pl.pos);lks.push(lookOf(pl));flyTo(pts,lks,d,()=>arrive(id),id)}
  if(pl.station!==undefined)try{setStation(pl.station)}catch(e){}}
-function leave(){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();insideUI.hidden=true;camMode='fly';
- const back=()=>flyTo([cam.position.clone(),orbitPos()],[pl.doorLook,target.clone()],2.6,()=>{here=null;camMode='out';hint.hidden=false});
- if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);back()},600)}
- else flyTo([cam.position.clone(),pl.door,orbitPos()],[lookOf(pl),pl.doorLook,target.clone()],2.6,()=>{here=null;camMode='out';hint.hidden=false})}
+/* Indietro: chiude il pannello aperto, altrimenti torna alla villa dall'alto */
+function leave(){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();hideCard();camMode='fly';setMode('fly');explored=true;
+ const done=()=>{here=null;camMode='out';setMode('out')};
+ if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);flyTo([cam.position.clone(),orbitPos()],[pl.doorLook,target.clone()],1.8,done)},320)}
+ else flyTo([cam.position.clone(),pl.door,orbitPos()],[lookOf(pl),pl.doorLook,target.clone()],1.9,done)}
+function back(){if(panel.classList.contains('on')){close();return}if(camMode==='in'&&here&&here!=='ingresso')leave()}
+backEl.onclick=back;
 const enterTent=()=>goPlace('tenda');
-document.getElementById('exit').onclick=leave;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,th:thT,phi:phiT,yaw:yawT,moved:false,lx:e.clientX,lt:performance.now()}});
 addEventListener('pointermove',e=>{if(!drag||pinch)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
  const now=performance.now(),vx=(e.clientX-drag.lx)/Math.max(8,now-drag.lt);drag.lx=e.clientX;drag.lt=now;
@@ -1129,10 +1206,10 @@ addEventListener('pointerup',e=>{if(drag&&!drag.moved&&e.target===canvas&&camMod
  const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);if(h)visit(h)}drag=null});
 addEventListener('pointermove',e=>{if(drag||camMode!=='in')return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);canvas.style.cursor=h&&h!==here?'pointer':''});
 
-const clock=new THREE.Clock();let lastT=0,skyVis=null;const skyEl=document.getElementById('sky');
+const clock=new THREE.Clock();let lastT=0;
 function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  tick(t);sptx+=(ptx-sptx)*Math.min(1,dt*2.5);spty+=(pty-spty)*Math.min(1,dt*2.5);
- const sm=1-Math.exp(-dt*6);
+ const sm=1-Math.exp(-dt*8);
  if(fly){fly.t+=dt;const k=ease(Math.min(1,fly.t/fly.dur));cam.position.copy(fly.pc.getPoint(k));cam.lookAt(fly.lc.getPoint(k));if(fly.t>=fly.dur){const d=fly.done;fly=null;thT=th;yawT=yaw;d&&d()}}
  else if(camMode==='in'&&here){const pl=PLACES[here];if(!drag){yawT+=yawVel*dt;yawVel*=Math.exp(-dt*3);yawT+=Math.sin(t*.25)*dt*.025}yaw+=(yawT-yaw)*sm;cam.position.copy(pl.pos);const lk=lookOf(pl);lk.x+=sptx*.18;lk.y-=spty*.12;cam.lookAt(lk)}
  else{if(entered)intro=Math.min(1,intro+dt/5);if(!drag){thT+=thVel*dt+dt*(entered?.025:.05);thVel*=Math.exp(-dt*3)}th+=(thT-th)*sm;phi+=(phiT-phi)*sm;rad+=(radT-rad)*sm;
@@ -1140,7 +1217,7 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  if(camMode!=='out'||fly)mixAudio(1);
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]*AMB-hemi.intensity)*kk;moon.intensity+=(E[3]*MOON-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
- const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
+ const vis=camMode==='out'&&entered;labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  /* su telefono il pannello copre tutto lo schermo: si smette di disegnare la scena per non scaldare e scaricare la batteria */
  if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly))draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
 loop();
@@ -1151,8 +1228,8 @@ const introEl=document.getElementById('intro'),cdEl=document.getElementById('cd'
 const NY=new Date(2027,0,1,0,0,0);const p2=n=>String(n).padStart(2,'0');
 function cd(){const ms=NY-new Date();if(ms<=0){cdEl.textContent='Buon 2027';return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;cdEl.innerHTML=[[d,d===1?'giorno':'giorni'],[p2(h),'ore'],[p2(m),'minuti'],[p2(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
 cd();setInterval(cd,1000);
-function enter(){if(entered)return;introEl.classList.add('out');setTimeout(()=>{entered=true},700);try{if(!playing)start();else unlock()}catch(e){stop()}}
-introEl.addEventListener('click',e=>{if(!e.target.closest('.go')&&!wasPlaying)return;enter()});let wasPlaying=false;introEl.addEventListener('pointerdown',()=>{wasPlaying=playing},true);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+function enter(){if(entered)return;introEl.classList.add('out');entered=true;intro=1;setMode('fly');try{if(!playing)start();else unlock()}catch(e){stop()}setTimeout(()=>goPlace('ingresso'),120)}
+introEl.addEventListener('click',()=>enter());let wasPlaying=false;introEl.addEventListener('pointerdown',()=>{wasPlaying=playing},true);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
 }
 </script>
 </body>
