@@ -1,0 +1,25 @@
+{
+  "name": "capodanno-2027",
+  "version": "1.0.0",
+  "description": "Sito invito per Capodanno 2027",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:analytics && echo 'Development: open index.html in a browser or use a local server'",
+    "build": "npm run build:analytics",
+    "build:analytics": "esbuild src/analytics.js --bundle --format=esm --outfile=analytics.js --minify",
+    "lint": "echo 'No linting configured for static HTML project'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "keywords": [
+    "capodanno",
+    "event",
+    "party"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
