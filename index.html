@@ -238,7 +238,7 @@ body.dim #scene{filter:brightness(.55) saturate(.85)}
 <script>
 {
 /* ---------- contenuti ---------- */
-const SLOTS=[['23:00','Ken Joe','host · vinile'],['00:15','Götie','digitale'],['01:30','Pavlov','digitale'],['02:45','Guè','vinile'],['04:00','Svelato il 20 dicembre','',1],['05:00','Svelato il 25 dicembre','',1]];
+const SLOTS=[['23:00','Ken Joe','host · digitale'],['00:15','Götie','digitale'],['01:30','Pavlov','digitale'],['02:45','Guè','vinile'],['04:00','Svelato il 20 dicembre','vinile',1],['05:00','Svelato il 25 dicembre','digitale',1]];
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree();
 const C={
