@@ -158,7 +158,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 <div id="labels"></div>
 <header id="top">
   <span class="t">Capodanno 2027</span><button id="back" aria-label="Torna indietro"><i>←</i> Indietro</button>
-  <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button></nav>
+  <nav><button data-go="ingresso">Info</button></nav>
 </header>
 <footer id="bot">
   <div id="hint" class="m">Clicca un luogo per andarci · trascina per girare · zoom con due dita o rotella</div>
@@ -269,7 +269,13 @@ body[data-mode=out] #isc,body[data-mode=place] #isc{display:flex}
 .act.pri{background:#fff;color:#000;font-size:20px;padding:18px 16px}.act.pri:hover{background:#d9d9d9}
 .acts.wel{grid-template-columns:1fr}
 #card .drag{margin:14px 0 0;font-size:12px}
-#card.wel{width:min(520px,calc(100% - 36px))}
+#card.wel{left:50%;right:auto;width:min(560px,calc(100% - 36px));transform:translate(-50%,14px);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;overflow:visible;max-height:none}
+#card.wel.on{transform:translate(-50%,0)}
+#card.wel .acts{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#card.wel .act{font-size:22px;padding:20px 20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#card.wel .act.pri{background:#fff;color:#000}#card.wel .act:hover{background:#fff;color:#000}#card.wel .act.pri:hover{background:#d9d9d9}
+#top nav{display:none}body[data-mode=out] #top nav,body[data-mode=place] #top nav{display:flex}
+#top nav button{font-size:18px;padding:11px 22px;border-width:1px;border-color:#fff}
 /* schede compatte nei luoghi: piccole, per lasciare vedere la scena (la scheda dell'ingresso resta più grande) */
 #card:not(.wel){width:min(340px,calc(100% - 36px));padding:10px 14px 12px}
 #card:not(.wel) .ch .m{font-size:11px}
@@ -281,12 +287,12 @@ body[data-mode=out] #isc,body[data-mode=place] #isc{display:flex}
 #card:not(.wel) .act{font-size:14px;padding:10px 10px}
 #card:not(.wel) .cmin{width:26px;height:26px;font-size:18px}
 #card:not(.wel) .drag{display:none}
-body[data-mode=welcome] #card{bottom:70px;max-height:calc(100vh - 150px)}
+body[data-mode=welcome] #card{bottom:90px}
 @media(max-width:700px){#top nav button{font-size:13px;padding:8px 12px}#back,.bk{font-size:16px;padding:9px 14px 9px 11px}
  #bot .line{grid-template-columns:1fr 1fr;row-gap:12px}#bot #player,#bot .dt{white-space:nowrap}#bot #player{justify-self:start}
  #isc{grid-column:1/-1;order:-1;justify-self:stretch;justify-content:center;padding:12px 0;font-size:18px}
  #card,#card.wel{left:10px;right:10px;width:auto;bottom:112px;max-height:38vh;padding:10px 16px 14px}#card .ct{font-size:24px;margin:6px 0 6px}#card .kv{grid-template-columns:6.5em 1fr}#card:not(.wel){max-height:26vh;padding:8px 12px 10px}#card:not(.wel) .ct{font-size:18px;margin:2px 0 4px}
- body[data-mode=welcome] #card{bottom:58px;max-height:68vh}.act{font-size:16px;padding:13px 12px}.act.pri{font-size:18px;padding:16px 14px}}
+ body[data-mode=welcome] #card{bottom:64px}#card.wel{left:12px;right:12px;width:auto;transform:translateY(14px);padding:0;max-height:none}#card.wel.on{transform:none}#card.wel .act{font-size:18px;padding:17px 14px}#top nav button{font-size:16px;padding:9px 18px}.act{font-size:16px;padding:13px 12px}.act.pri{font-size:18px;padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){body.dim #scene{filter:none}}
 </style>
 <aside id="panel" aria-hidden="true"><div class="ph"><button id="close" class="bk"><i>←</i> Indietro</button><span id="pk" class="m"></span></div><div id="pc"></div></aside>
@@ -310,7 +316,7 @@ const SLOTS=[['23:00','Ken Joe','host · digitale'],['00:15','Götie','digitale'
 const tree=()=>`<div class="tree"><div class="tr1"><span>Porticato</span></div><div class="tr2">${SLOTS.map(([h,n,f,x])=>`<div class="tr3${x?' x':''}"><span class="h">${h}</span><span class="dj t">${n}</span><span class="f">${f}</span></div>`).join('')}</div></div>`;
 const lineup=()=>tree();
 const C={
- ingresso:{k:'Ingresso',t:'Informazioni',l:'Fuori fa freddo, dentro no. Una casa vicino a Capalbio, l’ultima notte dell’anno.<br>Prima la cena, poi i DJ set: amici che si danno il cambio alla consolle, dalla disco house alla techno, fino all’alba.<br>Dress code eschimese, anche solo un capo o accessorio in pelliccia.<br>Alla lista e alla sicurezza pensa lo staff all’ingresso. A voi, il resto.',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Una casa vicino a Capalbio (GR). L’indirizzo arriva a chi è in lista</dd><dt>Musica</dt><dd>Disco house e techno, DJ set di amici che si alternano</dd><dt>Dress code</dt><dd>Eschimese, anche solo un capo in pelliccia</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl><p class="note">↳ <button data-go="iscrizione">Partecipa</button> &nbsp; ↳ <button data-go="piscina">Programma della notte</button></p>`},
+ ingresso:{k:'Info',t:'Informazioni',l:'',b:`<dl class="kv"><dt>Quando</dt><dd>31.12.2026, dalle 21:00 all’alba</dd><dt>Dove</dt><dd>Capalbio (GR)</dd><dt>Musica</dt><dd>Disco house, techno</dd><dt>Dress code</dt><dd>Eschimese</dd><dt>Ingresso</dt><dd>Solo su invito, numero chiuso</dd></dl>`},
  porticato:{k:'Porticato',t:'Porticato — line-up',l:'',b:lineup()},
  tenda:{k:'Tenda',t:'Tenda — relax',l:'Tappeti, cuscini, luce bassa. Il posto dove scaldarsi e riprendere fiato.',b:`<dl class="kv"><dt>Cos’è</dt><dd>Zona relax, al chiuso e al caldo</dd><dt>Dentro</dt><dd>Tappeti, cuscini, coperte, candele</dd><dt>Musica</dt><dd>Nessun DJ: si suona tutti sotto il porticato</dd></dl><p class="note">↳ <button data-go="porticato">Line-up del porticato</button></p>`},
  piscina:{k:'Programma',t:'Programma',l:'',b:`<table class="grid"><thead><tr><th>Ora</th><th>Cosa</th><th></th><th></th></tr></thead><tbody><tr><td>21:00</td><td class="n">Apertura</td><td>Cena a casa</td><td></td></tr><tr><td>23:00</td><td class="n">DJ set</td><td>Si comincia a ballare sotto il porticato</td><td></td></tr><tr><td>00:00</td><td class="n">Countdown</td><td>A bordo piscina, tutti insieme</td><td></td></tr><tr><td>00:15</td><td class="n">Si riparte</td><td>Porticato, fino alle 06:00</td><td></td></tr><tr><td>06:00</td><td class="n">Alba vista mare</td><td>Spaghetti all’arrabbiata per i superstiti. Per chi vuole la festa continua.</td><td></td></tr></tbody></table>`},
@@ -1212,7 +1218,7 @@ let explored=false;
 /* scheda di ogni luogo: le informazioni sono già lì, i bottoni aprono solo quello che serve davvero */
 const kvOf=id=>C[id].b.split('<p class="note"')[0];
 const CARD={
- ingresso:{k:'Sei all’ingresso',t:'Eskimo’s Last Dance',l:C.ingresso.l,b:kvOf('ingresso'),wel:1},
+ ingresso:{wel:1},
  tenda:{k:'Sei nella tenda',t:'Tenda',l:C.tenda.l,b:kvOf('tenda')},
  bar:{k:'Sei alla cena',t:'Cena',l:'Il tavolo della cena, dall’altro lato della piscina. Tutto incluso nella quota.',acts:[['menu','Menù'],['bevande','Bevande'],['vinbrule','Vin brulé']]},
  barbecue:{k:'Sei al barbecue',t:'Barbecue',l:C.barbecue.l,b:kvOf('barbecue')},
@@ -1220,6 +1226,7 @@ const CARD={
  casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
  porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: disco house e techno, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
 function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
+ if(c.wel){cardEl.className='wel';cardEl.innerHTML=`<div class="acts wel"><button class="act pri" id="explore">Esplora <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')));return}
  cardEl.className=c.wel?'wel':'';cardEl.innerHTML=`<div class="ch"><span class="m">${c.k}</span><button class="cmin" aria-label="Riduci o apri la scheda">–</button></div><h2 class="t ct">${c.t}</h2><div class="cb">${c.l?`<p class="cl">${c.l}</p>`:''}${c.b||''}${c.acts?`<div class="acts">${c.acts.map(([g,n])=>`<button class="act" data-go="${g}">${n} <i>→</i></button>`).join('')}</div>`:''}${c.wel?`<div class="acts wel"><button class="act pri" id="explore">Esplora la festa <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`:''}<p class="m drag">Trascina per guardarti intorno</p></div>`;
  cardEl.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')))}
 function hideCard(){cardEl.classList.remove('on')}
