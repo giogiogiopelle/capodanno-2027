@@ -37,12 +37,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .ih span{opacity:0;animation:fadeIn 1s forwards}
 .ih span:nth-child(n+3){text-align:right}
 .hero{position:absolute;left:clamp(14px,2.4vw,34px);right:clamp(18px,3vw,40px);bottom:clamp(20px,4vh,44px)}
-.big{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:clamp(46px,10vw,190px);line-height:.8;letter-spacing:-.065em;text-transform:none}
+/* titolo: un blocco sulle colonne 3–4 della griglia, dove comincia il conto alla rovescia. LAST DANCE e il sottotitolo
+   le riempiono da filo a filo; ESKIMO’S sta sopra, sfalsato a sinistra: la sua S finisce dove comincia la D di DANCE.
+   Correzioni ottiche in em (scalano col testo): la L ha .073em di spalla a sinistra, l'ultima E sborda di .053em
+   a destra per la spaziatura stretta */
+.tt{margin-left:calc(50% + 8px);container-type:inline-size}
+.big{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;line-height:.8;text-transform:none}
+.big .ln{font-size:min(calc(100cqw / 5.07),190px);letter-spacing:-.065em}
+.big .ln>span{text-align:right;white-space:nowrap}
+.big .ln:first-child{margin-left:-3em}.big .ln:first-child>span{padding-right:2.835em}
+.big .ln.r>span{margin-left:-.073em;padding-right:.053em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .ln>span{display:block;transform:translateY(110%);animation:rise 1.6s cubic-bezier(.19,1,.22,1) forwards}
 .ln:nth-child(2)>span{animation-delay:.18s}
-.ln.r>span{text-align:right}
-.sub{margin:.7em 0 0;text-align:right;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:clamp(20px,2.6vw,38px);letter-spacing:-.03em;line-height:1.05;opacity:0;animation:fadeUp .9s 1.1s forwards}
+.sub{margin:.7em 0 0;text-align:right;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:min(calc(100cqw / 18.1),53px);letter-spacing:-.03em;line-height:1.05;opacity:0;animation:fadeUp .9s 1.1s forwards}
 .hr{height:.5px;background:#fff;margin:28px 0 14px;transform:scaleX(0);transform-origin:left;animation:draw 1.6s .9s cubic-bezier(.7,0,.2,1) forwards}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
 .meta>*{opacity:0;animation:fadeUp .9s forwards}
@@ -64,15 +72,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{opacity:.35}}
-@media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.meta>:empty{display:none}.meta .cdw{grid-column:1/-1;order:-1}.dd{margin-bottom:6px}.big{font-size:12vw;letter-spacing:-.06em}.hero{bottom:28px}
+@media(max-width:700px){.ih{grid-template-columns:1fr 1fr}.ih span:nth-child(n+3){display:none}.meta{grid-template-columns:1fr 1fr;row-gap:18px}.meta>:empty{display:none}.meta .cdw{grid-column:1/-1;order:-1}.dd{margin-bottom:6px}.tt{margin-left:0;container-type:normal}.big .ln{font-size:12vw;letter-spacing:-.06em}.big .ln.r>span{padding-right:.048em}.sub{font-size:20px}.hero{bottom:28px}
 #top .t{font-size:14px;white-space:nowrap}#top nav{gap:12px!important;flex-wrap:nowrap}#top nav button{font-size:12px}#top nav button[data-go=piscina]{display:none}#top{padding:14px 16px;align-items:center}
 #bot{padding:40px 16px 14px}#bot .line{font-size:12px}#hint{font-size:12px}.lab{font-size:11px}}
 </style>
 <div id="intro" role="button" tabindex="0" aria-label="Entra nel sito">
   <div class="ih"><span style="animation-delay:1.2s">Capalbio (GR)</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span style="animation-delay:1.5s">31.12.2026</span></div>
   <div class="hero">
-    <h1 class="big"><span class="ln"><span>ESKIMO’S</span></span><span class="ln r"><span>LAST DANCE</span></span></h1>
-    <p class="sub">A Hectic Arctic House&nbsp;Party&nbsp;—&nbsp;NYE&nbsp;2027</p>
+    <div class="tt">
+      <h1 class="big"><span class="ln"><span>ESKIMO’S</span></span><span class="ln r"><span>LAST DANCE</span></span></h1>
+      <p class="sub">A Hectic Arctic House&nbsp;Party&nbsp;—&nbsp;NYE&nbsp;2027</p>
+    </div>
     <div class="hr"></div>
     <div class="meta">
       <span class="dte"><span class="m">Giovedì</span><span class="dd">31 dicembre 2026</span></span>
