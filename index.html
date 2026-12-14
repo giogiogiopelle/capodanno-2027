@@ -1159,6 +1159,8 @@ const PLACES={
 function visit(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PLACES[id]&&here!==id){goPlace(id);return}if(id==='bar')return;open(id)}
 const lookOf=pl=>V(pl.pos.x+Math.sin(yaw)*pl.dist,pl.ly,pl.pos.z+Math.cos(yaw)*pl.dist);
 let thT=th,phiT=phi,yawT=0,thVel=0,yawVel=0,ptx=0,pty=0,sptx=0,spty=0;
+/* la scena parte già all'ingresso, ad altezza uomo (dietro la copertina): da qui si esplora */
+here='ingresso';camMode='in';yaw=yawT=PLACES.ingresso.base;
 addEventListener('pointermove',e=>{ptx=e.clientX/innerWidth*2-1;pty=e.clientY/innerHeight*2-1});
 let fly=null;const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 /* volo da drone. La posizione segue una curva di Bézier (si alza, attraversa, scende e arriva in orizzontale);
@@ -1168,7 +1170,7 @@ const smoother=k=>k*k*k*(k*(k*6-15)+10),soft3=k=>k*k*(3-2*k);
 const angOf=d=>{const n=d.clone().normalize();return[Math.atan2(-n.x,-n.z),Math.asin(Math.max(-1,Math.min(1,n.y)))]};
 function flyTo(P0,P1,P2,P3,endLook,o={}){const curve=new THREE.CubicBezierCurve3(P0.clone(),P1,P2,P3.clone()),len=curve.getLength(),dir=V(0,0,0);cam.getWorldDirection(dir);
  const[y0,p0]=angOf(dir),[y1,p1]=angOf(endLook.clone().sub(P3));
- fly={curve,y0,p0,y1:y0+wrapA(y1-y0),p1,t:0,dur:o.dur||Math.min(4.8,Math.max(3.2,2.8+len*.03)),hw:o.hw===undefined?Math.min(.8,len/30):o.hw,done:o.done,dest:o.dest,cy:y0,cp:p0}}
+ fly={curve,y0,p0,y1:y0+wrapA(y1-y0),p1,t:0,dur:o.dur||(o.fast?Math.min(2.6,Math.max(1.8,1.5+len*.018)):Math.min(4.8,Math.max(3.2,2.8+len*.03))),hw:o.hw===undefined?Math.min(.8,len/30):o.hw,done:o.done,dest:o.dest,cy:y0,cp:p0}}
 function flyStep(dt){const f=fly;f.t+=dt;const k=Math.min(1,f.t/f.dur),e=soft3(k),r=smoother(Math.min(1,Math.max(0,(k-.04)/.92)));
  cam.position.copy(f.curve.getPointAt(e));
  let y=f.y0+(f.y1-f.y0)*r,p=f.p0+(f.p1-f.p0)*r;
@@ -1213,12 +1215,12 @@ function goPlace(id){if(!entered||camMode==='fly')return;const pl=PLACES[id];if(
  flyTo(from,P1,P2,end,look,{dest:pl.room?null:id,done:pl.room?()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},420)}:()=>arrive(id)});
  if(pl.station!==undefined)try{setStation(pl.station)}catch(e){}}
 /* Indietro: si alza come un drone e torna alla villa dall'alto */
-function leave(){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();hideCard();camMode='fly';setMode('fly');explored=true;
+function leave(fast){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();hideCard();camMode='fly';setMode('fly');explored=true;
  const done=()=>{here=null;camMode='out';setMode('out')};
- const up=start=>{const end=orbitPos(),P1=pl.door.clone().add(UPV(Math.min(6,2+start.distanceTo(end)*.06))),P2=end.clone().lerp(P1,.3);P2.y=Math.max(P2.y,end.y*.92);flyTo(start,P1,P2,end,target.clone(),{hw:.25,done})};
+ const up=start=>{const end=orbitPos(),P1=pl.door.clone().add(UPV(Math.min(6,2+start.distanceTo(end)*.06))),P2=end.clone().lerp(P1,.3);P2.y=Math.max(P2.y,end.y*.92);flyTo(start,P1,P2,end,target.clone(),{hw:.25,done,fast:!!fast})};
  if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);up(cam.position.clone())},420)}
  else up(cam.position.clone())}
-function back(){if(panel.classList.contains('on')){close();return}if(camMode==='in'&&here&&here!=='ingresso')leave()}
+function back(){if(panel.classList.contains('on')){close();return}if(camMode==='in'&&here&&here!=='ingresso')leave(true)}
 backEl.onclick=back;
 const enterTent=()=>goPlace('tenda');
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,th:thT,phi:phiT,yaw:yawT,moved:false,lx:e.clientX,lt:performance.now()}});
@@ -1259,7 +1261,7 @@ const introEl=document.getElementById('intro'),cdEl=document.getElementById('cd'
 const NY=new Date(2027,0,1,0,0,0);const p2=n=>String(n).padStart(2,'0');
 function cd(){const ms=NY-new Date();if(ms<=0){cdEl.textContent='Buon 2027';return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;cdEl.innerHTML=[[d,d===1?'giorno':'giorni'],[p2(h),'ore'],[p2(m),'minuti'],[p2(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
 cd();setInterval(cd,1000);
-function enter(){if(entered)return;introEl.classList.add('out');entered=true;intro=1;setMode('fly');try{if(!playing)start();else unlock()}catch(e){stop()}setTimeout(()=>goPlace('ingresso'),120)}
+function enter(){if(entered)return;introEl.classList.add('out');entered=true;intro=1;try{if(!playing)start();else unlock()}catch(e){stop()}showCard('ingresso');setMode('welcome')}
 introEl.addEventListener('click',()=>enter());let wasPlaying=false;introEl.addEventListener('pointerdown',()=>{wasPlaying=playing},true);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
 }
 </script>
