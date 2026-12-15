@@ -1,4 +1,4 @@
-// Riceve il form "Iscriviti" e lo inoltra al Foglio Google (Apps Script).
+// Riceve il form "Partecipa" e lo inoltra al Foglio Google (Apps Script).
 // APPS_SCRIPT_URL e SHEET_SECRET sono variabili d'ambiente del progetto Vercel.
 
 const MAX = 200;
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
     nome: clean(b.nome),
     email: clean(b.email),
     invitato: clean(b.invitato),
-    instagram: clean(b.instagram),
+    pagato: b.pagato === 'on' || b.pagato === true, // casella "Ho pagato la quota"
   };
   if (!dati.nome || !dati.invitato || !EMAIL.test(dati.email)) {
     return res.status(400).json({ ok: false, error: 'dati_mancanti' });
