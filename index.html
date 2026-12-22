@@ -150,7 +150,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .hot span{position:absolute;left:30px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;text-shadow:0 0 8px #000;opacity:.85}
 .hot:hover i{transform:scale(1.3)}.hot i{transition:transform .3s}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
-#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity .3s ease-in-out}
 #labels{transition:opacity .6s}
 @media(max-width:700px){#inside{left:16px;right:16px;bottom:112px;transform:none;flex-direction:row;flex-wrap:wrap;gap:8px 18px;white-space:normal;font-size:13px}#inside .m{flex-basis:100%}}
 </style>
@@ -169,7 +168,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
   </div>
 </footer>
 <section id="card" aria-live="polite"></section>
-<div id="fade"></div>
 <div id="hots"></div>
 
 <style>
@@ -341,11 +339,10 @@ const C={
  menu:{k:'Cena · menu',t:'Menu',l:'Si mangia in piedi, a casa o intorno ai falò e ai funghi riscaldanti. Menu indicativo: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Primo</dt><dd>Lasagna e/o pasta al forno</dd><dt>Dal barbecue</dt><dd>Bruschette, salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Bruschette, salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, alla cena</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
- casa:{k:'Casa',t:'Piscina riscaldata',l:'Si entra nell’ala vetrata con la piscina interna riscaldata.',b:`<dl class="kv"><dt>Piscina interna</dt><dd>Aperta e riscaldata. Orari e regole da definire</dd><dt>Spogliatoio</dt><dd>Accanto alla piscina interna</dd><dt>Bagno</dt><dd>Nell’ala della piscina</dd><dt>Guardaroba</dt><dd>All’ingresso della piscina interna</dd></dl><p class="note">Si accede dal vialetto illuminato.</p>`},
- iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Compila il form e paga la quota: è tutto qui sotto.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><form id="f" class="big"><p class="fs">Chi sei</p><label><span>Nome e cognome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><p class="fs">Pagamento</p><div class="prow"><span>Quota</span><b class="t">35 €</b></div><div class="prow"><span>Link al salvadanaio</span><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">Clicca qui per pagare</a></div><div class="prow"><span>Causale</span><span>Capodanno 2027, nome e cognome</span></div><div class="prow"><span>Più quote</span><span>Un solo pagamento per più persone va bene, con il nome di ognuno nella causale. Il form va compilato da ogni invitato.</span></div><label class="chk"><span>Fatto</span><input type="checkbox" name="pagato" required><span>Ho pagato la quota</span></label><p class="ast">* Verrai messo in lista una volta ricevuti la richiesta e il pagamento. Ti scriveremo una mail con l’indirizzo preciso della casa.</p><button class="send" type="submit">Invia la richiesta <i>→</i></button></form><p class="note" id="fmsg"></p>`},
+ iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Compila il form e paga la quota: è tutto qui sotto.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><form id="f" class="big"><p class="fs">Chi sei</p><label><span>Nome e cognome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><p class="fs">Pagamento</p><div class="prow"><span>Quota</span><b class="t">40 €</b></div><div class="prow"><span>Link al salvadanaio</span><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">Clicca qui per pagare</a></div><div class="prow"><span>Causale</span><span>Capodanno 2027, nome e cognome</span></div><div class="prow"><span>Più quote</span><span>Un solo pagamento per più persone va bene, con il nome di ognuno nella causale. Il form va compilato da ogni invitato.</span></div><label class="chk"><span>Fatto</span><input type="checkbox" name="pagato" required><span>Ho pagato la quota</span></label><p class="ast">* Verrai messo in lista una volta ricevuti la richiesta e il pagamento. Ti scriveremo una mail con l’indirizzo preciso della casa.</p><button class="send" type="submit">Invia la richiesta <i>→</i></button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
-var camMode='out',here=null;const PL_IDS=['tenda','bar','casa','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
+var camMode='out',here=null;const PL_IDS=['tenda','bar','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
 /* bevande, cibo e vin brulé si aprono solo stando al bar: da qualsiasi altro punto ti portano al bar */
 function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}if(PL_IDS.includes(id)&&here!==id){goPlace(id);return}const c=C[id];if(!c)return;pk.textContent=c.k;pc.innerHTML=`<h2 class="t pt">${c.t}</h2>${c.l?`<p class="lead">${c.li?c.li+'<br>':''}${c.l}</p>`:''}${c.b}`;panel.classList.add('on');document.body.classList.add('dim');panel.setAttribute('aria-hidden','false');panel.scrollTop=0;
  let di=0;pc.querySelectorAll('.pt,.lead,#icdw,.kv>*,.grid tr,.note,.fh,form>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--d',(.15+di++*.05)+'s')});
@@ -705,102 +702,16 @@ const flameM=new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffa040,em
 const candles=[];for(let i=0;i<4;i++){const a=i*1.6;candles.push(add(new THREE.ConeGeometry(.012,.04,6),flameM,TX+Math.cos(a)*.38,.555,TZ+Math.sin(a)*.38,'tenda',false))}
 const cl=new THREE.PointLight(0xff8a3a,1,4.5,2);cl.position.set(TX,1.15,TZ);scene.add(cl);
 
-/* piscina interna riscaldata, dentro la casa (stanza separata sotto terra, ci si arriva con una dissolvenza) */
-const RX=-50,RY=-40,RZ=-13,RW=5,RL=12,RH=3;
-const room=new THREE.Group();room.position.set(RX,RY,RZ);scene.add(room);
-const rAdd=(geo,mat,x,y,z,ry=0,rx=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.y=ry;m.rotation.x=rx;m.receiveShadow=true;m.userData.spot='casa';room.add(m);return m};
-const plaster=S({color:0xe8e4dc,roughness:.95});
-const mosaic=tex(256,256,(g,w,h)=>{g.fillStyle='#e9e6de';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){g.fillStyle=`hsl(40,${rnd(5,12)}%,${rnd(84,92)}%)`;g.fillRect(x+1,y+1,14,14)}},4,10);
-const aqua=tex(256,256,(g,w,h)=>{g.fillStyle='#9fe0e2';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){g.fillStyle=`hsl(${rnd(178,186)},${rnd(45,60)}%,${rnd(68,76)}%)`;g.fillRect(x+1,y+1,14,14)}},3,8);
-const mosM=S({map:mosaic,roughness:.5}),aquaM=S({map:aqua,emissive:0x7fdcdc,emissiveMap:aqua,emissiveIntensity:.55,roughness:.4});
-const PX0=-RW/2+.25,PX1=1.5,PZ=5.2; // vasca da x -2.5 a 0.7, z -5.2..5.2
-// pavimento intorno alla vasca
-rAdd(new THREE.PlaneGeometry(RW/2-PX1,RL),mosM,(PX1+RW/2)/2,0,0,0,-Math.PI/2);
-rAdd(new THREE.PlaneGeometry(PX1-PX0,RL/2-PZ),mosM,(PX0+PX1)/2,0,-(PZ+RL/2)/2,0,-Math.PI/2);
-rAdd(new THREE.PlaneGeometry(PX1-PX0,RL/2-PZ),mosM,(PX0+PX1)/2,0,(PZ+RL/2)/2,0,-Math.PI/2);
-// vasca
-const PWd=PX1-PX0,PLn=PZ*2;
-rAdd(new THREE.PlaneGeometry(PWd,PLn),aquaM,(PX0+PX1)/2,-1.3,0,0,-Math.PI/2);
-rAdd(new THREE.PlaneGeometry(PWd,1.3),aquaM,(PX0+PX1)/2,-.65,-PZ,0);rAdd(new THREE.PlaneGeometry(PWd,1.3),aquaM,(PX0+PX1)/2,-.65,PZ,Math.PI);
-rAdd(new THREE.PlaneGeometry(PLn,1.3),aquaM,PX0,-.65,0,Math.PI/2);rAdd(new THREE.PlaneGeometry(PLn,1.3),aquaM,PX1,-.65,0,-Math.PI/2);
-const inWaterM=lin(new THREE.MeshStandardMaterial({color:0xa8eeee,emissive:0x5fd0d4,emissiveMap:caust,emissiveIntensity:.3,transparent:true,opacity:.5,roughness:.04,metalness:.1}));
-rAdd(new THREE.PlaneGeometry(PWd,PLn),inWaterM,(PX0+PX1)/2,-.1,0,0,-Math.PI/2);
-rAdd(new THREE.BoxGeometry(.06,.04,PLn),mosM,PX1+.03,.02,0);
-// pareti e soffitto
-rAdd(new THREE.PlaneGeometry(RL,RH),plaster,-RW/2,RH/2,0,Math.PI/2);
-rAdd(new THREE.PlaneGeometry(RL,RH),plaster,RW/2,RH/2,0,-Math.PI/2);
-rAdd(new THREE.PlaneGeometry(RW,RH),plaster,0,RH/2,-RL/2,0);
-rAdd(new THREE.PlaneGeometry(RW,RH),plaster,0,RH/2,RL/2,Math.PI);
-rAdd(new THREE.PlaneGeometry(RW,RL),plaster,0,RH,0,0,Math.PI/2);
-const lineM=S({color:0xbdb8ae});
-for(const x of[-1.4,1.4])rAdd(new THREE.BoxGeometry(.015,.01,RL),lineM,x,RH-.005,0);
-rAdd(new THREE.CylinderGeometry(.2,.2,.02,24),S({color:0xd8d4cc}),.6,RH-.01,1.5);
-const frameW=S({color:0xf4f2ec,roughness:.6});
-// vetrata sul lato sinistro, metà aperta, con il giardino di notte fuori
-const gardenT=tex(1024,512,(g,w,h)=>{const sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#050914');sk.addColorStop(.55,'#0d1a30');sk.addColorStop(.56,'#0a120c');sk.addColorStop(1,'#050805');g.fillStyle=sk;g.fillRect(0,0,w,h);
- for(let i=0;i<220;i++){g.fillStyle=`rgba(255,255,255,${rnd(.2,.8)})`;g.fillRect(rnd(0,w),rnd(0,h*.45),1.2,1.2)}
- const mg=g.createRadialGradient(780,90,0,780,90,60);mg.addColorStop(0,'rgba(255,248,225,.9)');mg.addColorStop(.25,'rgba(255,248,225,.35)');mg.addColorStop(1,'rgba(255,248,225,0)');g.fillStyle=mg;g.fillRect(700,20,160,160);
- for(let i=0;i<14;i++){const x=rnd(0,w),r=rnd(30,70);g.fillStyle='#070d08';g.beginPath();g.ellipse(x,h*.56-r*.3,r,r*.6,0,0,7);g.fill();g.fillRect(x-3,h*.56-r*.3,6,r*.5)}
- for(const x of[160,620,900]){g.fillStyle='#050a06';g.beginPath();g.moveTo(x,h*.57);g.quadraticCurveTo(x-18,h*.3,x,h*.12);g.quadraticCurveTo(x+18,h*.3,x,h*.57);g.fill()}
- for(let i=0;i<6;i++){const x=rnd(40,w-40);const lg=g.createRadialGradient(x,h*.6,0,x,h*.6,14);lg.addColorStop(0,'rgba(255,200,120,.9)');lg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=lg;g.fillRect(x-14,h*.6-14,28,28)}},1,1);
-const out=new THREE.Mesh(new THREE.PlaneGeometry(26,10),new THREE.MeshBasicMaterial({map:gardenT}));out.position.set(-RW/2-5,2.2,0);out.rotation.y=Math.PI/2;room.add(out);
-rAdd(new THREE.PlaneGeometry(RL,.25),plaster,-RW/2+.001,RH-.125,0,Math.PI/2);
-rAdd(new THREE.BoxGeometry(.25,.06,RL),mosM,-RW/2+.125,.03,0);
-const glassV=lin(new THREE.MeshStandardMaterial({color:0x9fb8c8,transparent:true,opacity:.14,roughness:.02,metalness:.6,side:THREE.DoubleSide,depthWrite:false}));
-const profM=S({color:0x1a1a1a,metalness:.5,roughness:.4});
-const panels=8,pw2=RL/panels;
-for(let i=0;i<panels;i++){const open=i>=2&&i<6;const z=-RL/2+pw2*(i+.5)+(open?(i<4?-pw2*(i-1.5)*.92:pw2*(5.5-i)*.92)*0:0);
- const zz=open?(i<4?-RL/2+pw2*(1.5)+(i-2)*.05:RL/2-pw2*1.5-(5-i)*.05):z;const xo=open?-RW/2-.08-(i%2)*.06:-RW/2+.04;
- rAdd(new THREE.PlaneGeometry(pw2-.04,RH-.3),glassV,xo,(RH-.25)/2+.03,zz,Math.PI/2);
- rAdd(new THREE.BoxGeometry(.05,RH-.25,.045),profM,xo,(RH-.25)/2+.03,zz-pw2/2+.02);rAdd(new THREE.BoxGeometry(.05,RH-.25,.045),profM,xo,(RH-.25)/2+.03,zz+pw2/2-.02);
- rAdd(new THREE.BoxGeometry(.05,.05,pw2),profM,xo,.05,zz);rAdd(new THREE.BoxGeometry(.05,.05,pw2),profM,xo,RH-.25,zz)}
-rAdd(new THREE.BoxGeometry(.06,.04,RL),profM,-RW/2+.03,RH-.24,0);
-// parete di fondo: finestra sul salotto e nicchie verde petrolio con piante
-const salotto=tex(512,320,(g,w,h)=>{g.fillStyle='#e8d8bc';g.fillRect(0,0,w,h);g.fillStyle='#2a2422';g.fillRect(40,150,430,130);g.fillStyle='#3a3230';g.fillRect(70,120,380,50);g.fillStyle='#1a1614';g.fillRect(60,80,390,24);g.fillStyle='#ffe2a0';g.beginPath();g.arc(430,70,26,0,7);g.fill();g.fillStyle='#b23a2a';g.beginPath();g.arc(360,200,18,0,7);g.fill();g.fillStyle='rgba(255,230,190,.5)';g.fillRect(0,0,w,40)});
-rAdd(new THREE.PlaneGeometry(1.9,1.3),lin(new THREE.MeshStandardMaterial({map:salotto,emissive:0xffffff,emissiveMap:salotto,emissiveIntensity:.55})),0,1.55,-RL/2+.01);
-rAdd(new THREE.BoxGeometry(2.05,1.45,.04),frameW,0,1.55,-RL/2+.005).scale.set(1,1,.3);
-const teal=S({color:0x1d5560,roughness:.6}),aquaPanel=S({color:0x9fd9d4,emissive:0x5fb8b4,emissiveIntensity:.25});
-const leafM2=S({color:0x3c6a2e,roughness:.8,side:THREE.DoubleSide});
-for(const x of[-1.75,1.75]){rAdd(RB(.8,2.3,.08,.02),teal,x,1.65,-RL/2+.05);rAdd(new THREE.PlaneGeometry(.55,2),aquaPanel,x,1.65,-RL/2+.1);
- rAdd(RB(.9,.18,.7,.02),S({color:0x151515,roughness:.3}),x,.09,-RL/2+.4);
- rAdd(lathe([[0,0],[.16,0],[.24,.12],[.25,.3],[.2,.4],[0,.4]],20),S({color:0x1e2a22,roughness:.35,metalness:.2}),x,.18,-RL/2+.4);
- for(let k=0;k<14;k++){const lf=rAdd(new THREE.ConeGeometry(.03,rnd(.8,1.5),4),leafM2,x+rnd(-.06,.06),.95,-RL/2+.4+rnd(-.06,.06));lf.rotation.z=rnd(-.45,.45);lf.rotation.x=rnd(-.35,.35)}}
-// parete destra con i rettangoli grigio scuro
-const slate=S({color:0x3a3a3c,roughness:.9});
-[[-4.6,1.7,.5,1.1],[-3.9,1.2,.35,.7],[-3.1,2.1,.6,.9],[-3.3,.9,.45,.8],[-2.3,1.6,.3,1.3],[-1.6,2.25,.7,.5],[-1.7,1.1,.5,.9],[-.8,1.7,.35,1.5]].forEach(([z,y,w,h])=>rAdd(new THREE.PlaneGeometry(w,h),slate,RW/2-.01,y,z,-Math.PI/2));
-// poltrona bianca e candela a muro
-const linen=S({color:0xf6f4ee,roughness:1});
-rAdd(RB(.66,.42,.62,.12),linen,2.05,.28,-3.1);rAdd(RB(.66,.72,.14,.08),linen,2.05,.82,-3.38);rAdd(RB(.12,.32,.62,.06),linen,2.34,.56,-3.1);rAdd(RB(.12,.32,.62,.06),linen,1.76,.56,-3.1);
-const brassM=S({color:0xb8913c,metalness:.85,roughness:.3});
-rAdd(new THREE.TorusGeometry(.12,.012,6,16,Math.PI),brassM,RW/2-.12,1.2,-2.6,Math.PI/2);
-rAdd(new THREE.CylinderGeometry(.018,.018,.3,8),S({color:0xd8dca0}),RW/2-.2,1.45,-2.6);
-const rflame=rAdd(new THREE.ConeGeometry(.012,.045,6),new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffa040,emissiveIntensity:4}),RW/2-.2,1.63,-2.6);
-// luci della stanza
-const rl1=new THREE.PointLight(0xfff4e6,.9,14,1.6);rl1.position.set(RX+.2,RY+2.7,RZ-3);scene.add(rl1);
-const rl2=new THREE.PointLight(0xfff4e6,.7,12,1.6);rl2.position.set(RX-.4,RY+2.7,RZ+1.5);scene.add(rl2);
-const rl3=new THREE.PointLight(0x7fe8f0,.55,7,1.8);rl3.position.set(RX+(PX0+PX1)/2,RY-.6,RZ);scene.add(rl3);
-const fade=document.getElementById('fade');
 
 /* vialetto di pietre illuminato e casa */
 const stoneM=S({color:0x5a5248,roughness:1});
-for(let i=0;i<26;i++){const k=i/25,x=-5.2-k*19,z=-1.2-k*4.6+Math.sin(k*6)*.6;add(new THREE.CylinderGeometry(rnd(.32,.42),rnd(.34,.44),.06,9),stoneM,x+rnd(-.15,.15),.03,z+rnd(-.15,.15),'casa',false).rotation.y=rnd(0,3);
- if(i%5===2){add(new THREE.CylinderGeometry(.035,.045,.55,8),iron,x,.28,z+.9,'casa');add(new THREE.SphereGeometry(.08,10,8),bulbM,x,.6,z+.9,'casa',false)}}
-add(RB(12,6,9,.05),stuccoM,-30,3,-12,'casa');
-{const sh=new THREE.Shape();sh.moveTo(-6.6,0);sh.lineTo(6.6,0);sh.lineTo(0,2.4);sh.lineTo(-6.6,0);const g=new THREE.ExtrudeGeometry(sh,{depth:9.8,bevelEnabled:false});g.translate(0,0,-4.9);add(g,roofM,-30,6,-12,'casa')}
+for(let i=0;i<26;i++){const k=i/25,x=-5.2-k*19,z=-1.2-k*4.6+Math.sin(k*6)*.6;add(new THREE.CylinderGeometry(rnd(.32,.42),rnd(.34,.44),.06,9),stoneM,x+rnd(-.15,.15),.03,z+rnd(-.15,.15),null,false).rotation.y=rnd(0,3);
+ if(i%5===2){add(new THREE.CylinderGeometry(.035,.045,.55,8),iron,x,.28,z+.9,null);add(new THREE.SphereGeometry(.08,10,8),bulbM,x,.6,z+.9,null,false)}}
+add(RB(12,6,9,.05),stuccoM,-30,3,-12,null);
+{const sh=new THREE.Shape();sh.moveTo(-6.6,0);sh.lineTo(6.6,0);sh.lineTo(0,2.4);sh.lineTo(-6.6,0);const g=new THREE.ExtrudeGeometry(sh,{depth:9.8,bevelEnabled:false});g.translate(0,0,-4.9);add(g,roofM,-30,6,-12,null)}
 const winM=new THREE.MeshStandardMaterial({color:0xffc070,emissive:0xff9a40,emissiveIntensity:1.5});
-for(const x of[-34,-30,-26]){add(RB(1.1,1.6,.1,.02),winM,x,2.2,-7.46,'casa',false);add(RB(1.1,1.3,.1,.02),winM,x,4.5,-7.46,'casa',false);add(RB(1.4,.1,.25,.02),stuccoM,x,1.35,-7.4,'casa')}
-add(RB(1.5,2.5,.12,.02),S({color:0x3a2a1c,roughness:.6}),-30,1.25,-7.45,'casa');
-/* ala vetrata con la piscina riscaldata, accesa di azzurro */
-{const AX=-20.5,AZ=-11.5,AW=6,AL=8,AH=3.2;
- add(RB(AW+.3,.25,AL+.3,.03),stuccoM,AX,AH+.12,AZ,'casa');
- const glowM=new THREE.MeshStandardMaterial({color:0x8fe8ee,emissive:0x29c4d6,emissiveIntensity:1.5,roughness:.1,transparent:true,opacity:.72});
- add(new THREE.BoxGeometry(AW-.2,AH,AL-.2),glowM,AX,AH/2,AZ,'casa',false);
- const fr=S({color:0x1a1a1a,metalness:.5,roughness:.4});
- for(let i=0;i<=6;i++){add(new THREE.BoxGeometry(.06,AH,.06),fr,AX+AW/2,AH/2,AZ-AL/2+i*AL/6,'casa',false);add(new THREE.BoxGeometry(.06,AH,.06),fr,AX-AW/2,AH/2,AZ-AL/2+i*AL/6,'casa',false)}
- for(let i=0;i<=4;i++)add(new THREE.BoxGeometry(.06,AH,.06),fr,AX-AW/2+i*AW/4,AH/2,AZ+AL/2,'casa',false);
- add(new THREE.BoxGeometry(AW,.06,.06),fr,AX,AH-.03,AZ+AL/2,'casa',false);
- add(new THREE.BoxGeometry(AW-1.2,.05,AL-2.4).translate(0,0,0),new THREE.MeshBasicMaterial({color:0x7ff0f6}),AX,.05,AZ,'casa',false);
- const al=new THREE.PointLight(0x6fe6f0,1.6,14,1.6);al.position.set(AX+AW/2+1.5,1.6,AZ);scene.add(al);window.__al=al}
+for(const x of[-34,-30,-26]){add(RB(1.1,1.6,.1,.02),winM,x,2.2,-7.46,null,false);add(RB(1.1,1.3,.1,.02),winM,x,4.5,-7.46,null,false);add(RB(1.4,.1,.25,.02),stuccoM,x,1.35,-7.4,null)}
+add(RB(1.5,2.5,.12,.02),S({color:0x3a2a1c,roughness:.6}),-30,1.25,-7.45,null);
 const hl=new THREE.PointLight(0xffb050,1.3,16,1.6);hl.position.set(-30,3,-5.5);scene.add(hl);
 
 /* ingresso dal parcheggio */
@@ -1195,11 +1106,7 @@ function tick(t){
 /* filetti degli spigoli fusi in un solo oggetto */
 {const arr=[];edgeList.forEach(m=>{m.updateMatrixWorld(true);const g=new THREE.EdgesGeometry(m.geometry,30);g.applyMatrix4(m.matrixWorld);arr.push(g.attributes.position.array);g.dispose()});
  let n=0;arr.forEach(a=>n+=a.length);const all=new Float32Array(n);let o=0;arr.forEach(a=>{all.set(a,o);o+=a.length});const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(all,3));const ls=new THREE.LineSegments(eg,edgeM);ls.raycast=()=>{};scene.add(ls)}
-/* zone di luce: fuori o dentro casa (si scambiano durante la dissolvenza) */
-const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
-function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
-zone(false);
-/* tutti i programmi grafici preparati subito, con le luci di fuori e di dentro: così entrare in casa o vedere per la prima volta
+/* tutti i programmi grafici preparati subito: così vedere per la prima volta
    un oggetto non fa più lo scatto di mezzo secondo dovuto alla compilazione */
 /* ---------- ottimizzazione: pezzi fermi uniti ----------
    La scena era fatta di ~570 oggetti separati (colonne, travi, cuscini, bottiglie...): ognuno costava un disegno per fotogramma
@@ -1210,19 +1117,18 @@ zone(false);
 let spotList=null;
 function mergeStatic(){scene.updateMatrixWorld(true);
  const skip=new Set(),mark=o=>o&&o.traverse(x=>skip.add(x));mark(dog.root);[flame,flame2,...candles,...sausages].forEach(mark);
- const visOK=o=>{for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible&&p!==room)return false;return true};
- const inRoom=o=>{for(let p=o;p;p=p.parent)if(p===room)return true;return false};
+ const visOK=o=>{for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible)return false;return true};
  const groups=new Map(),noop=THREE.Object3D.prototype.onBeforeRender,c=new THREE.Vector3();
  scene.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||skip.has(m)||Array.isArray(m.material)||!visOK(m))return;
   const mt=m.material,g=m.geometry;if(mt.transparent||m.renderOrder||m.onBeforeRender!==noop||m.morphTargetInfluences||!g.isBufferGeometry||!g.attributes.position||g.morphAttributes.position)return;
   if(m.matrixWorld.determinant()<=0)return;
   const sig=Object.keys(g.attributes).sort().map(k=>k+g.attributes[k].itemSize).join(',');
   if(!g.boundingSphere)g.computeBoundingSphere();c.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld);
-  const ir=inRoom(m),k=[mt.uuid,m.castShadow,m.receiveShadow,spotOf(m)||'',ir,ir?0:Math.floor(c.x/16)+':'+Math.floor(c.z/16),sig,m.frustumCulled].join('|');
-  let gr=groups.get(k);if(!gr){gr={list:[],ir,mat:mt,cast:m.castShadow,recv:m.receiveShadow,spot:spotOf(m),fc:m.frustumCulled};groups.set(k,gr)}gr.list.push(m)});
- const invRoom=new THREE.Matrix4().copy(room.matrixWorld).invert(),rel=new THREE.Matrix4();let merged=0,made=0;
+  const k=[mt.uuid,m.castShadow,m.receiveShadow,spotOf(m)||'',Math.floor(c.x/16)+':'+Math.floor(c.z/16),sig,m.frustumCulled].join('|');
+  let gr=groups.get(k);if(!gr){gr={list:[],mat:mt,cast:m.castShadow,recv:m.receiveShadow,spot:spotOf(m),fc:m.frustumCulled};groups.set(k,gr)}gr.list.push(m)});
+ let merged=0,made=0;
  groups.forEach(gr=>{if(gr.list.length<2)return;
-  const parts=gr.list.map(m=>{const g=m.geometry.clone();rel.copy(m.matrixWorld);if(gr.ir)rel.premultiply(invRoom);g.applyMatrix4(rel);
+  const parts=gr.list.map(m=>{const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);
    if(!g.index){const n=g.attributes.position.count,ix=[];for(let i=0;i<n;i++)ix.push(i);g.setIndex(ix)}return g});
   const names=Object.keys(parts[0].attributes),out=new THREE.BufferGeometry();let nv=0,ni=0;parts.forEach(g=>{nv+=g.attributes.position.count;ni+=g.index.count});
   names.forEach(nm=>{const sz=parts[0].attributes[nm].itemSize,arr=new Float32Array(nv*sz);let o=0;
@@ -1231,7 +1137,7 @@ function mergeStatic(){scene.updateMatrixWorld(true);
   const idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,base=0;parts.forEach(g=>{const I=g.index;for(let i=0;i<I.count;i++)idx[o++]=I.getX(i)+base;base+=g.attributes.position.count;g.dispose()});
   out.setIndex(new THREE.BufferAttribute(idx,1));out.computeBoundingSphere();out.computeBoundingBox();
   const mm=new THREE.Mesh(out,gr.mat);mm.castShadow=gr.cast;mm.receiveShadow=gr.recv;mm.frustumCulled=gr.fc;if(gr.spot)mm.userData.spot=gr.spot;mm.matrixAutoUpdate=false;
-  (gr.ir?room:scene).add(mm);gr.list.forEach(m=>{m.layers.mask=0});merged+=gr.list.length;made++});
+  scene.add(mm);gr.list.forEach(m=>{m.layers.mask=0});merged+=gr.list.length;made++});
  spotList=null;
  /* sfere d'ingombro di tutto ciò che sta fermo: servono a capire quanto è vicina la cosa più vicina alla camera */
  scene.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||skip.has(m))return;const g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();
@@ -1243,10 +1149,10 @@ function autoNear(){const P=cam.position;let d=1e9;for(let i=0;i<nearSph.length;
  for(let i=0;i<walkers.length;i++){const x=walkers[i].root.position.distanceTo(P)-1.2;if(x<d)d=x}{const x=dog.root.position.distanceTo(P)-1;if(x<d)d=x}
  return Math.min(.5,Math.max(.05,d*.5))}
 const __ms=mergeStatic();
-function precompile(){try{const inside=room.visible;zone(!inside);R.compile(scene,cam);zone(inside);R.compile(scene,cam)}catch(e){}}
+function precompile(){try{R.compile(scene,cam)}catch(e){}}
 precompile();
 /* etichette dei luoghi */
-const SP=[['ingresso','Ingresso',14.5,2.2,-31],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
+const SP=[['ingresso','Ingresso',14.5,2.2,-31],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4]];
 const labels=document.getElementById('labels');
 const labEls=SP.map(([id,name],i)=>{const b=document.createElement('button');b.className='lab';b.dataset.go=id;b.innerHTML=`<span>${name}</span><i></i><b></b>`;b.style.setProperty('--d',(.15+i*.06)+'s');labels.appendChild(b);return b});
 const v=new THREE.Vector3();
@@ -1270,7 +1176,6 @@ const PLACES={
  tenda:{pos:V(TX,1.45,TZ+2.3),door:V(TX,1.7,TZ+8),doorLook:V(TX,1.3,TZ),ly:1.05,dist:3,base:Math.PI,env:[.82,.9,.04,.05,.06],ui:'Dentro la tenda · zona relax, al caldo',btn:['tenda','la tenda'],cozy:true},
  bar:{pos:V(.5,2.05,BZ-4),door:V(.5,3.4,BZ-9),doorLook:V(.5,1,BZ),ly:1.0,dist:4,base:0,env:[1.2,.55,.7,.6,.22],ui:'Al bar · clicca le bottiglie, il pentolone o i piatti',btn:['menu','menu'],cozy:false,hot:[['bevande','Bevande',-1.1,1.35,BZ-.05],['menu','Menu',.5,1.22,BZ-.05],['vinbrule','Vin brulé',VX,1.5,BZ]]},
  barbecue:{pos:V(BX+.05,1.9,BBZ+1.85),door:V(BX+1.5,2.6,BBZ+5),doorLook:V(BX,1.2,BBZ),ly:1.2,dist:1.85,base:Math.PI,env:[.95,.4,.6,.5,.22],ui:'Al barbecue · trascina per guardare',btn:['barbecue','cosa si griglia']},
- casa:{room:true,pos:V(RX+2.0,RY+1.6,RZ+5.5),door:V(-22,2,-3.5),doorLook:V(-20.5,1.4,-11.5),ly:RY+.95,dist:6,base:Math.PI+.32,env:[.9,.15,.18,0,.22],ui:'Piscina interna riscaldata',btn:['casa','info e regole']},
  porticato:{pos:V(3.6,2.1,1),door:V(.5,3.4,1.5),doorLook:V(9.4,1.6,0),ly:1.3,dist:6,base:Math.PI/2+.3,env:[1.1,.6,.65,.6,.22],ui:'Sotto il porticato · qui si balla',btn:['porticato','line-up']},
  fuoco:{pos:V(-7.35,1.65,5.3),door:V(-4,3.2,6.5),doorLook:V(-10.5,1,4),ly:.9,dist:3.4,base:-1.96,env:[1,.5,.6,.55,.22],ui:'Intorno al fuoco · trascina per guardare',btn:['fuoco','il caldo']},
  ingresso:{pos:V(14.5,1.8,-37.5),door:V(15.5,3.6,-41),doorLook:V(14.5,1.3,-31),ly:1.4,dist:7,base:0,env:[1.2,.7,.7,.7,.22],ui:'All’ingresso · trascina per guardare',btn:['ingresso','informazioni']}};
@@ -1304,7 +1209,6 @@ const UPV=(h)=>V(0,h,0);
 function along(arr,k){const n=arr.length-1,f=Math.min(n-1e-6,k*n),i=Math.floor(f);return arr[i].clone().lerp(arr[i+1],f-i)}
 const cardEl=document.getElementById('card'),backEl=document.getElementById('back');
 function curLook(){return here?lookOf(PLACES[here]):cam.getWorldDirection(V(0,0,0)).multiplyScalar(20).add(cam.position)}
-function setFade(on){fade.style.opacity=on?1:0}
 /* stati della pagina: intro (copertina), fly (in volo), welcome (all'ingresso), place (in un luogo), out (la villa dall'alto) */
 function setMode(m){document.body.dataset.mode=m}
 let explored=false;
@@ -1316,7 +1220,6 @@ const CARD={
  bar:{k:'Sei alla cena',t:'Cena',l:'Il tavolo della cena, dall’altro lato della piscina. Tutto incluso nella quota.',acts:[['menu','Menù'],['bevande','Bevande'],['vinbrule','Vin brulé']]},
  barbecue:{k:'Sei al barbecue',t:'Barbecue',b:kvOf('barbecue')},
  fuoco:{k:'Sei al fuoco',t:'Fuoco',l:'Il fuoco resta acceso tutta la notte, per scaldarsi tra un ballo e l’altro.'},
- casa:{k:'Sei in casa',t:'Piscina interna',l:C.casa.l,b:kvOf('casa')},
  porticato:{k:'Sei sotto il porticato',t:'Porticato',l:'Qui si balla: disco house e techno, dalle 23:00 all’alba.',acts:[['porticato','Line-up'],['piscina','Programma']]}};
 function showCard(id){const c=CARD[id];if(!c){cardEl.classList.remove('on');return}
  if(c.wel){cardEl.className='wel';cardEl.innerHTML=`<p class="wtx">${C.ingresso.w}<br>${C.ingresso.l}</p><div class="acts wel"><button class="act pri" id="explore">Esplora <i>→</i></button><button class="act" data-go="iscrizione">Partecipa <i>→</i></button></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.add('on')));return}
@@ -1326,21 +1229,19 @@ function hideCard(){cardEl.classList.remove('on')}
 cardEl.addEventListener('click',e=>{if(e.target.closest('#explore'))leave();else if(e.target.closest('.cmin')){cardEl.classList.toggle('min');e.target.closest('.cmin').textContent=cardEl.classList.contains('min')?'+':'–'}});
 function arrive(id){here=id;yawT=yaw;yawVel=0;camMode='in';showCard(id);setMode(id==='ingresso'?'welcome':'place')}
 function goPlace(id){if(!entered||camMode==='fly')return;const pl=PLACES[id];if(!pl||here===id)return;close();hideCard();setMode('fly');
- if(here&&PLACES[here].room){const old=PLACES[here];camMode='fly';setFade(1);setTimeout(()=>{zone(false);here=null;cam.position.copy(old.door);cam.lookAt(old.doorLook);camMode='out';setFade(0);goPlace(id)},300);return}
  const from=cam.position.clone();camMode='fly';yaw=pl.base;
- const end=pl.room?pl.door.clone():pl.pos.clone(),look=pl.room?pl.doorLook.clone():lookOf(pl),dist=from.distanceTo(end),lift=Math.min(6,1.2+dist*.1);
+ const end=pl.pos.clone(),look=lookOf(pl),dist=from.distanceTo(end),lift=Math.min(6,1.2+dist*.1);
  /* arriva dal lato della porta, in orizzontale; parte alzandosi (dal luogo in cui è) o scendendo piano (dall'alto) */
- const P2=pl.room?end.clone().add(end.clone().sub(look).setY(0).normalize().multiplyScalar(Math.min(7,dist*.3))).add(UPV(lift*.4)):pl.door.clone().add(UPV(lift*.35));
+ const P2=pl.door.clone().add(UPV(lift*.35));
  const P1=here?PLACES[here].door.clone().add(UPV(lift)):(()=>{const q=from.clone().lerp(P2,.35);q.y=Math.max(P2.y+lift,from.y*.85);return q})();
  here=null;
- flyTo(from,P1,P2,end,look,{dest:pl.room?null:id,done:pl.room?()=>{setFade(1);setTimeout(()=>{zone(true);arrive(id);setFade(0)},300)}:()=>arrive(id)});
+ flyTo(from,P1,P2,end,look,{dest:id,done:()=>arrive(id)});
  if(pl.station!==undefined)try{setStation(pl.station)}catch(e){}}
 /* Indietro: si alza come un drone e torna alla villa dall'alto */
 function leave(fast){if(camMode!=='in'||!here)return;const pl=PLACES[here];close();hideCard();camMode='fly';setMode('fly');explored=true;
  const done=()=>{here=null;camMode='out';setMode('out')};
  const up=start=>{const end=orbitPos(),P1=pl.door.clone().add(UPV(Math.min(6,2+start.distanceTo(end)*.06))),P2=end.clone().lerp(P1,.3);P2.y=Math.max(P2.y,end.y*.92);flyTo(start,P1,P2,end,target.clone(),{hw:.25,done,fast:!!fast})};
- if(pl.room){setFade(1);setTimeout(()=>{zone(false);cam.position.copy(pl.door);cam.lookAt(pl.doorLook);setFade(0);up(cam.position.clone())},300)}
- else up(cam.position.clone())}
+ up(cam.position.clone())}
 function back(){if(panel.classList.contains('on')){close();return}if(camMode==='in'&&here&&here!=='ingresso')leave(true)}
 backEl.onclick=back;
 const enterTent=()=>goPlace('tenda');
