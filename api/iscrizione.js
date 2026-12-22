@@ -2,7 +2,8 @@
 // APPS_SCRIPT_URL e SHEET_SECRET sono variabili d'ambiente del progetto Vercel.
 
 const MAX = 200;
-const clean = v => String(v ?? '').trim().slice(0, MAX);
+// solo testo: un campo inviato come oggetto o lista diventa vuoto (prima faceva crollare la funzione)
+const clean = v => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().slice(0, MAX);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 module.exports = async (req, res) => {
@@ -14,6 +15,11 @@ module.exports = async (req, res) => {
   const url = process.env.APPS_SCRIPT_URL;
   const segreto = process.env.SHEET_SECRET;
   if (!url || !segreto) return res.status(503).json({ ok: false, error: 'non_configurato' });
+
+  // il sito invia sempre JSON: così un altro sito non può far partire iscrizioni con un semplice form nascosto
+  if (!String(req.headers?.['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    return res.status(415).json({ ok: false, error: 'formato' });
+  }
 
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   // campo nascosto: le persone non lo vedono, i bot lo compilano
