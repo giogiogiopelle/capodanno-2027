@@ -418,7 +418,7 @@ let comp=null,bloom=null,grain=null;
 try{if(THREE.EffectComposer&&THREE.UnrealBloomPass){let rt;if(R.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){rt=new THREE.WebGLMultisampleRenderTarget(innerWidth,innerHeight,{format:THREE.RGBAFormat,encoding:THREE.sRGBEncoding});rt.samples=innerWidth<700?2:4}
  comp=new THREE.EffectComposer(R,rt);comp.addPass(new THREE.RenderPass(scene,cam));bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.7,.5,.72);comp.addPass(bloom);
  if(THREE.VignetteShader&&THREE.ShaderPass){const vg=new THREE.ShaderPass(THREE.VignetteShader);vg.uniforms.offset.value=1.1;vg.uniforms.darkness.value=.6;comp.addPass(vg)}}}catch(e){comp=null}
-function size(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,w<600?1.25:1.5);R.setPixelRatio(pr);R.setSize(w,h,false);if(comp){comp.setPixelRatio(pr);comp.setSize(w,h)}cam.aspect=w/h;cam.fov=h>w?50:40;cam.updateProjectionMatrix()}
+function size(){const w=innerWidth,h=innerHeight,pr=Math.max(1,Math.min(devicePixelRatio||1,w<600?1.25:1.5)*(typeof prScale==='number'?prScale:1));R.setPixelRatio(pr);R.setSize(w,h,false);if(comp){comp.setPixelRatio(pr);comp.setSize(w,h)}cam.aspect=w/h;cam.fov=h>w?50:40;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 const draw=()=>comp?comp.render():R.render(scene,cam);
 const spotOf=o=>{while(o){if(o.userData&&o.userData.spot)return o.userData.spot;o=o.parent}return null};
@@ -879,7 +879,10 @@ function furTex(col,spots,rep){const k=col+(spots||'');
   const wrap=(x,y,f)=>{for(const ox of x<20?[0,w]:x>w-20?[0,-w]:[0])for(const oy of y<20?[0,h]:y>h-20?[0,-h]:[0])f(x+ox,y+oy)};/* chi tocca il bordo ricompare dall'altra parte: niente giunture */
   if(spots){g.fillStyle=g.strokeStyle=spots;for(let i=0;i<34;i++){const r=rnd(7,13),ro=rnd(0,3),lw=rnd(3,5),da=[rnd(6,12),rnd(3,7)];wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.ellipse(x,y,r,r*.8,ro,0,7);g.lineWidth=lw;g.setLineDash(da);g.stroke();g.setLineDash([]);g.globalAlpha=.35;g.fill();g.globalAlpha=1})}}
   g.lineCap='round';for(let i=0;i<5200;i++){const l=rnd(5,14),a=Math.PI/2+rnd(-.5,.5),v=rnd(-1,1);g.strokeStyle=v>0?`rgba(255,255,255,${v*.22})`:`rgba(0,0,0,${-v*.3})`;g.lineWidth=rnd(.6,1.4);wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()})}}).image;
- const t=new THREE.CanvasTexture(furCv[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+ /* una sola texture per disegno e ripetizione: prima ogni materiale caricava in memoria grafica la sua copia della stessa tela */
+ const tk=k+'|'+rep;if(furTx[tk])return furTx[tk];
+ const t=new THREE.CanvasTexture(furCv[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return furTx[tk]=t}
+const furTx={};
 /* pelle e base del pelo (più scura: è la radice, tra un pelo e l'altro) */
 function wearMat(r,col,spots){const k=r.rep+col+(spots||'')+(r.fur?'f':'h');
  return wearC[k]||(wearC[k]=S({map:furTex(col,spots,r.rep),bumpMap:furTex('#808080',null,r.rep),bumpScale:r.fur?.03:.012,roughness:r.fur?1:.92,color:r.fur?0x8c8c8c:0xffffff,emissive:0x060606,side:THREE.DoubleSide}))}
@@ -892,10 +895,13 @@ const SHELLS=9,strands=tex(128,128,(g,w,h)=>{const im=g.createImageData(w,h);for
 const shellC=new WeakMap();
 function shellGeo(geo){let g=shellC.get(geo);if(g)return g;
  const P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,n=P.count,I=geo.index,pos=[],nor=[],uv=[],sh=[],ind=[];
- for(let k=1;k<=SHELLS;k++){for(let i=0;i<n;i++){pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i));uv.push(U.getX(i),U.getY(i));sh.push(k/SHELLS)}
-  for(let i=0;i<I.count;i++)ind.push(I.getX(i)+(k-1)*n)}
+ /* gusci in ordine 3,6,9 e poi gli altri: da lontano bastano i primi tre (stessa lunghezza del pelo), da vicino si disegnano tutti */
+ const ORD=[3,6,9,1,2,4,5,7,8];ORD.forEach((k,j)=>{for(let i=0;i<n;i++){pos.push(P.getX(i),P.getY(i),P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i));uv.push(U.getX(i),U.getY(i));sh.push(k/SHELLS)}
+  for(let i=0;i<I.count;i++)ind.push(I.getX(i)+j*n)});
  g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
- g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('shell',new THREE.Float32BufferAttribute(sh,1));g.setIndex(ind);shellC.set(geo,g);return g}
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('shell',new THREE.Float32BufferAttribute(sh,1));g.setIndex(ind);g.userData.layer=I.count;shellGeos.add(g);shellC.set(geo,g);return g}
+const shellGeos=new Set();let shellN=9;
+function setShells(n){if(n===shellN)return;shellN=n;shellGeos.forEach(g=>g.setDrawRange(0,n===9?Infinity:g.userData.layer*n))}
 function furShader(sh){const u=this.userData;sh.uniforms.furLen={value:u.len};sh.uniforms.droop={value:u.droop};sh.uniforms.strands={value:strands};sh.uniforms.strandRep={value:new THREE.Vector2(...u.sr)};
  sh.uniforms.tipCol={value:u.tip||new THREE.Color(0)};sh.uniforms.tipAmt={value:u.tip?.6:0};
  sh.vertexShader='attribute float shell;\nvarying float vShell;\nuniform float furLen,droop;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*shell*furLen;transformed.y-=droop*furLen*shell*shell;vShell=shell;');
@@ -996,7 +1002,33 @@ CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'}
   :c.w==='s'?Object.assign({t:'scarpa'},SHOES[ns++%SHOES.length]):c.w==='h'?Object.assign({t:'sciarpa'},SCARVES[nh++%SCARVES.length]):null);if(c.r==='dj')phones(o.head);if(c.r==='smoke')o.cig=cig(o.A[1][1]);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
  if(c.r==='walk'){const pts=c.path.map(([x,z])=>new THREE.Vector3(x,0,z)),cu=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=cu;o.len=cu.getLength();/* chi fa lo stesso giro va alla stessa velocità, a distanza fissa */o.u=c.u0!==undefined?c.u0:Math.random();o.sp=c.sp||rnd(.7,.9)}
  else{const[x,z]=c.p;o.root.position.set(x,groundY(x,z),z);o.root.rotation.y=Math.atan2(c.look[0]-x,c.look[1]-z)}
- walkers.push(o)})});
+ walkers.push(o)});batchOmini()});
+/* ---------- ottimizzazione: gli omini disegnati a lotti ----------
+   Ogni omino è fatto di ~20 pezzi (busto, braccia, gambe, vestiti, pelo): 41 omini erano ~840 disegni separati per fotogramma,
+   più altrettanti per le ombre. Qui ogni pezzo uguale (stessa forma e stesso materiale) di tutti gli omini diventa un solo
+   InstancedMesh: i pezzi originali restano nella scena come scheletro invisibile (si muovono come prima) e a ogni fotogramma
+   la loro posizione viene copiata nelle istanze. L'aspetto è identico: stessa forma, stesso materiale, stesso pelo. */
+const omBatches=[];
+function batchOmini(){const groups=new Map();
+ walkers.forEach(o=>{o.root.updateMatrixWorld(true);o.root.traverse(m=>{if(!m.isMesh)return;
+  m.userData.__own=o;const k=m.geometry.uuid+'|'+m.material.uuid+'|'+m.castShadow+'|'+m.receiveShadow+'|'+m.renderOrder;
+  let g=groups.get(k);if(!g){g={geo:m.geometry,mat:m.material,cast:m.castShadow,recv:m.receiveShadow,ro:m.renderOrder,nodes:[]};groups.set(k,g)}g.nodes.push(m)})});
+ /* un materiale usato anche da oggetti normali va duplicato: altrimenti three cambierebbe programma a ogni disegno */
+ const omMeshes=new Set();groups.forEach(g=>g.nodes.forEach(n=>omMeshes.add(n)));const shared=new Set();
+ scene.traverse(o=>{if(o.isMesh&&!omMeshes.has(o))shared.add(o.material)});const dup=new Map();
+ const matFor=m=>{if(!shared.has(m))return m;if(!dup.has(m)){const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.userData=m.userData;dup.set(m,c)}return dup.get(m)};
+ groups.forEach(g=>{const im=new THREE.InstancedMesh(g.geo,matFor(g.mat),g.nodes.length);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  im.castShadow=g.cast;im.receiveShadow=g.recv;im.renderOrder=g.ro;im.frustumCulled=false;im.matrixAutoUpdate=false;im.raycast=()=>{};
+  g.nodes.forEach((n,i)=>{im.setMatrixAt(i,n.matrixWorld);n.visible=false});scene.add(im);omBatches.push({im,nodes:g.nodes,own:g.nodes.map(n=>n.userData.__own)})});
+ spotList=null;precompile()}
+/* si disegnano solo gli omini dentro l'inquadratura (con 4 m di margine, così l'ombra di chi sta appena fuori campo resta) */
+const omFr=new THREE.Frustum(),omPM=new THREE.Matrix4(),omSp=new THREE.Sphere();
+function syncOmini(){if(!omBatches.length)return;cam.updateMatrixWorld();omPM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);omFr.setFromProjectionMatrix(omPM);
+ let near=1e9;walkers.forEach(o=>{o.root.updateMatrixWorld();o.root.getWorldPosition(omSp.center);omSp.center.y+=.8;omSp.radius=4;o.inView=omFr.intersectsSphere(omSp);if(o.inView)near=Math.min(near,omSp.center.distanceTo(cam.position))});
+ {const dd=dog.root.position.distanceTo(cam.position);near=Math.min(near,dd)}
+ setShells(near<10?9:3);
+ omBatches.forEach(({im,nodes,own})=>{const a=im.instanceMatrix.array;let c=0;for(let i=0;i<nodes.length;i++){if(!own[i].inView)continue;nodes[i].matrixWorld.toArray(a,c*16);c++}
+  im.count=c;im.visible=c>0;im.instanceMatrix.needsUpdate=true})}
 const tv=new THREE.Vector3();
 const pulse=(t,per,on,off)=>{const k=((t%per)+per)%per;return k<off?0:k<off+on?Math.sin((k-off)/on*Math.PI):0};
 function moveWalkers(t,dt){walkers.forEach(o=>{const[[lh,lk],[rh,rk]]=o.L,[[la,le],[ra,re]]=o.A,B=o.body,hd=o.head;
@@ -1167,6 +1199,52 @@ function tick(t){
 const outLights=[pl,pr,bl,bbl,fl,tl,cl,hl,window.__al],inLights=[rl1,rl2,rl3];
 function zone(inside){room.visible=inside;inLights.forEach(l=>l.visible=inside);outLights.forEach(l=>l.visible=!inside)}
 zone(false);
+/* tutti i programmi grafici preparati subito, con le luci di fuori e di dentro: così entrare in casa o vedere per la prima volta
+   un oggetto non fa più lo scatto di mezzo secondo dovuto alla compilazione */
+/* ---------- ottimizzazione: pezzi fermi uniti ----------
+   La scena era fatta di ~570 oggetti separati (colonne, travi, cuscini, bottiglie...): ognuno costava un disegno per fotogramma
+   e uno per le ombre. Gli oggetti che non si muovono mai e hanno lo stesso materiale vengono fusi in un solo oggetto per zona
+   (celle di 16 m, così quello che sta fuori inquadratura continua a non essere disegnato). Restano a parte: chi si muove
+   (cane, fiamme, candele, salsicce), i trasparenti (vanno ordinati uno per uno) e chi ha un ordine di disegno speciale.
+   Gli originali restano nella scena ma non si disegnano più (layer spento): forme, materiali e luoghi cliccabili sono gli stessi */
+let spotList=null;
+function mergeStatic(){scene.updateMatrixWorld(true);
+ const skip=new Set(),mark=o=>o&&o.traverse(x=>skip.add(x));mark(dog.root);[flame,flame2,...candles,...sausages].forEach(mark);
+ const visOK=o=>{for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible&&p!==room)return false;return true};
+ const inRoom=o=>{for(let p=o;p;p=p.parent)if(p===room)return true;return false};
+ const groups=new Map(),noop=THREE.Object3D.prototype.onBeforeRender,c=new THREE.Vector3();
+ scene.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||skip.has(m)||Array.isArray(m.material)||!visOK(m))return;
+  const mt=m.material,g=m.geometry;if(mt.transparent||m.renderOrder||m.onBeforeRender!==noop||m.morphTargetInfluences||!g.isBufferGeometry||!g.attributes.position||g.morphAttributes.position)return;
+  if(m.matrixWorld.determinant()<=0)return;
+  const sig=Object.keys(g.attributes).sort().map(k=>k+g.attributes[k].itemSize).join(',');
+  if(!g.boundingSphere)g.computeBoundingSphere();c.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld);
+  const ir=inRoom(m),k=[mt.uuid,m.castShadow,m.receiveShadow,spotOf(m)||'',ir,ir?0:Math.floor(c.x/16)+':'+Math.floor(c.z/16),sig,m.frustumCulled].join('|');
+  let gr=groups.get(k);if(!gr){gr={list:[],ir,mat:mt,cast:m.castShadow,recv:m.receiveShadow,spot:spotOf(m),fc:m.frustumCulled};groups.set(k,gr)}gr.list.push(m)});
+ const invRoom=new THREE.Matrix4().copy(room.matrixWorld).invert(),rel=new THREE.Matrix4();let merged=0,made=0;
+ groups.forEach(gr=>{if(gr.list.length<2)return;
+  const parts=gr.list.map(m=>{const g=m.geometry.clone();rel.copy(m.matrixWorld);if(gr.ir)rel.premultiply(invRoom);g.applyMatrix4(rel);
+   if(!g.index){const n=g.attributes.position.count,ix=[];for(let i=0;i<n;i++)ix.push(i);g.setIndex(ix)}return g});
+  const names=Object.keys(parts[0].attributes),out=new THREE.BufferGeometry();let nv=0,ni=0;parts.forEach(g=>{nv+=g.attributes.position.count;ni+=g.index.count});
+  names.forEach(nm=>{const sz=parts[0].attributes[nm].itemSize,arr=new Float32Array(nv*sz);let o=0;
+   parts.forEach(g=>{const a=g.attributes[nm],n=a.count;for(let i=0;i<n;i++)for(let j=0;j<sz;j++)arr[o++]=a.getComponent?a.getComponent(i,j):[a.getX(i),a.getY(i),a.getZ(i),a.getW(i)][j]});
+   out.setAttribute(nm,new THREE.BufferAttribute(arr,sz))});
+  const idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,base=0;parts.forEach(g=>{const I=g.index;for(let i=0;i<I.count;i++)idx[o++]=I.getX(i)+base;base+=g.attributes.position.count;g.dispose()});
+  out.setIndex(new THREE.BufferAttribute(idx,1));out.computeBoundingSphere();out.computeBoundingBox();
+  const mm=new THREE.Mesh(out,gr.mat);mm.castShadow=gr.cast;mm.receiveShadow=gr.recv;mm.frustumCulled=gr.fc;if(gr.spot)mm.userData.spot=gr.spot;mm.matrixAutoUpdate=false;
+  (gr.ir?room:scene).add(mm);gr.list.forEach(m=>{m.layers.mask=0});merged+=gr.list.length;made++});
+ spotList=null;
+ /* sfere d'ingombro di tutto ciò che sta fermo: servono a capire quanto è vicina la cosa più vicina alla camera */
+ scene.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||skip.has(m))return;const g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();
+  const r=g.boundingSphere.radius*m.matrixWorld.getMaxScaleOnAxis();if(r>25||!isFinite(r))return;nearSph.push([g.boundingSphere.center.clone().applyMatrix4(m.matrixWorld),r])});
+ return [merged,made]}
+const nearSph=[];
+/* piano vicino: metà della distanza dalla cosa più vicina, tra 5 cm e 50 cm */
+function autoNear(){const P=cam.position;let d=1e9;for(let i=0;i<nearSph.length;i++){const s=nearSph[i],x=s[0].distanceTo(P)-s[1];if(x<d)d=x}
+ for(let i=0;i<walkers.length;i++){const x=walkers[i].root.position.distanceTo(P)-1.2;if(x<d)d=x}{const x=dog.root.position.distanceTo(P)-1;if(x<d)d=x}
+ return Math.min(.5,Math.max(.05,d*.5))}
+const __ms=mergeStatic();
+function precompile(){try{const inside=room.visible;zone(!inside);R.compile(scene,cam);zone(inside);R.compile(scene,cam)}catch(e){}}
+precompile();
 /* etichette dei luoghi */
 const SP=[['ingresso','Ingresso',14.5,2.2,-31],['porticato','Porticato',6.7*BIGS,3.5+PH,0],['tenda','Tenda',TX,6.8,TZ],['bar','Cena',0,2.4,BZ],['barbecue','Barbecue',BX,3.3,BBZ],['fuoco','Fuoco',-10.5,1.8,4],['casa','Piscina interna',-20.5,3.6,-11.5]];
 const labels=document.getElementById('labels');
@@ -1278,9 +1356,12 @@ canvas.addEventListener('pointerdown',e=>{tps.set(e.pointerId,{x:e.clientX,y:e.c
 addEventListener('pointermove',e=>{if(!tps.has(e.pointerId))return;tps.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&tps.size===2)radT=clampR(pinch.r0*pinch.d0/Math.max(10,pd()))});
 const tpEnd=e=>{tps.delete(e.pointerId);if(tps.size<2)pinch=null};addEventListener('pointerup',tpEnd);addEventListener('pointercancel',tpEnd);
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();ray.params.Points.threshold=.15;
+/* si interrogano solo gli oggetti che portano a un luogo: il risultato è lo stesso (gli altri venivano scartati), ma senza
+   attraversare due milioni di triangoli a ogni movimento del dito */
+const spots=()=>{if(!spotList){spotList=[];scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.layers.mask&&spotOf(o))spotList.push(o)})}return spotList};
 addEventListener('pointerup',e=>{if(drag&&!drag.moved&&e.target===canvas&&camMode!=='fly'){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);
- const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);if(h)visit(h)}drag=null});
-addEventListener('pointermove',e=>{if(drag||camMode!=='in')return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);canvas.style.cursor=h&&h!==here?'pointer':''});
+ const h=ray.intersectObjects(spots(),false).map(i=>spotOf(i.object)).find(Boolean);if(h)visit(h)}drag=null});
+addEventListener('pointermove',e=>{if(drag||camMode!=='in')return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(spots(),false).map(i=>spotOf(i.object)).find(Boolean);canvas.style.cursor=h&&h!==here?'pointer':''});
 
 const clock=new THREE.Clock();let lastT=0;
 function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
@@ -1295,7 +1376,20 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]*AMB-hemi.intensity)*kk;moon.intensity+=(E[3]*MOON-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
  const vis=camMode==='out'&&entered;labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  /* su telefono il pannello copre tutto lo schermo: si smette di disegnare la scena per non scaldare e scaricare la batteria */
- if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly))draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
+ if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly)){perf(dt);syncOmini();draw()}if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
+/* ---------- fluidità ----------
+   piano vicino della camera: da fuori nessun oggetto è a meno di qualche metro, quindi si può spostare a 0,5 m. La profondità
+   diventa dieci volte più precisa e le superfici vicine tra loro (prato e terreno, teli, bordi) smettono di tremolare.
+   Nei luoghi e durante i voli resta vicino, perché lì la camera sta a pochi centimetri dalle cose.
+   Ombre: la luna è ferma, quindi la mappa delle ombre si ridisegna a ogni fotogramma solo se il dispositivo ce la fa;
+   se i fotogrammi rallentano si passa a una volta ogni due (poi, solo se serve ancora, si abbassa un po' la risoluzione) */
+R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+let frameN=0,shEvery=1,ema=16,slowT=0,tier=0;var prScale=1;
+function perf(dt){const nn=Math.round(autoNear()*100)/100;if(cam.near!==nn){cam.near=nn;cam.updateProjectionMatrix()}
+ frameN++;if(frameN%shEvery===0)R.shadowMap.needsUpdate=true;
+ if(!entered||document.hidden||dt<=0)return;ema+=(dt*1000-ema)*.05;
+ if(ema>26){slowT+=dt;if(slowT>2.5&&tier<4){tier++;slowT=0;ema=16;
+  if(tier===1)shEvery=2;else{prScale=Math.max(.7,prScale-.1);size()}}}else slowT=Math.max(0,slowT-dt*.5)}
 loop();
 
 
