@@ -186,7 +186,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .kv{display:grid;grid-template-columns:8.5em 1fr}
 .kv>*{padding:11px 0;border-bottom:0;background:linear-gradient(var(--r),var(--r)) left bottom/100% .5px no-repeat}
 .kv dt{color:var(--g)}.kv dd{margin:0}
-.pay{border-bottom:.5px solid currentColor;overflow-wrap:anywhere}.pay:hover{opacity:.7}
+.pay{border-bottom:.5px solid currentColor;overflow-wrap:anywhere;justify-self:start}.pay:hover{opacity:.7}
 .note{margin-top:28px;color:var(--g)}.note+.note{margin-top:10px}
 #icdw{margin:-36px 0 48px}
 .rv{animation:fadeUp .7s var(--d,0s) both}
@@ -339,7 +339,7 @@ const C={
  menu:{k:'Cena · menu',t:'Menu',l:'Si mangia in piedi, a casa o intorno ai falò e ai funghi riscaldanti. Menu indicativo: qualche elemento potrebbe variare.',b:`<dl class="kv"><dt>Pane</dt><dd>Pane toscano e focaccia</dd><dt>Formaggi</dt><dd>Pecorino, fresco e stagionato</dd><dt>Salumi</dt><dd>Finocchiona, prosciutto</dd><dt>Primo</dt><dd>Lasagna e/o pasta al forno</dd><dt>Dal barbecue</dt><dd>Bruschette, salsicce e verdure alla brace</dd><dt>Dolce</dt><dd>Lenticchie e cotechino a mezzanotte</dd></dl>`},
  barbecue:{k:'Barbecue',t:'Barbecue',l:'La brace del barbecue in muratura, all’angolo del porticato.',b:`<dl class="kv"><dt>Alla brace</dt><dd>Bruschette, salsicce e verdure</dd><dt>Quando</dt><dd>Durante la notte</dd></dl><p class="note">↳ <button data-go="menu">Tutto il menu, alla cena</button></p>`},
  fuoco:{k:'Fuoco',t:'Il caldo',l:'Si balla nel gazebo semi chiuso e riscaldato. Il fuoco resta acceso tutta la notte.',b:`<dl class="kv"><dt>Vestiti</dt><dd>A tema eschimese, anche solo con un indumento o un accessorio in pelliccia. Come per stare fuori di notte d’inverno</dd><dt>Gazebo</dt><dd>Sarà chiuso e riscaldato, se necessario</dd><dt>Al riparo</dt><dd>La tenda, chiusa e calda</dd></dl>`},
- iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Compila il form e paga la quota: è tutto qui sotto.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><form id="f" class="big"><p class="fs">Chi sei</p><label><span>Nome e cognome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><p class="fs">Pagamento</p><div class="prow"><span>Quota</span><b class="t">40 €</b></div><div class="prow"><span>Link al salvadanaio</span><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">Clicca qui per pagare</a></div><div class="prow"><span>Causale</span><span>Capodanno 2027, nome e cognome</span></div><div class="prow"><span>Più quote</span><span>Un solo pagamento per più persone va bene, con il nome di ognuno nella causale. Il form va compilato da ogni invitato.</span></div><label class="chk"><span>Fatto</span><input type="checkbox" name="pagato" required><span>Ho pagato la quota</span></label><p class="ast">* Verrai messo in lista una volta ricevuti la richiesta e il pagamento. Ti scriveremo una mail con l’indirizzo preciso della casa.</p><button class="send" type="submit">Invia la richiesta <i>→</i></button></form><p class="note" id="fmsg"></p>`},
+ iscrizione:{k:'Iscrizione',t:'Partecipa',l:'Solo su invito. Compila il form e paga la quota: è tutto qui sotto.',b:`<div id="icdw"><span class="m">La lista chiude tra</span><div class="cdn" id="icd">—</div></div><form id="f" class="big"><label><span>Nome e cognome</span><input name="nome" type="text" required maxlength="200" autocomplete="name"></label><label><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label><label><span>Invitato da</span><input name="invitato" type="text" required maxlength="200"></label><label class="hp" aria-hidden="true"><span>Sito</span><input name="sito" type="text" tabindex="-1" autocomplete="off"></label><p class="fs">Pagamento</p><div class="prow"><span>Quota</span><b class="t">40 €</b></div><div class="prow"><span>Link al salvadanaio</span><a class="pay" href="https://revolut.me/giovan08sc/pocket/KjUGWdwINd" target="_blank" rel="noopener">Clicca qui per pagare</a></div><div class="prow"><span>Causale</span><span>Capodanno 2027, nome e cognome</span></div><div class="prow"><span>Più quote</span><span>Un solo pagamento per più persone va bene, con il nome di ognuno nella causale. Il form va compilato da ogni invitato.</span></div><label class="chk"><span>Fatto</span><input type="checkbox" name="pagato" required><span>Ho pagato la quota</span></label><p class="ast">* Verrai messo in lista una volta ricevuti la richiesta e il pagamento. Ti scriveremo una mail con l’indirizzo preciso della casa.</p><button class="send" type="submit">Invia la richiesta <i>→</i></button></form><p class="note" id="fmsg"></p>`},
 };
 const panel=document.getElementById('panel'),pc=document.getElementById('pc'),pk=document.getElementById('pk');
 var camMode='out',here=null;const PL_IDS=['tenda','bar','barbecue'],BAR_IDS=['bevande','menu','vinbrule'];
@@ -747,7 +747,17 @@ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,sizeAttenuation
 
 /* ---------- omini: manichini bianchi modellati in Blender (blender/omino.py → models/omino.glb), alti circa 1,5 m;
    tutti con qualcosa di pelliccia: cappotto, eschimese, anni '80, giacca corta, o sciarpa e cappello ---------- */
-const bodyM=S({color:0xdedcd8,roughness:.65,emissive:0x0a0a0a});
+/* il corpo: plastica bianca lucida da manichino. Col bianco pieno di prima (quasi 0,75) sotto il fuoco o la luce del bar la testa
+   usciva bianco piatto e il bloom la faceva brillare come una lampada: con un bianco un po' più basso la luce resta del suo colore
+   e si vede la forma; la superficie lucida fa un riflesso netto delle luci vicine; il cielo notturno (nightEnv: una sfumatura
+   cielo, orizzonte, terra) dà al lato in ombra un riflesso tenue sui bordi invece di un grigio piatto. Quanto il corpo riflette
+   il cielo segue la luce del cielo del luogo (hemi, nel loop): nella tenda quasi niente */
+const nightEnv=(()=>{try{const es=new THREE.Scene(),g=new THREE.SphereGeometry(10,48,24),p=g.attributes.position,col=[];
+ const Z=new THREE.Color(.035,.05,.11),H=new THREE.Color(.16,.12,.1),G=new THREE.Color(.02,.016,.012),c=new THREE.Color();
+ for(let i=0;i<p.count;i++){const y=p.getY(i)/10;if(y>0)c.copy(H).lerp(Z,Math.pow(y,.45));else c.copy(H).lerp(G,Math.pow(-y,.35));col.push(c.r,c.g,c.b)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide});es.add(new THREE.Mesh(g,m));
+ const pm=new THREE.PMREMGenerator(R),t=pm.fromScene(es,.02).texture;pm.dispose();g.dispose();m.dispose();return t}catch(e){return null}})();
+const bodyM=S({color:0xa9a59f,roughness:.4,envMap:nightEnv,envMapIntensity:1});
 const AS=.38;/* braccia a riposo, appena aperte */
 /* vestiti: nel glb ci sono sia il cappotto di pelliccia sia la tenuta da eschimese, agganciati alle parti del corpo;
    ogni omino tiene la sua (o resta nudo), con i suoi colori. Per ogni pezzo: pelo (fur) o pelle (hide), quale colore,
@@ -787,16 +797,33 @@ const ESKS=[{col:'#a27a52',ruff:'#8c7b66',boot:'#4b3a2c'},{col:'#d6c09c',ruff:'#
 const furCv={},wearC={};
 function furTex(col,spots,rep){const k=col+(spots||'');
  if(!furCv[k])furCv[k]=tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);
-  const wrap=(x,y,f)=>{for(const ox of x<20?[0,w]:x>w-20?[0,-w]:[0])for(const oy of y<20?[0,h]:y>h-20?[0,-h]:[0])f(x+ox,y+oy)};/* chi tocca il bordo ricompare dall'altra parte: niente giunture */
-  if(spots){g.fillStyle=g.strokeStyle=spots;for(let i=0;i<34;i++){const r=rnd(7,13),ro=rnd(0,3),lw=rnd(3,5),da=[rnd(6,12),rnd(3,7)];wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.ellipse(x,y,r,r*.8,ro,0,7);g.lineWidth=lw;g.setLineDash(da);g.stroke();g.setLineDash([]);g.globalAlpha=.35;g.fill();g.globalAlpha=1})}}
+  const wrap=(x,y,f)=>{for(const ox of x<24?[0,w]:x>w-24?[0,-w]:[0])for(const oy of y<24?[0,h]:y>h-24?[0,-h]:[0])f(x+ox,y+oy)};/* chi tocca il bordo ricompare dall'altra parte: niente giunture */
+  /* rosette da leopardo: un anello spezzato in 3–5 archi spessi attorno a un centro appena più scuro, distanziate tra loro,
+     più qualche macchiolina sparsa. Prima erano anelli tratteggiati sottili: tra i peli si spezzavano in puntini e sembravano sporco.
+     Tutto il caso si tira fuori prima di wrap, così le copie sul bordo opposto sono identiche */
+  if(spots){g.fillStyle=spots;const ros=[];
+   for(let t=0;ros.length<18&&t<500;t++){const x=rnd(0,w),y=rnd(0,h),R=rnd(11,16);
+    if(ros.some(o=>{let dx=Math.abs(o.x-x),dy=Math.abs(o.y-y);dx=Math.min(dx,w-dx);dy=Math.min(dy,h-dy);return Math.hypot(dx,dy)<o.R+R+6}))continue;
+    const n=Math.round(rnd(3,5)),a0=rnd(0,7),ro=rnd(0,3),bl=[];
+    for(let k=0;k<n;k++){const a=a0+k/n*Math.PI*2+rnd(-.15,.15),sp=Math.PI*2/n*rnd(.45,.7);bl.push([a,a+sp,R*rnd(.9,1.05),rnd(3.8,5.4)])}
+    ros.push({x,y,R,ro,bl})}
+   g.strokeStyle=spots;g.lineCap='round';
+   ros.forEach(o=>wrap(o.x,o.y,(x,y)=>{g.globalAlpha=.28;g.beginPath();g.ellipse(x,y,o.R*.8,o.R*.7,o.ro,0,7);g.fill();g.globalAlpha=.92;
+    o.bl.forEach(([a,b,rr,lw])=>{g.lineWidth=lw;g.beginPath();g.ellipse(x,y,rr,rr*.82,o.ro,a,b);g.stroke()})}));
+   for(let i=0;i<26;i++){const r=rnd(1.8,3);wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.globalAlpha=.85;g.beginPath();g.arc(x,y,r,0,7);g.fill()})}g.globalAlpha=1}
   g.lineCap='round';for(let i=0;i<5200;i++){const l=rnd(5,14),a=Math.PI/2+rnd(-.5,.5),v=rnd(-1,1);g.strokeStyle=v>0?`rgba(255,255,255,${v*.22})`:`rgba(0,0,0,${-v*.3})`;g.lineWidth=rnd(.6,1.4);wrap(rnd(0,w),rnd(0,h),(x,y)=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()})}}).image;
  /* una sola texture per disegno e ripetizione: prima ogni materiale caricava in memoria grafica la sua copia della stessa tela */
  const tk=k+'|'+rep;if(furTx[tk])return furTx[tk];
  const t=new THREE.CanvasTexture(furCv[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return furTx[tk]=t}
 const furTx={};
 /* pelle e base del pelo (più scura: è la radice, tra un pelo e l'altro) */
+/* i bianchi e i crema (volpe bianca, cappotto crema, gorgiere, cincillà) erano usati pari pari: sotto una luce vicina uscivano
+   bianco pieno, senza pelo né forma, e brillavano col bloom. albK abbassa solo i colori più chiari di ALB (la luminosità di un vero
+   pelo bianco), lasciando la tinta com'è: i colori medi e scuri non cambiano */
+const ALB=.45,albK=col=>{const c=new THREE.Color(col).convertSRGBToLinear(),L=.2126*c.r+.7152*c.g+.0722*c.b;return L>ALB?ALB/L:1};
 function wearMat(r,col,spots){const k=r.rep+col+(spots||'')+(r.fur?'f':'h');
- return wearC[k]||(wearC[k]=S({map:furTex(col,spots,r.rep),bumpMap:furTex('#808080',null,r.rep),bumpScale:r.fur?.03:.012,roughness:r.fur?1:.92,color:r.fur?0x8c8c8c:0xffffff,emissive:0x060606,side:THREE.DoubleSide}))}
+ if(!wearC[k]){wearC[k]=S({map:furTex(col,spots,r.rep),bumpMap:furTex('#808080',null,r.rep),bumpScale:r.fur?.03:.012,roughness:r.fur?1:.92,color:r.fur?0x8c8c8c:0xffffff,emissive:0x060606,side:THREE.DoubleSide});wearC[k].color.multiplyScalar(albK(col))}
+ return wearC[k]}
 /* fascia ricamata del parka: rombi bianchi e rossi su pelle scura */
 const trimM=S({map:tex(256,32,(g,w,h)=>{g.fillStyle='#2b1d14';g.fillRect(0,0,w,h);g.fillStyle='#efe8da';g.fillRect(0,3,w,3);g.fillRect(0,h-6,w,3);
  for(let x=0;x<w;x+=32){const d=(c,r)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+16,16-r);g.lineTo(x+16+r,16);g.lineTo(x+16,16+r);g.lineTo(x+16-r,16);g.closePath();g.fill()};d('#efe8da',8);d('#b3362c',5);g.fillStyle='#2f6f78';g.fillRect(x+1,13,4,6)}},6,1),roughness:.85,color:0xffffff,side:THREE.DoubleSide});
@@ -814,11 +841,17 @@ function shellGeo(geo){let g=shellC.get(geo);if(g)return g;
 const shellGeos=new Set();let shellN=9;
 function setShells(n){if(n===shellN)return;shellN=n;shellGeos.forEach(g=>g.setDrawRange(0,n===9?Infinity:g.userData.layer*n))}
 function furShader(sh){const u=this.userData;sh.uniforms.furLen={value:u.len};sh.uniforms.droop={value:u.droop};sh.uniforms.strands={value:strands};sh.uniforms.strandRep={value:new THREE.Vector2(...u.sr)};
- sh.uniforms.tipCol={value:u.tip||new THREE.Color(0)};sh.uniforms.tipAmt={value:u.tip?.6:0};
- sh.vertexShader='attribute float shell;\nvarying float vShell;\nuniform float furLen,droop;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*shell*furLen;transformed.y-=droop*furLen*shell*shell;vShell=shell;');
- sh.fragmentShader='varying float vShell;\nuniform sampler2D strands;\nuniform vec2 strandRep;\nuniform vec3 tipCol;\nuniform float tipAmt;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(texture2D(strands,vUv*strandRep).r<vShell)discard;\ndiffuseColor.rgb*=mix(.6,1.,vShell);diffuseColor.rgb=mix(diffuseColor.rgb,tipCol,tipAmt*smoothstep(.6,1.,vShell));')}
+ sh.uniforms.tipCol={value:u.tip||new THREE.Color(0)};sh.uniforms.tipAmt={value:u.tip?.6:0};sh.uniforms.patFix={value:u.pat?1:0};
+ /* pelo maculato (patFix): ogni guscio è spinto in giù dal peso (droop), e col colore letto lì dov'è il guscio le macchie si ripetevano
+    fino a tre centimetri più sotto, una copia per guscio: rosette sdoppiate e strisciate. Il colore si legge invece nel punto della
+    pelle che sta proprio sotto il guscio: lo spostamento del peso (vDroop, in coordinate della camera) si traduce in uno spostamento
+    sulla texture con le derivate di posizione e uv del pixel. I peli restano inclinati come prima, le macchie stanno ferme e nette */
+ sh.vertexShader='attribute float shell;\nvarying float vShell;\nvarying vec3 vDroop;\nuniform float furLen,droop;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*shell*furLen;transformed.y-=droop*furLen*shell*shell;vShell=shell;\nvec4 dw=vec4(0.,-droop*furLen*shell*shell,0.,0.);\n#ifdef USE_INSTANCING\ndw=instanceMatrix*dw;\n#endif\nvDroop=(modelViewMatrix*dw).xyz;');
+ sh.fragmentShader='varying float vShell;\nvarying vec3 vDroop;\nuniform sampler2D strands;\nuniform vec2 strandRep;\nuniform vec3 tipCol;\nuniform float tipAmt,patFix;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+  'vec2 fuv=vUv;\nif(patFix>0.){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);float xx=dot(px,px),xy=dot(px,py),yy=dot(py,py),det=xx*yy-xy*xy;\n if(det>1e-3*xx*yy){vec2 ab=vec2(yy*dot(px,vDroop)-xy*dot(py,vDroop),xx*dot(py,vDroop)-xy*dot(px,vDroop))/det,d=ab.x*dFdx(vUv)+ab.y*dFdy(vUv);fuv+=d*min(1.,.25/max(length(d),1e-5));}}\nvec4 texelColor=mapTexelToLinear(texture2D(map,fuv));diffuseColor*=texelColor;\nif(texture2D(strands,vUv*strandRep).r<vShell)discard;\ndiffuseColor.rgb*=mix(.6,1.,vShell);diffuseColor.rgb=mix(diffuseColor.rgb,tipCol,tipAmt*smoothstep(.6,1.,vShell));')}
 function shellMat(r,col,spots,tip){const k=r.rep+col+(spots||'')+r.len+r.sr+(r.up?'u':'')+(tip||'');
- if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7,tip:tip&&new THREE.Color(tip).convertSRGBToLinear()};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
+ if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.color.multiplyScalar(albK(col));m.extensions={derivatives:true};
+  m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7,pat:!!spots,tip:tip&&new THREE.Color(tip).convertSRGBToLinear().multiplyScalar(albK(tip))};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
 function dress(m,r,w){if(r.trim){m.material=trimM;return}
  const col=w[r.fur||r.hide]||w.col,spots=r.fur==='col'?w.spots:null;m.material=wearMat(r,col,spots);
  if(r.fur){const f=new THREE.Mesh(shellGeo(m.geometry),shellMat(r,col,spots,w.tip));f.castShadow=false;f.receiveShadow=true;m.add(f)}}
@@ -927,7 +960,7 @@ function batchOmini(){const groups=new Map();
  /* un materiale usato anche da oggetti normali va duplicato: altrimenti three cambierebbe programma a ogni disegno */
  const omMeshes=new Set();groups.forEach(g=>g.nodes.forEach(n=>omMeshes.add(n)));const shared=new Set();
  scene.traverse(o=>{if(o.isMesh&&!omMeshes.has(o))shared.add(o.material)});const dup=new Map();
- const matFor=m=>{if(!shared.has(m))return m;if(!dup.has(m)){const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.userData=m.userData;dup.set(m,c)}return dup.get(m)};
+ const matFor=m=>{if(!shared.has(m))return m;if(!dup.has(m)){const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.userData=m.userData;c.extensions=m.extensions;dup.set(m,c)}return dup.get(m)};
  groups.forEach(g=>{const im=new THREE.InstancedMesh(g.geo,matFor(g.mat),g.nodes.length);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   im.castShadow=g.cast;im.receiveShadow=g.recv;im.renderOrder=g.ro;im.frustumCulled=false;im.matrixAutoUpdate=false;im.raycast=()=>{};
   g.nodes.forEach((n,i)=>{im.setMatrixAt(i,n.matrixWorld);n.visible=false});scene.add(im);omBatches.push({im,nodes:g.nodes,own:g.nodes.map(n=>n.userData.__own)})});
@@ -1274,7 +1307,7 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
   const k=ease(intro);mixAudio(k);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
  if(camMode!=='out'||fly)mixAudio(1);
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
- R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]*AMB-hemi.intensity)*kk;moon.intensity+=(E[3]*MOON-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
+ R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]*AMB-hemi.intensity)*kk;moon.intensity+=(E[3]*MOON-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;bodyM.envMapIntensity=hemi.intensity/(.7*AMB);
  const vis=camMode==='out'&&entered;labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  /* su telefono il pannello copre tutto lo schermo: si smette di disegnare la scena per non scaldare e scaricare la batteria */
  if(!(panel.classList.contains('on')&&panel.offsetWidth>=innerWidth&&!fly)){perf(dt);syncOmini();draw()}if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
