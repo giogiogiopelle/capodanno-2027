@@ -750,7 +750,8 @@ sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setAttribu
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,vertexColors:true,fog:false})));
 
 /* ---------- omini: manichini bianchi modellati in Blender (blender/omino.py → models/omino.glb), alti circa 1,5 m;
-   tutti con qualcosa di pelliccia: cappotto, eschimese, anni '80, giacca corta, o sciarpa e cappello ---------- */
+   tutti con qualcosa di pelliccia: cappotto, eschimese, anni '80, giacca corta (di pelliccia, o di pelle col collo di pelliccia),
+   o sciarpa e cappello ---------- */
 /* il corpo: plastica bianca lucida da manichino. Col bianco pieno di prima (quasi 0,75) sotto il fuoco o la luce del bar la testa
    usciva bianco piatto e il bloom la faceva brillare come una lampada: con un bianco un po' più basso la luce resta del suo colore
    e si vede la forma; la superficie lucida fa un riflesso netto delle luci vicine; il cielo notturno (nightEnv: una sfumatura
@@ -794,6 +795,17 @@ const JACKETS=[{col:'#141313',tip:'#5a5a5a'},{col:'#efe9df'},{col:'#c99a52',spot
    (nell'ordine in cui compaiono nella lista qui sotto) */
 const SCARVES=[{col:'#9a9a9e',hat:'#9a9a9e',tip:'#ecebe8'},{col:'#b5652a',hat:'#ece4d4',tip:'#f3e6d4'},{col:'#141313',hat:'#e07aa8'},{col:'#efe9df',hat:'#4a2c1a'},{col:'#c99a52',spots:'#2a1a0e',hat:'#1c1a19'},
  {col:'#e07aa8',hat:'#e07aa8'},{col:'#8b8986',hat:'#efe9df',tip:'#f0efec'},{col:'#6d6156',hat:'#4a2c1a',tip:'#1d1915'},{col:'#1c1a19',hat:'#9a9a9e'},{col:'#e6e2da',spots:'#3a3a3e',hat:'#efe9df'}];
+/* gli ultimi venti arrivati hanno colori loro, così chi c'era già non cambia.
+   Sciarpa e cappello: tutto volpe rossa, sciarpa crema e cappello nero, sciarpa visone e cappello crema, sciarpa maculata e
+   cappello crema, sciarpa rosa e cappello bianco, sciarpa bianca e cappello rosa, tutto volpe argentata scura, tutto cincillà,
+   sciarpa di leopardo delle nevi e cappello visone, sciarpa nera e cappello di volpe rossa */
+const SCARVES2=[{col:'#b5652a',hat:'#b5652a',tip:'#f3e6d4'},{col:'#ece4d4',hat:'#141313'},{col:'#4a2c1a',hat:'#ece4d4'},{col:'#c99a52',spots:'#2a1a0e',hat:'#ece4d4'},{col:'#e07aa8',hat:'#efe9df'},
+ {col:'#efe9df',hat:'#e07aa8'},{col:'#26252a',hat:'#26252a',tip:'#ecebe8'},{col:'#8b8986',hat:'#8b8986',tip:'#f0efec'},{col:'#e6e2da',spots:'#3a3a3e',hat:'#4a2c1a'},{col:'#141313',hat:'#b5652a'}];
+/* giacche corte di pelle (pelle: busto e maniche in pelle, il collo resta di pelliccia), gambe scoperte: cuoio col collo crema,
+   pelle nera col collo di volpe argentata, scamosciata nocciola col collo bianco, testa di moro col collo di volpe rossa,
+   cammello col collo nero, bordeaux col collo nero, montone chiaro, scamosciata verde oliva, scamosciata rosa, nera col collo bianco */
+const HIDES=[{col:'#7a4526',collo:'#ece4d4'},{col:'#1a1817',collo:'#9a9a9e',tip:'#ecebe8'},{col:'#a47a52',collo:'#efe9df'},{col:'#3e2a1c',collo:'#b5652a',tip:'#f3e6d4'},{col:'#b08a5c',collo:'#1c1a19'},
+ {col:'#5a1e1e',collo:'#141313'},{col:'#d6c09c',collo:'#f1ede5'},{col:'#5b5a3e',collo:'#ece4d4'},{col:'#c77d93',collo:'#efe9df'},{col:'#1a1817',collo:'#efe9df'}].map(h=>Object.assign({pelle:1},h));
 /* una scarpa di pelliccia sola (one: su quale piede), e basta: per ora non la porta nessuno */
 const SHOES=[{col:'#e07aa8',one:1},{col:'#f2efe8',one:0}];
 const ESKS=[{col:'#a27a52',ruff:'#8c7b66',boot:'#4b3a2c'},{col:'#d6c09c',ruff:'#f1ede5',boot:'#6b4f38'},{col:'#6e4b33',ruff:'#c9b79a',boot:'#2e241c'},{col:'#8a6a4a',ruff:'#ebe5d9',boot:'#3e3026'}];
@@ -828,6 +840,21 @@ const ALB=.45,albK=col=>{const c=new THREE.Color(col).convertSRGBToLinear(),L=.2
 function wearMat(r,col,spots){const k=r.rep+col+(spots||'')+(r.fur?'f':'h');
  if(!wearC[k]){wearC[k]=S({map:furTex(col,spots,r.rep),bumpMap:furTex('#808080',null,r.rep),bumpScale:r.fur?.03:.012,roughness:r.fur?1:.92,color:r.fur?0x8c8c8c:0xffffff,emissive:0x060606,side:THREE.DoubleSide});wearC[k].color.multiplyScalar(albK(col))}
  return wearC[k]}
+/* pelle liscia delle giacche di pelle: grana fine, macchie appena più chiare o più scure e qualche piega; un po' lucida,
+   col riflesso tenue del cielo notturno come i manichini. La pelle con il pelo (texture a ciocche) resta per il parka */
+const leatherCv={};
+function leatherTex(col,rep){
+ if(!leatherCv[col])leatherCv[col]=tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);
+  const wrap=(x,y,f)=>{for(const ox of[-w,0,w])for(const oy of[-h,0,h])f(x+ox,y+oy)};/* niente giunture dove la texture si ripete */
+  for(let i=0;i<40;i++){const r=rnd(30,70),x=rnd(0,w),y=rnd(0,h),v=rnd(-1,1);g.fillStyle=v>0?`rgba(255,255,255,${v*.02})`:`rgba(0,0,0,${-v*.03})`;wrap(x,y,(a,b)=>{g.beginPath();g.arc(a,b,r,0,7);g.fill()})}
+  for(let i=0;i<2600;i++){g.fillStyle=`rgba(0,0,0,${rnd(.04,.12)})`;g.fillRect(rnd(0,w),rnd(0,h),1.2,1.2)}
+  g.lineCap='round';for(let i=0;i<5;i++){const p=[[rnd(0,w),rnd(0,h)]];for(let s=0;s<4;s++){const[x,y]=p[s];p.push([x+rnd(-14,14),y+rnd(4,12)])}
+   g.strokeStyle=`rgba(0,0,0,${rnd(.06,.12)})`;g.lineWidth=rnd(.8,1.4);wrap(0,0,(ox,oy)=>{g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(x+ox,y+oy):g.moveTo(x+ox,y+oy));g.stroke()})}}).image;
+ const tk='L'+col+'|'+rep;if(furTx[tk])return furTx[tk];
+ const t=new THREE.CanvasTexture(leatherCv[col]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return furTx[tk]=t}
+function leatherMat(col,rep){const k='L'+rep+col;
+ if(!wearC[k]){wearC[k]=S({map:leatherTex(col,rep),bumpMap:leatherTex('#808080',rep),bumpScale:.008,roughness:.5,envMap:nightEnv,envMapIntensity:.6,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});wearC[k].color.multiplyScalar(albK(col))}
+ return wearC[k]}
 /* fascia ricamata del parka: rombi bianchi e rossi su pelle scura */
 const trimM=S({map:tex(256,32,(g,w,h)=>{g.fillStyle='#2b1d14';g.fillRect(0,0,w,h);g.fillStyle='#efe8da';g.fillRect(0,3,w,3);g.fillRect(0,h-6,w,3);
  for(let x=0;x<w;x+=32){const d=(c,r)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+16,16-r);g.lineTo(x+16+r,16);g.lineTo(x+16,16+r);g.lineTo(x+16-r,16);g.closePath();g.fill()};d('#efe8da',8);d('#b3362c',5);g.fillStyle='#2f6f78';g.fillRect(x+1,13,4,6)}},6,1),roughness:.85,color:0xffffff,side:THREE.DoubleSide});
@@ -857,7 +884,7 @@ function shellMat(r,col,spots,tip){const k=r.rep+col+(spots||'')+r.len+r.sr+(r.u
  if(!wearC[k]){const m=S({map:furTex(col,spots,r.rep),roughness:1,color:0xffffff,emissive:0x060606,side:THREE.DoubleSide});m.color.multiplyScalar(albK(col));m.extensions={derivatives:true};
   m.userData={len:r.len,sr:r.sr,droop:r.up?.15:.7,pat:!!spots,tip:tip&&new THREE.Color(tip).convertSRGBToLinear().multiplyScalar(albK(tip))};m.onBeforeCompile=furShader;wearC[k]=m}return wearC[k]}
 function dress(m,r,w){if(r.trim){m.material=trimM;return}
- const col=w[r.fur||r.hide]||w.col,spots=r.fur==='col'?w.spots:null;m.material=wearMat(r,col,spots);
+ const col=w[r.fur||r.hide]||w.col,spots=r.fur==='col'?w.spots:null;m.material=r.liscia?leatherMat(col,r.rep):wearMat(r,col,spots);
  if(r.fur){const f=new THREE.Mesh(shellGeo(m.geometry),shellMat(r,col,spots,w.tip));f.castShadow=false;f.receiveShadow=true;m.add(f)}}
 /* l'omino: corpo a uovo, testa con il perno sul collo, gambe con piede, braccia con mano; w è la tenuta (o niente) */
 function omino(proto,w){const root=new THREE.Group(),body=proto.clone(true);root.add(body);const ms=[];
@@ -865,7 +892,7 @@ function omino(proto,w){const root=new THREE.Group(),body=proto.clone(true);root
  ms.forEach(m=>{m.castShadow=m.receiveShadow=true;const k=m.name.replace(/\d+$/,''),r=WEAR[k];
   if(!r)m.material=bodyM;
   else if(!w||!k.startsWith(w.t+'_')||(k==='pelliccia_colbacco'&&!w.hat)||(w.one!==undefined&&+m.name.slice(-1)!==w.one))m.parent.remove(m);
-  else dress(m,r,w)});
+  else dress(m,w.pelle&&r.fur==='col'?{hide:'col',rep:r.rep,liscia:1}:r,w)});
  const n=k=>body.getObjectByName(k),L=[0,1].map(i=>[n('gamba'+i),n('piede'+i)]),A=[0,1].map(i=>[n('braccio'+i),n('mano'+i)]);
  A[0][0].rotation.z=-AS;A[1][0].rotation.z=AS;return{root,body,head:n('testa'),L,A}}
 /* la cuffia del DJ: archetto sopra la testa e due padiglioni sulle orecchie */
@@ -878,6 +905,9 @@ const HEAT=[[7.2,4.9],[7.2,-6.3],[2.7,12.9],[-6.6,-5.6]];
 /* chi c'è e cosa fa: ogni gruppo sta in un posto e fa una cosa */
 const FIRE=[-10.5,4],DJ=[6.9*BIGS,-2.4*BIGS],B=v=>v.map(n=>n*BIGS);
 const ring=(c,r,a)=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r];
+/* il giro di chi arriva: dal cancello giù per la stradina di pietre fino alla piscina, poi indietro per il prato a ovest
+   delle pietre (lontano dalla tenda, dagli ulivi e dai lampioncini) */
+const ARRIVO=[[14.7,-30.9],[14.4,-28],[13.6,-25],[9.4,-21.8],[5.8,-17.6],[4.8,-13],[4.2,-13.1],[3.6,-17.6],[7.6,-23.1],[10.8,-27],[12.5,-29.6],[13.5,-31.4]];
 const CAST=[
  /* ballano sotto il porticato, rivolti al DJ */
  {r:'dance',p:B([6.2,-.9]),look:DJ,v:0,w:'p'},{r:'dance',p:B([7.35,-.55]),look:DJ,v:1,w:'e'},{r:'dance',p:B([5.7,.65]),look:DJ,v:2,w:'g'},{r:'dance',p:B([6.85,.95]),look:DJ,v:0,w:'e'},{r:'dance',p:B([7.6,1.9]),look:DJ,v:1,w:'p'},{r:'dance',p:B([5.9,2.4]),look:DJ,v:2,w:'h'},
@@ -912,7 +942,24 @@ const CAST=[
  /* un terzo che fa il giro della piscina, a un quarto di giro dagli altri due */
   {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'g',u0:.25,sp:.8},
  /* nella tenda: seduti sui cuscini contro la parete, fumano e si rilassano (sugli stessi angoli dei cuscini) */
- ...[3,4,6,7].map((i,k)=>{const a=i/10*Math.PI*2+.31;return{r:'smoke',p:[TX+Math.sin(a)*1.95,TZ+Math.cos(a)*1.95],look:[TX,TZ],w:['h','g','80','p'][k]}})];
+ ...[3,4,6,7].map((i,k)=>{const a=i/10*Math.PI*2+.31;return{r:'smoke',p:[TX+Math.sin(a)*1.95,TZ+Math.cos(a)*1.95],look:[TX,TZ],w:['h','g','80','p'][k]}}),
+ /* altri venti, dieci con sciarpa e cappello di pelliccia (h2) e dieci con la giacca corta di pelle (gp). In fondo alla lista
+    e con tavolozze loro: chi c'era già tiene i suoi colori. Messi lontano dai giri del cane e dei camminatori */
+ /* quattro in più in pista, nei buchi tra gli altri ballerini (davanti alla panca, lato piscina, accanto alla consolle) */
+ {r:'dance',p:B([7.05,2.7]),look:DJ,v:1,w:'h2'},{r:'dance',p:B([4.85,-.3]),look:DJ,v:2,w:'gp'},{r:'dance',p:B([8.55,1.55]),look:DJ,v:0,w:'h2'},{r:'dance',p:B([5,-1.9]),look:DJ,v:1,w:'gp'},
+ /* due al fungo del porticato dal lato del barbecue, che finora era solo */
+ {r:'talk',p:ring(HEAT[0],1.05,.9),look:HEAT[0],g:6,w:'gp'},{r:'talk',p:ring(HEAT[0],1.05,2.4),look:HEAT[0],g:6,w:'h2'},
+ /* due al bar: uno accanto al pentolone, uno in fondo al banco */
+ {r:'drink',p:[1.6,BZ-.95],look:[1.6,BZ],w:'h2'},{r:'drink',p:[-2.75,BZ-.4],look:[-1.9,BZ],w:'gp'},
+ /* tre in seconda fila attorno al fuoco, tra una panca e l'altra, dal lato del vialetto */
+ {r:'talk',p:ring(FIRE,2.9,3.95),look:FIRE,g:7,w:'gp'},{r:'talk',p:ring(FIRE,2.9,4.7),look:FIRE,g:7,w:'h2'},{r:'talk',p:ring(FIRE,2.9,5.6),look:FIRE,g:7,w:'gp'},
+ /* tre sul prato tra il vialetto della casa e il daybed, tre sul prato tra la piscina e la tenda */
+ ...[0,2.1,4.2].map((a,k)=>({r:'talk',p:ring([-10.6,-4.6],.8,a),look:[-10.6,-4.6],g:8,w:['h2','gp','h2'][k]})),
+ ...[.5,2.6,4.7].map((a,k)=>({r:'talk',p:ring([1.2,-15.2],.8,a),look:[1.2,-15.2],g:9,w:['gp','h2','gp'][k]})),
+ /* due che arrivano dal cancello sulla stradina di pietre e tornano indietro per il prato, a mezzo giro uno dall'altro */
+ {r:'walk',path:ARRIVO,w:'h2',u0:.1,sp:.75},{r:'walk',path:ARRIVO,w:'gp',u0:.6,sp:.75},
+ /* un quarto che fa il giro della piscina, nel quarto di giro rimasto libero */
+ {r:'walk',path:[[-3.9,-9.4],[3.9,-9.4],[3.9,9.4],[-3.9,9.4]],w:'h2',u0:.75,sp:.8}];
 /* la sigaretta tra le dita della mano destra, con la brace accesa */
 const cigM=S({color:0xf2efe8,roughness:.6}),emberM=new THREE.MeshStandardMaterial({color:0xff5a10,emissive:0xff4000,emissiveIntensity:2.4});
 function cig(hand){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.007,.007,.085,8).rotateX(Math.PI/2),cigM);c.position.set(0,-.07,.05);g.add(c);
@@ -944,10 +991,9 @@ const groundY=(x,z)=>(x>4.4*BIGS&&x<9*BIGS&&Math.abs(z)<5.3*BIGS)?.25:(Math.abs(
   const w=new THREE.Mesh(disc,warm);w.position.y=.015;w.renderOrder=1;g.add(w);scene.add(g)})}
 const walkers=[];
 if(THREE.GLTFLoader)new THREE.GLTFLoader().load('models/omino.glb',g=>{const proto=g.scene.getObjectByName('corpo');
-let np=0,ne=0,n8=0,ng=0,ns=0,nh=0;
-CAST.forEach((c,i)=>{const o=omino(proto,c.w==='p'?Object.assign({t:'pelliccia'},COATS[np++%COATS.length]):c.w==='e'?Object.assign({t:'eschimese'},ESKS[ne++%ESKS.length])
-  :c.w==='80'?Object.assign({t:'anni80'},FUR80[n8++%FUR80.length]):c.w==='g'?Object.assign({t:'giacca'},JACKETS[ng++%JACKETS.length])
-  :c.w==='s'?Object.assign({t:'scarpa'},SHOES[ns++%SHOES.length]):c.w==='h'?Object.assign({t:'sciarpa'},SCARVES[nh++%SCARVES.length]):null);if(c.r==='dj')phones(o.head);if(c.r==='smoke')o.cig=cig(o.A[1][1]);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
+/* per ogni sigla della lista: quale tenuta del glb e da quale tavolozza prende i colori, a turno */
+const OUTFIT={p:['pelliccia',COATS],e:['eschimese',ESKS],'80':['anni80',FUR80],g:['giacca',JACKETS],gp:['giacca',HIDES],s:['scarpa',SHOES],h:['sciarpa',SCARVES],h2:['sciarpa',SCARVES2]},nOut={};
+CAST.forEach((c,i)=>{const f=OUTFIT[c.w],k=f?(nOut[c.w]=(nOut[c.w]||0)+1)-1:0,o=omino(proto,f?Object.assign({t:f[0]},f[1][k%f[1].length]):null);if(c.r==='dj')phones(o.head);if(c.r==='smoke')o.cig=cig(o.A[1][1]);scene.add(o.root);o.root.scale.setScalar(.95+(i%3)*.05);Object.assign(o,c);o.ph=Math.random()*6;o.i=i;
  if(c.r==='walk'){const pts=c.path.map(([x,z])=>new THREE.Vector3(x,0,z)),cu=new THREE.CatmullRomCurve3(pts,true,'centripetal');o.curve=cu;o.len=cu.getLength();/* chi fa lo stesso giro va alla stessa velocità, a distanza fissa */o.u=c.u0!==undefined?c.u0:Math.random();o.sp=c.sp||rnd(.7,.9)}
  else{const[x,z]=c.p;o.root.position.set(x,groundY(x,z),z);o.root.rotation.y=Math.atan2(c.look[0]-x,c.look[1]-z)}
  walkers.push(o)});batchOmini()});
