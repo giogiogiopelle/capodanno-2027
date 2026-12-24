@@ -132,6 +132,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #player{display:flex;gap:14px;align-items:baseline}
 #play{position:relative}#play::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.2,1)}#play:hover::after{transform:scaleX(1);transform-origin:left}
 #hint{text-align:center;margin-bottom:12px}
+@media(hover:none) and (pointer:coarse){#hint .wh{display:none}}
 #inside{position:fixed;left:50%;bottom:64px;text-shadow:0 0 12px rgba(0,0,0,.8);transform:translateX(-50%);z-index:5;display:flex;gap:28px;white-space:nowrap;text-shadow:0 0 8px #000}
 #inside[hidden]{display:none}
 #sky{position:fixed;top:clamp(78px,11vh,120px);left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);z-index:3;pointer-events:none;transition:opacity .8s}
@@ -162,7 +163,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
   <nav><button data-go="ingresso">Info</button></nav>
 </header>
 <footer id="bot">
-  <div id="hint" class="m">Clicca un luogo per andarci · trascina per girare · zoom con due dita o rotella</div>
+  <div id="hint" class="m">Clicca un luogo per andarci · trascina per girare · zoom con due dita<span class="wh"> o rotella</span></div>
   <div class="line">
     <div id="player"><button id="play" aria-label="Ferma o fai partire la musica">Ferma la musica</button><span id="track" hidden></span></div>
     <button id="isc" data-go="iscrizione">Partecipa <i>→</i></button>
