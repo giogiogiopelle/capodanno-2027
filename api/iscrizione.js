@@ -5,6 +5,8 @@ const MAX = 200;
 // solo testo: un campo inviato come oggetto o lista diventa vuoto (prima faceva crollare la funzione)
 const clean = v => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().slice(0, MAX);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// la lista chiude qui, non solo nel conto alla rovescia della pagina: stessa data di CHIUSURA in index.html
+const CHIUSURA = Date.parse('2026-12-26T23:00:00+01:00');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -20,6 +22,9 @@ module.exports = async (req, res) => {
   if (!String(req.headers?.['content-type'] || '').toLowerCase().startsWith('application/json')) {
     return res.status(415).json({ ok: false, error: 'formato' });
   }
+
+  // dopo la chiusura non arriva più niente al foglio, qualunque cosa mandi la pagina
+  if (Date.now() >= CHIUSURA) return res.status(403).json({ ok: false, error: 'chiusa' });
 
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   // campo nascosto: le persone non lo vedono, i bot lo compilano
