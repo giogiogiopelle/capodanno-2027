@@ -358,8 +358,8 @@ function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}i
   catch(_){msg.textContent='Connessione assente. Riprova tra poco.'}
   btn.disabled=false};icd()}
 function close(){panel.classList.remove('on');document.body.classList.remove('dim');panel.setAttribute('aria-hidden','true')}
-/* conto alla rovescia: 26 dicembre 2026, 23:00 ora italiana */
-const CHIUSURA=new Date('2026-12-26T23:00:00+01:00');
+/* conto alla rovescia: 27 dicembre 2026, 15:00 ora italiana (solo indicativo: ci si può iscrivere anche dopo) */
+const CHIUSURA=new Date('2026-12-27T15:00:00+01:00');
 /* quota: 40 € fino a mezzanotte del 24 dicembre 2026 (ora italiana), poi 45 € */
 const AUMENTO=new Date('2026-12-24T00:00:00+01:00');
 function icd(){const q=document.getElementById('quota');if(q)q.textContent=(new Date()>=AUMENTO?45:40)+' €';const el=document.getElementById('icd');if(!el)return;const pad=n=>String(n).padStart(2,'0'),ms=Math.max(0,CHIUSURA-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;el.innerHTML=[[d,d===1?'giorno':'giorni'],[pad(h),'ore'],[pad(m),'minuti'],[pad(se),'secondi']].map(([n,l])=>`<span class="u"><b>${n}</b><i>${l}</i></span>`).join('')}
