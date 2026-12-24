@@ -353,7 +353,7 @@ function open(id){if(BAR_IDS.includes(id)&&here!=='bar'){goPlace('bar');return}i
  const f=document.getElementById('f');if(f)f.onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('fmsg'),btn=f.querySelector('.send');if(btn.disabled)return;btn.disabled=true;msg.textContent='Invio in corso…';
   try{const r=await fetch('/api/iscrizione',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json().catch(()=>({}));
    if(r.ok&&j.ok){f.reset();msg.textContent='Richiesta ricevuta. Quando avremo visto anche il pagamento sarai in lista, e ti scriveremo l’indirizzo preciso della casa.'}
-   else msg.textContent=j.error==='chiusa'?'Le iscrizioni sono chiuse. Per qualsiasi cosa scrivi a chi ti ha invitato.':j.error==='dati_mancanti'?'Controlla nome, email e chi ti ha invitato.':'Non siamo riusciti a salvare la richiesta. Riprova tra poco.'}
+   else msg.textContent=j.error==='dati_mancanti'?'Controlla nome, email e chi ti ha invitato.':'Non siamo riusciti a salvare la richiesta. Riprova tra poco.'}
   catch(_){msg.textContent='Connessione assente. Riprova tra poco.'}
   btn.disabled=false};icd()}
 function close(){panel.classList.remove('on');document.body.classList.remove('dim');panel.setAttribute('aria-hidden','true')}
